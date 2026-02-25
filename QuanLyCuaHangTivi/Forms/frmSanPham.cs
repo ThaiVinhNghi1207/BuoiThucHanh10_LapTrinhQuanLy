@@ -112,6 +112,7 @@ namespace QuanLyCuaHangTivi.Forms
                 };
                 picHinhAnh.DataBindings.Add(imgBinding);
             }
+
         }
 
         // --- XỬ LÝ NÚT ĐỔI ẢNH ---
@@ -351,7 +352,29 @@ namespace QuanLyCuaHangTivi.Forms
             btnSua.Enabled = true;
             btnXoa.Enabled = true;
         }
+        private void DinhDangLuoi()
+        {
+            // 1. Chỉnh font chữ chung cho lưới to rõ hơn
+            dgvSanPham.Font = new Font("Segoe UI", 10);
 
-        
+            // 2. Chỉnh tiêu đề cột (Header)
+            dgvSanPham.EnableHeadersVisualStyles = false; // Bắt buộc false mới chỉnh màu được
+            dgvSanPham.ColumnHeadersDefaultCellStyle.BackColor = Color.Teal; // Màu nền xanh cổ vịt (hoặc màu bạn thích)
+            dgvSanPham.ColumnHeadersDefaultCellStyle.ForeColor = Color.White; // Chữ màu trắng
+            dgvSanPham.ColumnHeadersDefaultCellStyle.Font = new Font("Segoe UI", 11, FontStyle.Bold); // Chữ đậm
+            dgvSanPham.ColumnHeadersHeight = 40; // Tiêu đề cao hơn cho thoáng
+
+            // 3. Chỉnh màu xen kẽ cho các dòng (Zebra style) giúp dễ nhìn
+            dgvSanPham.AlternatingRowsDefaultCellStyle.BackColor = Color.FromArgb(240, 240, 240); // Màu xám rất nhạt
+
+            // 4. Chỉnh chiều cao dòng dữ liệu
+            dgvSanPham.RowTemplate.Height = 40; // Dòng cao 40 để chứa hình ảnh đẹp hơn
+
+            // 5. Bỏ viền xấu xí mặc định
+            dgvSanPham.CellBorderStyle = DataGridViewCellBorderStyle.SingleHorizontal;
+            dgvSanPham.BackgroundColor = Color.White; // Nền lưới màu trắng thay vì xám
+            dgvSanPham.RowHeadersVisible = false; // Ẩn cái cột mũi tên thừa bên trái ngoài cùng
+        }
+
     }
 }

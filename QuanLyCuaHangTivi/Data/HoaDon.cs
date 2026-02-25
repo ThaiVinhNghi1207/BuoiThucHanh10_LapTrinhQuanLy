@@ -1,5 +1,7 @@
-﻿using System;
+﻿using Microsoft.EntityFrameworkCore.ChangeTracking;
+using System;
 using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations.Schema;
 using System.Text;
 
 namespace QuanLyCuaHangTivi.Data
@@ -9,13 +11,25 @@ namespace QuanLyCuaHangTivi.Data
         public int ID { get; set; }
         public int NhanVienID { get; set; }
         public int KhachHangID { get; set; }
-        public DateTime NgayLap { get; set; } = DateTime.Now;
-        public int TongTien { get; set; } // Tổng tiền thanh toán (sau khi tính chi tiết)
-
-        public virtual NhanVien NhanVien { get; set; } = null!;
+        public DateTime NgayLap { get; set; }
+        public string? GhiChuHoaDon { get; set; }
+        public virtual ObservableCollectionListSource<HoaDon_ChiTiet> HoaDon_ChiTiet { get; } = new();
         public virtual KhachHang KhachHang { get; set; } = null!;
-
-        public virtual ICollection<HoaDon_ChiTiet> HoaDon_ChiTiet { get; set; } = new List<HoaDon_ChiTiet>();
-        public virtual ICollection<BaoHanh> BaoHanh { get; set; } = new List<BaoHanh>();
+        public virtual NhanVien NhanVien { get; set; } = null!;
     }
+    [NotMapped]
+    public class DanhSachHoaDon
+    {
+        public int ID { get; set; }
+        public int NhanVienID { get; set; }
+        public string HoVaTenNhanVien { get; set; } // Thêm
+        public int KhachHangID { get; set; }
+        public string HoVaTenKhachHang { get; set; } // Thêm
+        public DateTime NgayLap { get; set; }
+        public string? GhiChuHoaDon { get; set; }
+        public string? XemChiTiet { get; set; } // Thêm
+        public double? TongTienHoaDon { get; set; } // Thêm
+    }
+
+
 }

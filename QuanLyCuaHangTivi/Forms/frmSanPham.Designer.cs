@@ -89,34 +89,35 @@ namespace QuanLyCuaHangTivi.Forms
             groupBox1.Controls.Add(label2);
             groupBox1.Controls.Add(cboHangSanXuat);
             groupBox1.Controls.Add(cboLoaiSanPham);
-            groupBox1.Location = new Point(12, 50);
+            groupBox1.Location = new Point(14, 58);
             groupBox1.Name = "groupBox1";
-            groupBox1.Size = new Size(1192, 195);
+            groupBox1.Size = new Size(1341, 224);
             groupBox1.TabIndex = 0;
             groupBox1.TabStop = false;
             groupBox1.Text = "Thông tin tivi";
             // 
             // txtID
             // 
-            txtID.Location = new Point(144, 24);
+            txtID.Location = new Point(162, 28);
             txtID.Name = "txtID";
-            txtID.Size = new Size(181, 27);
+            txtID.Size = new Size(203, 30);
             txtID.TabIndex = 15;
             // 
             // label8
             // 
             label8.AutoSize = true;
-            label8.Location = new Point(35, 31);
+            label8.Location = new Point(39, 36);
             label8.Name = "label8";
-            label8.Size = new Size(54, 20);
+            label8.Size = new Size(61, 23);
             label8.TabIndex = 14;
             label8.Text = "Mã tivi";
             // 
             // btnDoiAnh
             // 
-            btnDoiAnh.Location = new Point(1060, 79);
+            btnDoiAnh.FlatStyle = FlatStyle.Flat;
+            btnDoiAnh.Location = new Point(1192, 91);
             btnDoiAnh.Name = "btnDoiAnh";
-            btnDoiAnh.Size = new Size(94, 29);
+            btnDoiAnh.Size = new Size(106, 33);
             btnDoiAnh.TabIndex = 13;
             btnDoiAnh.Text = "Đổi ảnh";
             btnDoiAnh.UseVisualStyleBackColor = true;
@@ -124,97 +125,97 @@ namespace QuanLyCuaHangTivi.Forms
             // 
             // picHinhAnh
             // 
-            picHinhAnh.Location = new Point(656, 27);
+            picHinhAnh.Location = new Point(738, 31);
             picHinhAnh.Name = "picHinhAnh";
-            picHinhAnh.Size = new Size(366, 145);
+            picHinhAnh.Size = new Size(412, 167);
             picHinhAnh.SizeMode = PictureBoxSizeMode.Zoom;
             picHinhAnh.TabIndex = 12;
             picHinhAnh.TabStop = false;
             // 
             // numSoLuong
             // 
-            numSoLuong.Location = new Point(480, 88);
+            numSoLuong.Location = new Point(540, 101);
             numSoLuong.Maximum = new decimal(new int[] { 1000000000, 0, 0, 0 });
             numSoLuong.Name = "numSoLuong";
-            numSoLuong.Size = new Size(150, 27);
+            numSoLuong.Size = new Size(169, 30);
             numSoLuong.TabIndex = 11;
             numSoLuong.ThousandsSeparator = true;
             // 
             // numDonGia
             // 
-            numDonGia.Location = new Point(480, 36);
+            numDonGia.Location = new Point(540, 41);
             numDonGia.Maximum = new decimal(new int[] { 1000000000, 0, 0, 0 });
             numDonGia.Name = "numDonGia";
-            numDonGia.Size = new Size(150, 27);
+            numDonGia.Size = new Size(169, 30);
             numDonGia.TabIndex = 10;
             numDonGia.ThousandsSeparator = true;
             // 
             // label7
             // 
             label7.AutoSize = true;
-            label7.Location = new Point(368, 88);
+            label7.Location = new Point(414, 101);
             label7.Name = "label7";
-            label7.Size = new Size(69, 20);
+            label7.Size = new Size(78, 23);
             label7.TabIndex = 9;
             label7.Text = "Số lượng";
             // 
             // label6
             // 
             label6.AutoSize = true;
-            label6.Location = new Point(368, 36);
+            label6.Location = new Point(414, 41);
             label6.Name = "label6";
-            label6.Size = new Size(62, 20);
+            label6.Size = new Size(70, 23);
             label6.TabIndex = 8;
             label6.Text = "Đơn giá";
             // 
             // txtMoTa
             // 
-            txtMoTa.Location = new Point(144, 105);
+            txtMoTa.Location = new Point(162, 121);
             txtMoTa.Multiline = true;
             txtMoTa.Name = "txtMoTa";
-            txtMoTa.Size = new Size(181, 27);
+            txtMoTa.Size = new Size(203, 30);
             txtMoTa.TabIndex = 7;
             // 
             // txtTenSanPham
             // 
-            txtTenSanPham.Location = new Point(144, 65);
+            txtTenSanPham.Location = new Point(162, 75);
             txtTenSanPham.Name = "txtTenSanPham";
-            txtTenSanPham.Size = new Size(181, 27);
+            txtTenSanPham.Size = new Size(203, 30);
             txtTenSanPham.TabIndex = 6;
             // 
             // label5
             // 
             label5.AutoSize = true;
-            label5.Location = new Point(35, 105);
+            label5.Location = new Point(39, 121);
             label5.Name = "label5";
-            label5.Size = new Size(48, 20);
+            label5.Size = new Size(55, 23);
             label5.TabIndex = 5;
             label5.Text = "Mô tả";
             // 
             // label4
             // 
             label4.AutoSize = true;
-            label4.Location = new Point(17, 65);
+            label4.Location = new Point(19, 75);
             label4.Name = "label4";
-            label4.Size = new Size(100, 20);
+            label4.Size = new Size(116, 23);
             label4.TabIndex = 4;
             label4.Text = "Tên sản phẩm";
             // 
             // label3
             // 
             label3.AutoSize = true;
-            label3.Location = new Point(349, 145);
+            label3.Location = new Point(393, 167);
             label3.Name = "label3";
-            label3.Size = new Size(103, 20);
+            label3.Size = new Size(120, 23);
             label3.TabIndex = 3;
             label3.Text = "Hãng sản xuất";
             // 
             // label2
             // 
             label2.AutoSize = true;
-            label2.Location = new Point(17, 145);
+            label2.Location = new Point(19, 167);
             label2.Name = "label2";
-            label2.Size = new Size(105, 20);
+            label2.Size = new Size(121, 23);
             label2.TabIndex = 2;
             label2.Text = "Loại sản phẩm";
             // 
@@ -222,26 +223,26 @@ namespace QuanLyCuaHangTivi.Forms
             // 
             cboHangSanXuat.DropDownStyle = ComboBoxStyle.DropDownList;
             cboHangSanXuat.FormattingEnabled = true;
-            cboHangSanXuat.Location = new Point(480, 142);
+            cboHangSanXuat.Location = new Point(540, 163);
             cboHangSanXuat.Name = "cboHangSanXuat";
-            cboHangSanXuat.Size = new Size(151, 28);
+            cboHangSanXuat.Size = new Size(169, 31);
             cboHangSanXuat.TabIndex = 1;
             // 
             // cboLoaiSanPham
             // 
             cboLoaiSanPham.DropDownStyle = ComboBoxStyle.DropDownList;
             cboLoaiSanPham.FormattingEnabled = true;
-            cboLoaiSanPham.Location = new Point(144, 147);
+            cboLoaiSanPham.Location = new Point(162, 169);
             cboLoaiSanPham.Name = "cboLoaiSanPham";
-            cboLoaiSanPham.Size = new Size(181, 28);
+            cboLoaiSanPham.Size = new Size(203, 31);
             cboLoaiSanPham.TabIndex = 0;
             // 
             // groupBox2
             // 
             groupBox2.Controls.Add(dgvSanPham);
-            groupBox2.Location = new Point(12, 251);
+            groupBox2.Location = new Point(14, 289);
             groupBox2.Name = "groupBox2";
-            groupBox2.Size = new Size(1395, 218);
+            groupBox2.Size = new Size(1569, 251);
             groupBox2.TabIndex = 1;
             groupBox2.TabStop = false;
             groupBox2.Text = "Danh sách tivi";
@@ -254,13 +255,12 @@ namespace QuanLyCuaHangTivi.Forms
             dgvSanPham.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             dgvSanPham.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dgvSanPham.Columns.AddRange(new DataGridViewColumn[] { ID, TenSanPham, LoaiSanPham, HangSanXuat, DonGia, SoLuong, HinhAnh });
-            dgvSanPham.Location = new Point(17, 24);
+            dgvSanPham.Location = new Point(19, 28);
             dgvSanPham.Name = "dgvSanPham";
             dgvSanPham.RowHeadersWidth = 51;
-            dgvSanPham.Size = new Size(1360, 188);
+            dgvSanPham.Size = new Size(1530, 216);
             dgvSanPham.TabIndex = 0;
             dgvSanPham.CellClick += dgvSanPham_CellClick;
-            
             dgvSanPham.CellFormatting += dgvSanPham_CellFormatting;
             // 
             // ID
@@ -318,7 +318,7 @@ namespace QuanLyCuaHangTivi.Forms
             // 
             label1.AutoSize = true;
             label1.Font = new Font("Times New Roman", 19.8000011F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label1.Location = new Point(614, 18);
+            label1.Location = new Point(691, 21);
             label1.Name = "label1";
             label1.Size = new Size(254, 38);
             label1.TabIndex = 2;
@@ -326,69 +326,99 @@ namespace QuanLyCuaHangTivi.Forms
             // 
             // btnThoat
             // 
-            btnThoat.Location = new Point(1310, 190);
+            btnThoat.BackColor = Color.MistyRose;
+            btnThoat.Cursor = Cursors.Hand;
+            btnThoat.FlatStyle = FlatStyle.Flat;
+            btnThoat.Font = new Font("Segoe UI", 10.2F);
+            btnThoat.ForeColor = SystemColors.Desktop;
+            btnThoat.Location = new Point(1474, 218);
             btnThoat.Name = "btnThoat";
-            btnThoat.Size = new Size(94, 29);
+            btnThoat.Size = new Size(106, 33);
             btnThoat.TabIndex = 32;
             btnThoat.Text = "Thoát";
-            btnThoat.UseVisualStyleBackColor = true;
+            btnThoat.UseVisualStyleBackColor = false;
             btnThoat.Click += btnThoat_Click;
             // 
             // btnHuy
             // 
-            btnHuy.Location = new Point(1310, 137);
+            btnHuy.BackColor = Color.FromArgb(255, 255, 128);
+            btnHuy.Cursor = Cursors.Hand;
+            btnHuy.FlatStyle = FlatStyle.Flat;
+            btnHuy.Font = new Font("Segoe UI", 10.2F);
+            btnHuy.ForeColor = SystemColors.Desktop;
+            btnHuy.Location = new Point(1474, 158);
             btnHuy.Name = "btnHuy";
-            btnHuy.Size = new Size(94, 29);
+            btnHuy.Size = new Size(106, 33);
             btnHuy.TabIndex = 31;
             btnHuy.Text = "Huỷ";
-            btnHuy.UseVisualStyleBackColor = true;
+            btnHuy.UseVisualStyleBackColor = false;
             btnHuy.Click += btnHuy_Click;
             // 
             // btnLuu
             // 
-            btnLuu.Location = new Point(1310, 86);
+            btnLuu.BackColor = Color.FromArgb(128, 255, 128);
+            btnLuu.Cursor = Cursors.Hand;
+            btnLuu.FlatStyle = FlatStyle.Flat;
+            btnLuu.Font = new Font("Segoe UI", 10.2F);
+            btnLuu.ForeColor = SystemColors.Desktop;
+            btnLuu.Location = new Point(1474, 99);
             btnLuu.Name = "btnLuu";
-            btnLuu.Size = new Size(94, 29);
+            btnLuu.Size = new Size(106, 33);
             btnLuu.TabIndex = 30;
             btnLuu.Text = "Lưu";
-            btnLuu.UseVisualStyleBackColor = true;
+            btnLuu.UseVisualStyleBackColor = false;
             btnLuu.Click += btnLuu_Click;
             // 
             // btnXoa
             // 
-            btnXoa.Location = new Point(1210, 190);
+            btnXoa.BackColor = Color.Red;
+            btnXoa.Cursor = Cursors.Hand;
+            btnXoa.FlatStyle = FlatStyle.Flat;
+            btnXoa.Font = new Font("Segoe UI", 10.2F);
+            btnXoa.ForeColor = SystemColors.Desktop;
+            btnXoa.Location = new Point(1361, 218);
             btnXoa.Name = "btnXoa";
-            btnXoa.Size = new Size(94, 29);
+            btnXoa.Size = new Size(106, 33);
             btnXoa.TabIndex = 29;
             btnXoa.Text = "Xoá";
-            btnXoa.UseVisualStyleBackColor = true;
+            btnXoa.UseVisualStyleBackColor = false;
             btnXoa.Click += btnXoa_Click;
             // 
             // btnSua
             // 
-            btnSua.Location = new Point(1210, 137);
+            btnSua.BackColor = Color.Yellow;
+            btnSua.Cursor = Cursors.Hand;
+            btnSua.FlatStyle = FlatStyle.Flat;
+            btnSua.Font = new Font("Segoe UI", 10.2F);
+            btnSua.ForeColor = SystemColors.Desktop;
+            btnSua.Location = new Point(1361, 158);
             btnSua.Name = "btnSua";
-            btnSua.Size = new Size(94, 29);
+            btnSua.Size = new Size(106, 33);
             btnSua.TabIndex = 28;
             btnSua.Text = "Sửa";
-            btnSua.UseVisualStyleBackColor = true;
+            btnSua.UseVisualStyleBackColor = false;
             btnSua.Click += btnSua_Click;
             // 
             // btnThem
             // 
-            btnThem.Location = new Point(1210, 86);
+            btnThem.BackColor = Color.FromArgb(192, 192, 255);
+            btnThem.Cursor = Cursors.Hand;
+            btnThem.FlatStyle = FlatStyle.Flat;
+            btnThem.Font = new Font("Segoe UI", 10.2F);
+            btnThem.ForeColor = SystemColors.Desktop;
+            btnThem.Location = new Point(1361, 99);
             btnThem.Name = "btnThem";
-            btnThem.Size = new Size(94, 29);
+            btnThem.Size = new Size(106, 33);
             btnThem.TabIndex = 27;
             btnThem.Text = "Thêm";
-            btnThem.UseVisualStyleBackColor = true;
+            btnThem.UseVisualStyleBackColor = false;
             btnThem.Click += btnThem_Click;
             // 
             // frmSanPham
             // 
-            AutoScaleDimensions = new SizeF(8F, 20F);
+            AutoScaleDimensions = new SizeF(9F, 23F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(1419, 497);
+            ClientSize = new Size(1596, 572);
             Controls.Add(btnThoat);
             Controls.Add(btnHuy);
             Controls.Add(btnLuu);
@@ -398,6 +428,7 @@ namespace QuanLyCuaHangTivi.Forms
             Controls.Add(label1);
             Controls.Add(groupBox2);
             Controls.Add(groupBox1);
+            Font = new Font("Segoe UI", 10.2F, FontStyle.Regular, GraphicsUnit.Point, 0);
             Name = "frmSanPham";
             Text = "Tivi";
             Load += frmSanPham_Load;

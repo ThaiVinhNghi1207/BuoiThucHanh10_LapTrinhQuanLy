@@ -84,6 +84,9 @@ namespace QuanLyCuaHangTivi.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("ID"));
 
+                    b.Property<string>("GhiChuHoaDon")
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<int>("KhachHangID")
                         .HasColumnType("int");
 
@@ -91,9 +94,6 @@ namespace QuanLyCuaHangTivi.Migrations
                         .HasColumnType("datetime2");
 
                     b.Property<int>("NhanVienID")
-                        .HasColumnType("int");
-
-                    b.Property<int>("TongTien")
                         .HasColumnType("int");
 
                     b.HasKey("ID");
@@ -113,7 +113,7 @@ namespace QuanLyCuaHangTivi.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("ID"));
 
-                    b.Property<int>("DonGia")
+                    b.Property<int>("DonGiaBan")
                         .HasColumnType("int");
 
                     b.Property<int>("HoaDonID")
@@ -122,8 +122,8 @@ namespace QuanLyCuaHangTivi.Migrations
                     b.Property<int>("SanPhamID")
                         .HasColumnType("int");
 
-                    b.Property<int>("SoLuong")
-                        .HasColumnType("int");
+                    b.Property<short>("SoLuongBan")
+                        .HasColumnType("smallint");
 
                     b.HasKey("ID");
 
@@ -337,7 +337,7 @@ namespace QuanLyCuaHangTivi.Migrations
             modelBuilder.Entity("QuanLyCuaHangTivi.Data.BaoHanh", b =>
                 {
                     b.HasOne("QuanLyCuaHangTivi.Data.HoaDon", "HoaDon")
-                        .WithMany("BaoHanh")
+                        .WithMany()
                         .HasForeignKey("HoaDonID")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
@@ -455,8 +455,6 @@ namespace QuanLyCuaHangTivi.Migrations
 
             modelBuilder.Entity("QuanLyCuaHangTivi.Data.HoaDon", b =>
                 {
-                    b.Navigation("BaoHanh");
-
                     b.Navigation("HoaDon_ChiTiet");
                 });
 
