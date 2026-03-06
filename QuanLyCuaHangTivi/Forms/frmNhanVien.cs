@@ -1,4 +1,5 @@
 ﻿using QuanLyCuaHangTivi.Data;
+using System.ComponentModel.DataAnnotations.Schema;
 using System;
 using System.Linq;
 using System.Windows.Forms;
@@ -14,7 +15,9 @@ namespace QuanLyCuaHangTivi.Forms
 
         public frmNhanVien()
         {
+            ThietKeUI.ApDungGiaoDien(this);
             InitializeComponent();
+           
         }
 
         private void BatTatChucNang(bool trangThai)
@@ -76,6 +79,7 @@ namespace QuanLyCuaHangTivi.Forms
         {
             LoadDuLieu();
         }
+
 
         private void btnThem_Click(object sender, EventArgs e)
         {

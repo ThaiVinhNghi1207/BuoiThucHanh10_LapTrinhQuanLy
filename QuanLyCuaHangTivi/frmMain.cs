@@ -39,28 +39,31 @@ namespace QuanLyCuaHangTivi
 
         // --- SỰ KIỆN CLICK CÁC NÚT MENU ---
 
+
+        private void btnTrangChu_Click(object sender, EventArgs e)
+        {
+            // Gọi hàm mở form và truyền vào frmSanPham
+            OpenChildForm(new frmTrangChu());
+
+            // (Tùy chọn) Đổi màu tiêu đề hoặc làm gì đó...
+            //  lblTitle.Text = "CHÀO MỪNG ĐẾN VỚI QUẢN LÝ CỬA HÀNG TIVI TVN";
+        }
+
         private void btnSanPham_Click(object sender, EventArgs e)
         {
             // Gọi hàm mở form và truyền vào frmSanPham
             OpenChildForm(new frmSanPham());
 
             // (Tùy chọn) Đổi màu tiêu đề hoặc làm gì đó...
-           // lblTitle.Text = "QUẢN LÝ SẢN PHẨM";
+            // lblTitle.Text = "QUẢN LÝ SẢN PHẨM";
         }
-        private void btnTrangChu_Click(object sender, EventArgs e)
-        {
-            // Gọi hàm mở form và truyền vào frmSanPham
-            OpenChildForm(new frmMain());
-
-            // (Tùy chọn) Đổi màu tiêu đề hoặc làm gì đó...
-          //  lblTitle.Text = "CHÀO MỪNG ĐẾN VỚI QUẢN LÝ CỬA HÀNG TIVI TVN";
-        }
+        
 
         private void btnLoai_Click(object sender, EventArgs e)
         {
             // Ví dụ bạn có form Loại
-             OpenChildForm(new frmLoaiSanPham()); 
-           // lblTitle.Text = "DANH MỤC LOẠI SẢN PHẨM";
+            OpenChildForm(new frmLoaiSanPham());
+            // lblTitle.Text = "DANH MỤC LOẠI SẢN PHẨM";
         }
         private void btnNhaCungCap_Click(object sender, EventArgs e)
         {
@@ -68,7 +71,7 @@ namespace QuanLyCuaHangTivi
             OpenChildForm(new frmNhaCungCap());
 
             // (Tùy chọn) Đổi màu tiêu đề hoặc làm gì đó...
-         //   lblTitle.Text = "QUẢN LÝ NHÀ CUNG CẤP";
+            //   lblTitle.Text = "QUẢN LÝ NHÀ CUNG CẤP";
         }
         private void btnNhanVien_Click(object sender, EventArgs e)
         {
@@ -76,7 +79,7 @@ namespace QuanLyCuaHangTivi
             OpenChildForm(new frmNhanVien());
 
             // (Tùy chọn) Đổi màu tiêu đề hoặc làm gì đó...
-          //  lblTitle.Text = "QUẢN LÝ NHÂN VIÊN";
+            //  lblTitle.Text = "QUẢN LÝ NHÂN VIÊN";
         }
         private void btnKhachHang_Click(object sender, EventArgs e)
         {
@@ -84,9 +87,16 @@ namespace QuanLyCuaHangTivi
             OpenChildForm(new frmKhachHang());
 
             // (Tùy chọn) Đổi màu tiêu đề hoặc làm gì đó...
-           // lblTitle.Text = "QUẢN LÝ KHÁCH HÀNG";
+            // lblTitle.Text = "QUẢN LÝ KHÁCH HÀNG";
         }
         private void btnThoat_Click(object sender, EventArgs e) { this.Close(); }
+
+        private void btnHoaDon_Click(object sender, EventArgs e)
+        {
+            OpenChildForm(new frmHoaDon());
+        }
+
+        
     }
 }
 

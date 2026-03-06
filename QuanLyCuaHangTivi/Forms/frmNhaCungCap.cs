@@ -14,6 +14,7 @@ namespace QuanLyCuaHangTivi.Forms
 
         public frmNhaCungCap()
         {
+            ThietKeUI.ApDungGiaoDien(this);
             InitializeComponent();
         }
 
@@ -58,6 +59,7 @@ namespace QuanLyCuaHangTivi.Forms
 
         private void frmNhaCungCap_Load(object sender, EventArgs e)
         {
+            dataGridView.AutoGenerateColumns = false;
             LoadDuLieu();
         }
 

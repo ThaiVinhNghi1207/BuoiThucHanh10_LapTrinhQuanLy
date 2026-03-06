@@ -33,6 +33,7 @@ namespace QuanLyCuaHangTivi
         {
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(frmMain));
             pnlMenu = new Panel();
+            btnHoaDon = new Button();
             btnTrangChu = new Button();
             btnNhanVien = new Button();
             btnKhachHang = new Button();
@@ -49,6 +50,7 @@ namespace QuanLyCuaHangTivi
             // pnlMenu
             // 
             pnlMenu.BackColor = Color.FromArgb(24, 30, 54);
+            pnlMenu.Controls.Add(btnHoaDon);
             pnlMenu.Controls.Add(btnTrangChu);
             pnlMenu.Controls.Add(btnNhanVien);
             pnlMenu.Controls.Add(btnKhachHang);
@@ -62,6 +64,20 @@ namespace QuanLyCuaHangTivi
             pnlMenu.Size = new Size(250, 593);
             pnlMenu.TabIndex = 0;
             // 
+            // btnHoaDon
+            // 
+            btnHoaDon.BackColor = Color.Crimson;
+            btnHoaDon.FlatStyle = FlatStyle.Flat;
+            btnHoaDon.ForeColor = Color.White;
+            btnHoaDon.Location = new Point(0, 349);
+            btnHoaDon.Name = "btnHoaDon";
+            btnHoaDon.Size = new Size(250, 53);
+            btnHoaDon.TabIndex = 8;
+            btnHoaDon.Text = "Hoá đơn";
+            btnHoaDon.TextAlign = ContentAlignment.MiddleLeft;
+            btnHoaDon.UseVisualStyleBackColor = false;
+            btnHoaDon.Click += btnHoaDon_Click;
+            // 
             // btnTrangChu
             // 
             btnTrangChu.BackColor = Color.Crimson;
@@ -69,7 +85,7 @@ namespace QuanLyCuaHangTivi
             btnTrangChu.ForeColor = Color.White;
             btnTrangChu.Location = new Point(0, 0);
             btnTrangChu.Name = "btnTrangChu";
-            btnTrangChu.Size = new Size(250, 70);
+            btnTrangChu.Size = new Size(250, 46);
             btnTrangChu.TabIndex = 7;
             btnTrangChu.Text = "Trang chủ";
             btnTrangChu.TextAlign = ContentAlignment.MiddleLeft;
@@ -81,9 +97,9 @@ namespace QuanLyCuaHangTivi
             btnNhanVien.BackColor = Color.Crimson;
             btnNhanVien.FlatStyle = FlatStyle.Flat;
             btnNhanVien.ForeColor = Color.White;
-            btnNhanVien.Location = new Point(0, 434);
+            btnNhanVien.Location = new Point(0, 300);
             btnNhanVien.Name = "btnNhanVien";
-            btnNhanVien.Size = new Size(250, 72);
+            btnNhanVien.Size = new Size(250, 53);
             btnNhanVien.TabIndex = 6;
             btnNhanVien.Text = "Nhân viên";
             btnNhanVien.TextAlign = ContentAlignment.MiddleLeft;
@@ -95,9 +111,9 @@ namespace QuanLyCuaHangTivi
             btnKhachHang.BackColor = Color.Crimson;
             btnKhachHang.FlatStyle = FlatStyle.Flat;
             btnKhachHang.ForeColor = Color.White;
-            btnKhachHang.Location = new Point(0, 355);
+            btnKhachHang.Location = new Point(0, 243);
             btnKhachHang.Name = "btnKhachHang";
-            btnKhachHang.Size = new Size(250, 79);
+            btnKhachHang.Size = new Size(250, 61);
             btnKhachHang.TabIndex = 5;
             btnKhachHang.Text = "Khách hàng";
             btnKhachHang.TextAlign = ContentAlignment.MiddleLeft;
@@ -109,9 +125,9 @@ namespace QuanLyCuaHangTivi
             btnNhaCungCap.BackColor = Color.Crimson;
             btnNhaCungCap.FlatStyle = FlatStyle.Flat;
             btnNhaCungCap.ForeColor = Color.White;
-            btnNhaCungCap.Location = new Point(0, 285);
+            btnNhaCungCap.Location = new Point(0, 191);
             btnNhaCungCap.Name = "btnNhaCungCap";
-            btnNhaCungCap.Size = new Size(250, 70);
+            btnNhaCungCap.Size = new Size(250, 55);
             btnNhaCungCap.TabIndex = 4;
             btnNhaCungCap.Text = "Nhà cung cấp";
             btnNhaCungCap.TextAlign = ContentAlignment.MiddleLeft;
@@ -123,9 +139,9 @@ namespace QuanLyCuaHangTivi
             btnHang.BackColor = Color.Crimson;
             btnHang.FlatStyle = FlatStyle.Flat;
             btnHang.ForeColor = Color.White;
-            btnHang.Location = new Point(0, 213);
+            btnHang.Location = new Point(0, 141);
             btnHang.Name = "btnHang";
-            btnHang.Size = new Size(250, 72);
+            btnHang.Size = new Size(250, 53);
             btnHang.TabIndex = 2;
             btnHang.Text = "Hãng sản xuất";
             btnHang.TextAlign = ContentAlignment.MiddleLeft;
@@ -137,9 +153,9 @@ namespace QuanLyCuaHangTivi
             btnLoai.BackColor = Color.Crimson;
             btnLoai.FlatStyle = FlatStyle.Flat;
             btnLoai.ForeColor = Color.White;
-            btnLoai.Location = new Point(0, 134);
+            btnLoai.Location = new Point(0, 89);
             btnLoai.Name = "btnLoai";
-            btnLoai.Size = new Size(250, 79);
+            btnLoai.Size = new Size(250, 55);
             btnLoai.TabIndex = 1;
             btnLoai.Text = "Loại sản phẩm";
             btnLoai.TextAlign = ContentAlignment.MiddleLeft;
@@ -151,9 +167,9 @@ namespace QuanLyCuaHangTivi
             btnSanPham.BackColor = Color.Crimson;
             btnSanPham.FlatStyle = FlatStyle.Flat;
             btnSanPham.ForeColor = Color.White;
-            btnSanPham.Location = new Point(0, 64);
+            btnSanPham.Location = new Point(0, 43);
             btnSanPham.Name = "btnSanPham";
-            btnSanPham.Size = new Size(250, 70);
+            btnSanPham.Size = new Size(250, 50);
             btnSanPham.TabIndex = 0;
             btnSanPham.Text = "Sản phẩm";
             btnSanPham.TextAlign = ContentAlignment.MiddleLeft;
@@ -166,6 +182,7 @@ namespace QuanLyCuaHangTivi
             pnlContent.BackgroundImage = (Image)resources.GetObject("pnlContent.BackgroundImage");
             pnlContent.BackgroundImageLayout = ImageLayout.Stretch;
             pnlContent.Controls.Add(tblTitle);
+            pnlContent.Dock = DockStyle.Fill;
             pnlContent.Location = new Point(250, 0);
             pnlContent.Name = "pnlContent";
             pnlContent.Size = new Size(1221, 593);
@@ -174,6 +191,7 @@ namespace QuanLyCuaHangTivi
             // tblTitle
             // 
             tblTitle.AutoSize = true;
+            tblTitle.BackColor = Color.Transparent;
             tblTitle.Font = new Font("Segoe UI", 19.8000011F, FontStyle.Bold, GraphicsUnit.Point, 0);
             tblTitle.Location = new Point(401, 0);
             tblTitle.Name = "tblTitle";
@@ -232,5 +250,6 @@ namespace QuanLyCuaHangTivi
         private Button btnNhaCungCap;
         private Button btnTrangChu;
         private Label tblTitle;
+        private Button btnHoaDon;
     }
 }

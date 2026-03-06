@@ -12,8 +12,8 @@ using QuanLyCuaHangTivi.Data;
 namespace QuanLyCuaHangTivi.Migrations
 {
     [DbContext(typeof(QLBHDbContext))]
-    [Migration("20260225080317_Update_HoaDonChiTiet")]
-    partial class Update_HoaDonChiTiet
+    [Migration("20260227024735_UpdateHoaDon_ChiTiet")]
+    partial class UpdateHoaDon_ChiTiet
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -125,8 +125,8 @@ namespace QuanLyCuaHangTivi.Migrations
                     b.Property<int>("SanPhamID")
                         .HasColumnType("int");
 
-                    b.Property<short>("SoLuongBan")
-                        .HasColumnType("smallint");
+                    b.Property<int>("SoLuongBan")
+                        .HasColumnType("int");
 
                     b.HasKey("ID");
 

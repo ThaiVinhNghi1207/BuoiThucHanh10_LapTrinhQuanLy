@@ -17,6 +17,7 @@ namespace QuanLyCuaHangTivi.Forms
 
         public frmSanPham()
         {
+            
             InitializeComponent();
         }
 

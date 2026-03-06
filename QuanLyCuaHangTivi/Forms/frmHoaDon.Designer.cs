@@ -1,5 +1,4 @@
-﻿
-namespace QuanLyCuaHangTivi.Forms
+﻿namespace QuanLyCuaHangTivi.Forms
 {
     partial class frmHoaDon
     {
@@ -29,16 +28,10 @@ namespace QuanLyCuaHangTivi.Forms
         /// </summary>
         private void InitializeComponent()
         {
-            DataGridViewCellStyle dataGridViewCellStyle3 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle4 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle1 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle2 = new DataGridViewCellStyle();
             groupBox1 = new GroupBox();
-            dgvHoaDon = new DataGridView();
-            ID = new DataGridViewTextBoxColumn();
-            NhanVien = new DataGridViewTextBoxColumn();
-            KhachHang = new DataGridViewTextBoxColumn();
-            TongTien = new DataGridViewTextBoxColumn();
-            NgayLap = new DataGridViewTextBoxColumn();
-            ChiTiet = new DataGridViewLinkColumn();
+            dataGridView = new DataGridView();
             btnLapHoaDon = new Button();
             btnInHoaDon = new Button();
             btnSua = new Button();
@@ -46,92 +39,47 @@ namespace QuanLyCuaHangTivi.Forms
             btnThoat = new Button();
             btnTimKiem = new Button();
             btnXuat = new Button();
+            label1 = new Label();
+            txtTimKiem = new TextBox();
+            ID = new DataGridViewTextBoxColumn();
+            HoVaTenNhanVien = new DataGridViewTextBoxColumn();
+            HoVaTenKhachHang = new DataGridViewTextBoxColumn();
+            TongTien = new DataGridViewTextBoxColumn();
+            NgayLap = new DataGridViewTextBoxColumn();
+            ChiTiet = new DataGridViewLinkColumn();
             groupBox1.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)dgvHoaDon).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)dataGridView).BeginInit();
             SuspendLayout();
             // 
             // groupBox1
             // 
-            groupBox1.Controls.Add(dgvHoaDon);
-            groupBox1.Location = new Point(20, 12);
+            groupBox1.Controls.Add(dataGridView);
+            groupBox1.Location = new Point(23, 58);
             groupBox1.Name = "groupBox1";
             groupBox1.Size = new Size(1328, 285);
             groupBox1.TabIndex = 0;
             groupBox1.TabStop = false;
             groupBox1.Text = "Danh sách hoá đơn";
             // 
-            // dgvHoaDon
+            // dataGridView
             // 
-            dgvHoaDon.AllowUserToAddRows = false;
-            dgvHoaDon.AllowUserToDeleteRows = false;
-            dgvHoaDon.AllowUserToResizeRows = false;
-            dgvHoaDon.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
-            dgvHoaDon.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dgvHoaDon.Columns.AddRange(new DataGridViewColumn[] { ID, NhanVien, KhachHang, TongTien, NgayLap, ChiTiet });
-            dgvHoaDon.Location = new Point(18, 26);
-            dgvHoaDon.Name = "dgvHoaDon";
-            dgvHoaDon.RowHeadersWidth = 51;
-            dgvHoaDon.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            dgvHoaDon.Size = new Size(1303, 253);
-            dgvHoaDon.TabIndex = 0;
-            dgvHoaDon.CellContentClick += dataGridView_CellContentClick;
-            // 
-            // ID
-            // 
-            ID.DataPropertyName = "ID";
-            ID.HeaderText = "ID";
-            ID.MinimumWidth = 6;
-            ID.Name = "ID";
-            // 
-            // NhanVien
-            // 
-            NhanVien.DataPropertyName = "NhanVien";
-            NhanVien.HeaderText = "Nhân viên";
-            NhanVien.MinimumWidth = 6;
-            NhanVien.Name = "NhanVien";
-            // 
-            // KhachHang
-            // 
-            KhachHang.DataPropertyName = "KhachHang";
-            KhachHang.HeaderText = "Khách hàng";
-            KhachHang.MinimumWidth = 6;
-            KhachHang.Name = "KhachHang";
-            // 
-            // TongTien
-            // 
-            TongTien.DataPropertyName = "TongTien";
-            dataGridViewCellStyle3.Alignment = DataGridViewContentAlignment.MiddleCenter;
-            dataGridViewCellStyle3.Font = new Font("Microsoft Sans Serif", 7.8F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            dataGridViewCellStyle3.Format = "N2";
-            dataGridViewCellStyle3.NullValue = "1000";
-            TongTien.DefaultCellStyle = dataGridViewCellStyle3;
-            TongTien.HeaderText = "Tổng tiền";
-            TongTien.MinimumWidth = 6;
-            TongTien.Name = "TongTien";
-            // 
-            // NgayLap
-            // 
-            NgayLap.DataPropertyName = "NgayLap";
-            dataGridViewCellStyle4.Alignment = DataGridViewContentAlignment.MiddleCenter;
-            dataGridViewCellStyle4.Format = "d";
-            dataGridViewCellStyle4.NullValue = null;
-            NgayLap.DefaultCellStyle = dataGridViewCellStyle4;
-            NgayLap.HeaderText = "Ngày lập";
-            NgayLap.MinimumWidth = 6;
-            NgayLap.Name = "NgayLap";
-            // 
-            // ChiTiet
-            // 
-            ChiTiet.DataPropertyName = "ChiTiet";
-            ChiTiet.HeaderText = "Chi tiết";
-            ChiTiet.MinimumWidth = 6;
-            ChiTiet.Name = "ChiTiet";
-            ChiTiet.Resizable = DataGridViewTriState.True;
-            ChiTiet.SortMode = DataGridViewColumnSortMode.Automatic;
+            dataGridView.AllowUserToAddRows = false;
+            dataGridView.AllowUserToDeleteRows = false;
+            dataGridView.AllowUserToResizeRows = false;
+            dataGridView.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+            dataGridView.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            dataGridView.Columns.AddRange(new DataGridViewColumn[] { ID, HoVaTenNhanVien, HoVaTenKhachHang, TongTien, NgayLap, ChiTiet });
+            dataGridView.Location = new Point(19, 32);
+            dataGridView.Name = "dataGridView";
+            dataGridView.RowHeadersWidth = 51;
+            dataGridView.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
+            dataGridView.Size = new Size(1303, 253);
+            dataGridView.TabIndex = 0;
+            dataGridView.CellContentClick += dataGridView_CellContentClick;
             // 
             // btnLapHoaDon
             // 
-            btnLapHoaDon.Location = new Point(64, 367);
+            btnLapHoaDon.Location = new Point(74, 371);
             btnLapHoaDon.Name = "btnLapHoaDon";
             btnLapHoaDon.Size = new Size(138, 29);
             btnLapHoaDon.TabIndex = 1;
@@ -141,7 +89,7 @@ namespace QuanLyCuaHangTivi.Forms
             // 
             // btnInHoaDon
             // 
-            btnInHoaDon.Location = new Point(270, 367);
+            btnInHoaDon.Location = new Point(92, 425);
             btnInHoaDon.Name = "btnInHoaDon";
             btnInHoaDon.Size = new Size(94, 29);
             btnInHoaDon.TabIndex = 2;
@@ -151,7 +99,7 @@ namespace QuanLyCuaHangTivi.Forms
             // 
             // btnSua
             // 
-            btnSua.Location = new Point(510, 367);
+            btnSua.Location = new Point(321, 371);
             btnSua.Name = "btnSua";
             btnSua.Size = new Size(94, 29);
             btnSua.TabIndex = 3;
@@ -161,7 +109,7 @@ namespace QuanLyCuaHangTivi.Forms
             // 
             // btnXoa
             // 
-            btnXoa.Location = new Point(710, 367);
+            btnXoa.Location = new Point(331, 425);
             btnXoa.Name = "btnXoa";
             btnXoa.Size = new Size(94, 29);
             btnXoa.TabIndex = 4;
@@ -171,7 +119,7 @@ namespace QuanLyCuaHangTivi.Forms
             // 
             // btnThoat
             // 
-            btnThoat.Location = new Point(887, 367);
+            btnThoat.Location = new Point(559, 371);
             btnThoat.Name = "btnThoat";
             btnThoat.Size = new Size(94, 29);
             btnThoat.TabIndex = 5;
@@ -181,7 +129,7 @@ namespace QuanLyCuaHangTivi.Forms
             // 
             // btnTimKiem
             // 
-            btnTimKiem.Location = new Point(1061, 367);
+            btnTimKiem.Location = new Point(803, 399);
             btnTimKiem.Name = "btnTimKiem";
             btnTimKiem.Size = new Size(94, 29);
             btnTimKiem.TabIndex = 6;
@@ -191,19 +139,93 @@ namespace QuanLyCuaHangTivi.Forms
             // 
             // btnXuat
             // 
-            btnXuat.Location = new Point(1228, 367);
+            btnXuat.Location = new Point(559, 425);
             btnXuat.Name = "btnXuat";
             btnXuat.Size = new Size(94, 29);
             btnXuat.TabIndex = 7;
             btnXuat.Text = "Xuất Excel";
             btnXuat.UseVisualStyleBackColor = true;
-            btnXuat.Click += btnXuat_Click;
+            btnXuat.Click += btnXuatExcel_Click;
+            // 
+            // label1
+            // 
+            label1.AutoSize = true;
+            label1.Font = new Font("Segoe UI", 19.8000011F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            label1.Location = new Point(559, 9);
+            label1.Name = "label1";
+            label1.Size = new Size(338, 46);
+            label1.TabIndex = 8;
+            label1.Text = "QUẢN LÝ HOÁ ĐƠN";
+            // 
+            // txtTimKiem
+            // 
+            txtTimKiem.Location = new Point(940, 399);
+            txtTimKiem.Name = "txtTimKiem";
+            txtTimKiem.Size = new Size(125, 27);
+            txtTimKiem.TabIndex = 9;
+            // 
+            // ID
+            // 
+            ID.DataPropertyName = "ID";
+            ID.HeaderText = "ID";
+            ID.MinimumWidth = 6;
+            ID.Name = "ID";
+            // 
+            // HoVaTenNhanVien
+            // 
+            HoVaTenNhanVien.DataPropertyName = "HoVaTenNhanVien";
+            HoVaTenNhanVien.HeaderText = "Nhân viên";
+            HoVaTenNhanVien.MinimumWidth = 6;
+            HoVaTenNhanVien.Name = "HoVaTenNhanVien";
+            // 
+            // HoVaTenKhachHang
+            // 
+            HoVaTenKhachHang.DataPropertyName = "HoVaTenKhachHang";
+            HoVaTenKhachHang.HeaderText = "Khách hàng";
+            HoVaTenKhachHang.MinimumWidth = 6;
+            HoVaTenKhachHang.Name = "HoVaTenKhachHang";
+            // 
+            // TongTien
+            // 
+            TongTien.DataPropertyName = "TongTienHoaDon";
+            dataGridViewCellStyle1.Alignment = DataGridViewContentAlignment.MiddleCenter;
+            dataGridViewCellStyle1.Font = new Font("Microsoft Sans Serif", 7.8F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            dataGridViewCellStyle1.Format = "N0";
+            dataGridViewCellStyle1.NullValue = "0";
+            TongTien.DefaultCellStyle = dataGridViewCellStyle1;
+            TongTien.HeaderText = "Tổng tiền";
+            TongTien.MinimumWidth = 6;
+            TongTien.Name = "TongTien";
+            // 
+            // NgayLap
+            // 
+            NgayLap.DataPropertyName = "NgayLap";
+            dataGridViewCellStyle2.Alignment = DataGridViewContentAlignment.MiddleCenter;
+            dataGridViewCellStyle2.Format = "dd/MM/yyyy";
+            dataGridViewCellStyle2.NullValue = null;
+            NgayLap.DefaultCellStyle = dataGridViewCellStyle2;
+            NgayLap.HeaderText = "Ngày lập";
+            NgayLap.MinimumWidth = 6;
+            NgayLap.Name = "NgayLap";
+            // 
+            // ChiTiet
+            // 
+            ChiTiet.DataPropertyName = "XemChiTiet";
+            ChiTiet.HeaderText = "Chi tiết";
+            ChiTiet.MinimumWidth = 6;
+            ChiTiet.Name = "ChiTiet";
+            ChiTiet.Resizable = DataGridViewTriState.True;
+            ChiTiet.SortMode = DataGridViewColumnSortMode.Automatic;
+            ChiTiet.Text = "Xem chi tiết";
+            ChiTiet.UseColumnTextForLinkValue = true;
             // 
             // frmHoaDon
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(1422, 479);
+            Controls.Add(txtTimKiem);
+            Controls.Add(label1);
             Controls.Add(btnXuat);
             Controls.Add(btnTimKiem);
             Controls.Add(btnThoat);
@@ -214,35 +236,17 @@ namespace QuanLyCuaHangTivi.Forms
             Controls.Add(groupBox1);
             Name = "frmHoaDon";
             Text = "Hoá đơn";
+            Load += frmHoaDon_Load;
             groupBox1.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)dgvHoaDon).EndInit();
+            ((System.ComponentModel.ISupportInitialize)dataGridView).EndInit();
             ResumeLayout(false);
-        }
-
-        private void btnXuat_Click(object sender, EventArgs e)
-        {
-            throw new NotImplementedException();
-        }
-
-        private void btnTimKiem_Click(object sender, EventArgs e)
-        {
-            throw new NotImplementedException();
-        }
-
-        private void btnInHoaDon_Click(object sender, EventArgs e)
-        {
-            throw new NotImplementedException();
-        }
-
-        private void dataGridView_CellContentClick(object sender, DataGridViewCellEventArgs e)
-        {
-            throw new NotImplementedException();
+            PerformLayout();
         }
 
         #endregion
 
         private GroupBox groupBox1;
-        private DataGridView dgvHoaDon;
+        private DataGridView dataGridView;
         private Button btnLapHoaDon;
         private Button btnInHoaDon;
         private Button btnSua;
@@ -250,9 +254,11 @@ namespace QuanLyCuaHangTivi.Forms
         private Button btnThoat;
         private Button btnTimKiem;
         private Button btnXuat;
+        private Label label1;
+        private TextBox txtTimKiem;
         private DataGridViewTextBoxColumn ID;
-        private DataGridViewTextBoxColumn NhanVien;
-        private DataGridViewTextBoxColumn KhachHang;
+        private DataGridViewTextBoxColumn HoVaTenNhanVien;
+        private DataGridViewTextBoxColumn HoVaTenKhachHang;
         private DataGridViewTextBoxColumn TongTien;
         private DataGridViewTextBoxColumn NgayLap;
         private DataGridViewLinkColumn ChiTiet;

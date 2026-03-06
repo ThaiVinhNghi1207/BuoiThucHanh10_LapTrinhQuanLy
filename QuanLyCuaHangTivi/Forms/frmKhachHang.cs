@@ -14,6 +14,7 @@ namespace QuanLyCuaHangTivi.Forms
 
         public frmKhachHang()
         {
+            ThietKeUI.ApDungGiaoDien(this);
             InitializeComponent();
         }
 
@@ -56,6 +57,7 @@ namespace QuanLyCuaHangTivi.Forms
 
         private void frmKhachHang_Load(object sender, EventArgs e)
         {
+            dataGridView.AutoGenerateColumns = false;
             LoadDuLieu();
         }
 

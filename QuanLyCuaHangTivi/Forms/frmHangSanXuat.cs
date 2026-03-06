@@ -14,7 +14,9 @@ namespace QuanLyCuaHangTivi.Forms
 
         public frmHangSanXuat()
         {
+            ThietKeUI.ApDungGiaoDien(this);
             InitializeComponent();
+            
         }
 
         // 2. Hàm bật tắt trạng thái các nút
@@ -56,6 +58,7 @@ namespace QuanLyCuaHangTivi.Forms
 
         private void frmHangSanXuat_Load(object sender, EventArgs e)
         {
+            dataGridView.AutoGenerateColumns = false;
             LoadDuLieu();
         }
 

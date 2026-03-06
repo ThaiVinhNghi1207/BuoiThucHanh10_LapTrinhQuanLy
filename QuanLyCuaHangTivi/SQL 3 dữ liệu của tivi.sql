@@ -45,6 +45,30 @@ INSERT INTO LoaiSanPham (ID, TenLoai) VALUES
 (6, N'TV Mini LED');
 SET IDENTITY_INSERT LoaiSanPham OFF;
 
+USE QuanLyCuaHangTivi; -- Đổi tên này nếu Database của bạn tên khác
+GO
+
+-- =======================================================
+-- 1. THÊM DỮ LIỆU BẢNG NHÂN VIÊN
+-- (QuyenHan: 1 = Quản lý, 0 = Nhân viên)
+-- =======================================================
+INSERT INTO NhanVien (HoVaTen, DienThoai, DiaChi, TenDangNhap, MatKhau, QuyenHan)
+VALUES 
+(N'Nguyễn Văn An', '0901234567', N'Quận 1, TP. Hồ Chí Minh', 'admin', '123456', 1),
+(N'Hoàng Thảo My', '0912345678', N'Quận 3, TP. Hồ Chí Minh', 'thaomy', '123456', 0),
+(N'Trần Trung Kiên', '0923456789', N'Hải Châu, TP. Đà Nẵng', 'kiencute', '123', 0),
+(N'Lê Tấn Phát', '0934567890', N'Ninh Kiều, TP. Cần Thơ', 'phatle', '123', 0);
+
+-- =======================================================
+-- 2. THÊM DỮ LIỆU BẢNG KHÁCH HÀNG
+-- =======================================================
+INSERT INTO KhachHang (HoVaTen, DienThoai, DiaChi)
+VALUES 
+(N'Lê Thị Kim Yến', '0987654321', N'TP. Thủ Đức, TP. Hồ Chí Minh'),
+(N'Nguyễn Huỳnh Minh Trí', '0976543210', N'Dĩ An, Bình Dương'),
+(N'Phạm Thị Mai', '0965432109', N'Biên Hòa, Đồng Nai'),
+(N'Vương Nhật Nam', '0954321098', N'Quận 10, TP. Hồ Chí Minh');
+GO
 -- =============================================
 -- 4. THÊM SẢN PHẨM TIVI (KÈM TÊN FILE ẢNH)
 -- =============================================
