@@ -30,6 +30,7 @@ namespace QuanLyCuaHangTivi.Forms
         /// </summary>
         private void InitializeComponent()
         {
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(frmSanPham));
             groupBox1 = new GroupBox();
             txtID = new TextBox();
             label8 = new Label();
@@ -431,6 +432,7 @@ namespace QuanLyCuaHangTivi.Forms
             Controls.Add(groupBox2);
             Controls.Add(groupBox1);
             Font = new Font("Segoe UI", 10.2F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            Icon = (Icon)resources.GetObject("$this.Icon");
             Name = "frmSanPham";
             Text = "Tivi";
             Load += frmSanPham_Load;

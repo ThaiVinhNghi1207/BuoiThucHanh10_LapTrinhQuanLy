@@ -62,7 +62,77 @@ namespace QuanLyCuaHangTivi.Forms
             LoadDuLieu();
         }
 
-        
-        
+        private void btnXoa_Click(object sender, EventArgs e)
+        {
+            // 1. Kiểm tra xem người dùng đã chọn dòng nào trên lưới chưa
+            if (dgvDanhSach.CurrentRow == null)
+            {
+                MessageBox.Show("Vui lòng chọn một phiếu nhập để xóa!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            // Lấy ID của phiếu nhập đang được chọn trên lưới
+            // Lưu ý: Chữ "ID" phải khớp với tên cột ID bạn định nghĩa trong hàm LoadDuLieu()
+            int maPhieuNhap = Convert.ToInt32(dgvDanhSach.CurrentRow.Cells["ID"].Value);
+
+            // 2. Hiển thị hộp thoại xác nhận (Cực kỳ quan trọng để tránh xóa nhầm)
+            DialogResult xacNhan = MessageBox.Show(
+                $"Bạn có chắc chắn muốn xóa Phiếu Nhập #{maPhieuNhap} không?\n\nHệ thống sẽ tự động trừ đi số lượng sản phẩm tương ứng trong kho!",
+                "Xác nhận xóa",
+                MessageBoxButtons.YesNo,
+                MessageBoxIcon.Warning);
+
+            if (xacNhan == DialogResult.Yes)
+            {
+                try
+                {
+                    // Tìm phiếu nhập trong Database
+                    var pn = context.PhieuNhap.Find(maPhieuNhap);
+
+                    if (pn != null)
+                    {
+                        // Lấy danh sách chi tiết của phiếu nhập này lên bộ nhớ bằng .ToList()
+                        var danhSachChiTiet = context.PhieuNhap_ChiTiet.Where(ct => ct.PhieuNhapID == maPhieuNhap).ToList();
+
+                        // =========================================================
+                        // 3. LOGIC TRỪ TRẢ LẠI KHO 
+                        // =========================================================
+                        foreach (var item in danhSachChiTiet)
+                        {
+                            var sp = context.SanPham.Find(item.SanPhamID);
+                            if (sp != null)
+                            {
+                                // Trừ đi số lượng hồi trước đã nhập
+                                sp.SoLuong -= item.SoLuong;
+
+                                // Tùy chọn: Có thể kiểm tra nếu số lượng < 0 thì set về 0 hoặc cảnh báo
+                                if (sp.SoLuong < 0)
+                                {
+                                    sp.SoLuong = 0;
+                                }
+                            }
+                        }
+
+                        // 4. Xóa toàn bộ chi tiết phiếu nhập trước (Ràng buộc khóa ngoại)
+                        context.PhieuNhap_ChiTiet.RemoveRange(danhSachChiTiet);
+
+                        // 5. Xóa phiếu nhập cha
+                        context.PhieuNhap.Remove(pn);
+
+                        // Lưu tất cả thay đổi (Trừ kho + Xóa chi tiết + Xóa phiếu) vào Database
+                        context.SaveChanges();
+
+                        MessageBox.Show("Đã xóa phiếu nhập và cập nhật lại kho thành công!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
+
+                        // 6. Tải lại dữ liệu lên DataGridView để thấy kết quả mới nhất
+                        LoadDuLieu();
+                    }
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show("Có lỗi xảy ra trong quá trình xóa: " + ex.Message, "Lỗi hệ thống", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                }
+            }
         }
     }
+}

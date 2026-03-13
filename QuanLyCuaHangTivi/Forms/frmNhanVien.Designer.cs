@@ -29,6 +29,7 @@ namespace QuanLyCuaHangTivi.Forms
         /// </summary>
         private void InitializeComponent()
         {
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(frmNhanVien));
             groupBox1 = new GroupBox();
             cboQuyenHan = new ComboBox();
             txtMatKhau = new TextBox();
@@ -327,6 +328,7 @@ namespace QuanLyCuaHangTivi.Forms
             Controls.Add(label1);
             Controls.Add(groupBox2);
             Controls.Add(groupBox1);
+            Icon = (Icon)resources.GetObject("$this.Icon");
             Name = "frmNhanVien";
             Text = "Nhân viên";
             Load += frmNhanVien_Load;

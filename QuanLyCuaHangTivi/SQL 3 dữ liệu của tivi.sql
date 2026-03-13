@@ -3,12 +3,11 @@ GO
 
 -- =========================================================================
 -- PHẦN 1: XÓA SẠCH DỮ LIỆU CŨ VÀ RESET BỘ ĐẾM ID
--- Lưu ý: Xóa bảng con trước, bảng cha sau để không lỗi khóa ngoại
 -- =========================================================================
 DELETE FROM HoaDon_ChiTiet;
 DELETE FROM HoaDon;
 DELETE FROM PhieuNhap_ChiTiet; 
-DELETE FROM PhieuNhap; -- Đã bổ sung xóa bảng cha Phiếu Nhập
+DELETE FROM PhieuNhap; 
 DELETE FROM BaoHanh; 
 DELETE FROM SanPham;
 DELETE FROM LoaiSanPham;
@@ -20,33 +19,31 @@ DELETE FROM NhanVien;
 -- Reset lại bộ đếm ID về 0 cho tất cả các bảng
 DBCC CHECKIDENT('HoaDon_ChiTiet', RESEED, 0);
 DBCC CHECKIDENT('HoaDon', RESEED, 0);
-DBCC CHECKIDENT('PhieuNhap_ChiTiet', RESEED, 0); -- Đã bổ sung
-DBCC CHECKIDENT('PhieuNhap', RESEED, 0);         -- Đã bổ sung
+DBCC CHECKIDENT('PhieuNhap_ChiTiet', RESEED, 0); 
+DBCC CHECKIDENT('PhieuNhap', RESEED, 0);         
 DBCC CHECKIDENT('SanPham', RESEED, 0);
 DBCC CHECKIDENT('LoaiSanPham', RESEED, 0);
 DBCC CHECKIDENT('HangSanXuat', RESEED, 0);
 DBCC CHECKIDENT('NhaCungCap', RESEED, 0);
 DBCC CHECKIDENT('KhachHang', RESEED, 0);
 DBCC CHECKIDENT('NhanVien', RESEED, 0);
+-- Lưu ý: Không reset cho BaoHanh vì đề phòng bạn không để ID tự tăng
 GO
 
 -- =========================================================================
--- PHẦN 2: THÊM DỮ LIỆU CÁC BẢNG DANH MỤC (NHÂN VIÊN, KHÁCH, NCC, HÃNG, LOẠI)
+-- PHẦN 2: THÊM DỮ LIỆU CÁC BẢNG DANH MỤC
 -- =========================================================================
-
--- 2.1 BẢNG NHÂN VIÊN (ĐÂY CHÍNH LÀ TÀI KHOẢN ĐĂNG NHẬP CỦA BẠN NÈ)
 SET IDENTITY_INSERT NhanVien ON;
 INSERT INTO NhanVien (ID, HoVaTen, DienThoai, DiaChi, TenDangNhap, MatKhau, QuyenHan) VALUES 
-(1, N'Nguyễn Văn An', '0901234567', N'Quận 1, TP. Hồ Chí Minh', 'admin', '123456', 1),
-(2, N'Hoàng Thảo My', '0912345678', N'Quận 3, TP. Hồ Chí Minh', 'thaomy', '123456', 0),
-(3, N'Trần Trung Kiên', '0923456789', N'Hải Châu, TP. Đà Nẵng', 'kiencute', '123', 0),
+(1, N'Thái Vĩnh Nghi', '0931082845', N'Long Xuyên, An Giang', 'Bo', '123', 1),
+(2, N'Phó Bảo Phong', '0912345678', N'Long Xuyên, An Giang', 'Vu', '123', 0),
+(3, N'Huỳnh Minh Thuận', '0923456789', N'Long Xuyên, An Giang', 'Thuan', '123', 0),
 (4, N'Lê Tấn Phát', '0934567890', N'Ninh Kiều, TP. Cần Thơ', 'phatle', '123', 0),
 (5, N'Đặng Phương Nam', '0945678901', N'Gò Vấp, TP. Hồ Chí Minh', 'namdang', '123', 0),
 (6, N'Lý Nhã Kỳ', '0956789012', N'Bình Thạnh, TP. Hồ Chí Minh', 'kyly', '123', 1);
 SET IDENTITY_INSERT NhanVien OFF;
 GO
 
--- 2.2 BẢNG KHÁCH HÀNG
 SET IDENTITY_INSERT KhachHang ON;
 INSERT INTO KhachHang (ID, HoVaTen, DienThoai, DiaChi) VALUES 
 (1, N'Lê Thị Kim Yến', '0987654321', N'TP. Thủ Đức, TP. Hồ Chí Minh'),
@@ -67,7 +64,6 @@ INSERT INTO KhachHang (ID, HoVaTen, DienThoai, DiaChi) VALUES
 SET IDENTITY_INSERT KhachHang OFF;
 GO
 
--- 2.3 BẢNG NHÀ CUNG CẤP
 SET IDENTITY_INSERT NhaCungCap ON;
 INSERT INTO NhaCungCap (ID, TenNhaCungCap, DienThoai, Email, DiaChi) VALUES
 (1, N'Công ty TNHH Điện tử Samsung Vina', '02831234567', 'contact@samsung.com.vn', N'Số 2 Hải Triều, Q1, TP. HCM'),
@@ -88,7 +84,6 @@ INSERT INTO NhaCungCap (ID, TenNhaCungCap, DienThoai, Email, DiaChi) VALUES
 SET IDENTITY_INSERT NhaCungCap OFF;
 GO
 
--- 2.4 BẢNG HÃNG SẢN XUẤT
 SET IDENTITY_INSERT HangSanXuat ON;
 INSERT INTO HangSanXuat (ID, TenHangSanXuat) VALUES 
 (1, N'Sony'), (2, N'Samsung'), (3, N'LG'), (4, N'TCL'), (5, N'Casper'), 
@@ -96,7 +91,6 @@ INSERT INTO HangSanXuat (ID, TenHangSanXuat) VALUES
 SET IDENTITY_INSERT HangSanXuat OFF;
 GO
 
--- 2.5 BẢNG LOẠI SẢN PHẨM
 SET IDENTITY_INSERT LoaiSanPham ON;
 INSERT INTO LoaiSanPham (ID, TenLoai) VALUES 
 (1, N'Smart TV 4K'), (2, N'Android TV'), (3, N'Google TV'), (4, N'TV OLED'), (5, N'TV QLED'), (6, N'TV Mini LED'),
@@ -107,10 +101,8 @@ SET IDENTITY_INSERT LoaiSanPham OFF;
 GO
 
 -- =========================================================================
--- PHẦN 3: THÊM SẢN PHẨM VÀ NGHIỆP VỤ (HÓA ĐƠN, CHI TIẾT)
+-- PHẦN 3: BẢNG SẢN PHẨM (Đã sửa dấu chấm phẩy ở dòng số 10 thành dấu phẩy)
 -- =========================================================================
-
--- 3.1 BẢNG SẢN PHẨM
 SET IDENTITY_INSERT SanPham ON;
 INSERT INTO SanPham (ID, LoaiSanPhamID, HangSanXuatID, TenSanPham, DonGia, SoLuong, HinhAnh, MoTa) VALUES 
 (1, 3, 1, N'Google Tivi Sony 4K 55 inch KD-55X80L', 16400000, 20, 'sony_55x80l.jpg', N'Bộ xử lý X1 4K HDR, Âm thanh vòm Dolby Atmos.'),
@@ -122,11 +114,23 @@ INSERT INTO SanPham (ID, LoaiSanPhamID, HangSanXuatID, TenSanPham, DonGia, SoLuo
 (7, 1, 3, N'Smart Tivi LG 4K 50 inch 50UQ7550', 9200000, 40, 'lg_4k_50.jpg', N'Màn hình 4K UHD sắc nét, Filmmaker Mode.'),
 (8, 3, 4, N'Google Tivi TCL 4K 55 inch 55P737', 7990000, 60, 'tcl_55p737.jpg', N'Điều khiển giọng nói rảnh tay, Viền siêu mỏng.'),
 (9, 2, 6, N'Android Tivi Xiaomi A Pro 43 inch 4K', 6490000, 45, 'xiaomi_apro_43.jpg', N'Thiết kế kim loại, Dolby Audio, DTS-X.'),
-(10, 2, 6, N'Android Tivi Xiaomi P1 55 inch', 7990000, 30, 'xiaomi_p1_55.jpg', N'Góc nhìn rộng 178 độ, Google Assistant.');
+(10, 2, 6, N'Android Tivi Xiaomi P1 55 inch', 7990000, 30, 'xiaomi_p1_55.jpg', N'Góc nhìn rộng 178 độ, Google Assistant.'),
+(11, 1, 3, N'Smart Tivi LG NanoCell 4K 65 inch', 15900000, 20, 'lg_nanocell_65.jpg', N'Màu sắc thuần khiết, bộ xử lý α5 Gen5 4K.'),
+(12, 9, 2, N'Smart Tivi Khung Tranh The Frame Samsung', 25500000, 10, 'samsung_theframe_55.jpg', N'Thiết kế khung tranh nghệ thuật, chống chói.'),
+(13, 1, 1, N'Google Tivi Sony Bravia 4K 85 inch', 65900000, 5, 'sony_bravia_85.jpg', N'Màn hình khổng lồ, công nghệ Triluminos Pro.'),
+(14, 6, 4, N'Smart Tivi TCL Mini LED 65 inch', 28900000, 15, 'tcl_miniled_65.jpg', N'Độ sáng cực cao, tần số quét 144Hz chơi game.'),
+(15, 5, 5, N'Android Tivi Casper QLED 55 inch', 10500000, 25, 'casper_qled_55.jpg', N'Chấm lượng tử QLED, thiết kế tràn viền.'),
+(16, 2, 7, N'Android Tivi Sharp 42 inch', 5200000, 40, 'sharp_42_fhd.jpg', N'Âm thanh Dolby Audio, công nghệ Nhật Bản.'),
+(17, 1, 8, N'Smart Tivi Toshiba 4K 50 inch', 8500000, 30, 'toshiba_4k_50.jpg', N'Bộ xử lý Regza Engine 4K, công nghệ bù trừ chuyển động.'),
+(18, 1, 9, N'Smart Tivi Coocaa 4K 55 inch', 7200000, 35, 'coocaa_4k_55.jpg', N'Màn hình bảo vệ mắt, viền siêu mỏng vô cực.'),
+(19, 4, 3, N'Smart Tivi OLED Evo LG 77 inch', 85000000, 3, 'lg_oledevo_77.jpg', N'Độ sáng tăng cường 20%, thiết kế mỏng như giấy.'),
+(20, 1, 2, N'Smart Tivi Samsung Crystal 4K 65 inch', 13500000, 40, 'samsung_crystal_65.jpg', N'Màu sắc sống động, thiết kế AirSlim tinh tế.');
 SET IDENTITY_INSERT SanPham OFF;
 GO
 
--- 3.2 BẢNG HÓA ĐƠN
+-- =========================================================================
+-- PHẦN 4: HÓA ĐƠN & CHI TIẾT
+-- =========================================================================
 SET IDENTITY_INSERT HoaDon ON;
 INSERT INTO HoaDon (ID, NhanVienID, KhachHangID, NgayLap, GhiChuHoaDon) VALUES
 (1, 1, 1, '2023-11-01 10:30:00', N'Khách mua làm quà tặng, xuất hóa đơn VAT'),
@@ -147,7 +151,6 @@ INSERT INTO HoaDon (ID, NhanVienID, KhachHangID, NgayLap, GhiChuHoaDon) VALUES
 SET IDENTITY_INSERT HoaDon OFF;
 GO
 
--- 3.3 BẢNG CHI TIẾT HÓA ĐƠN
 SET IDENTITY_INSERT HoaDon_ChiTiet ON;
 INSERT INTO HoaDon_ChiTiet (ID, HoaDonID, SanPhamID, SoLuongBan, DonGiaBan) VALUES 
 (1, 1, 1, 1, 16400000), (2, 2, 3, 1, 12900000), (3, 2, 9, 1, 6490000), (4, 3, 5, 2, 8500000),
@@ -159,13 +162,52 @@ SET IDENTITY_INSERT HoaDon_ChiTiet OFF;
 GO
 
 -- =========================================================================
--- BỔ SUNG: 3.4 BẢNG PHIẾU NHẬP (Nhập hàng về kho)
+-- PHẦN 5: BẢNG PHIẾU NHẬP (Đã gộp đầy đủ từ ID 1 đến 18)
 -- =========================================================================
 SET IDENTITY_INSERT PhieuNhap ON;
 INSERT INTO PhieuNhap (ID, NhanVienID, NhaCungCapID, NgayNhap, TongTien, GhiChu) VALUES
 (1, 1, 2, '2023-10-15 08:30:00', 164000000, N'Nhập hàng lô Tivi Samsung đầu quý 4'),
 (2, 2, 1, '2023-10-20 09:15:00', 470000000, N'Nhập bổ sung Tivi Sony cao cấp'),
-(3, 1, 3, '2023-10-25 10:00:00', 250000000, N'Nhập lô Tivi LG bán Tết');
+(3, 1, 3, '2023-10-25 10:00:00', 250000000, N'Nhập lô Tivi LG bán Tết'),
+(4, 3, 4, '2023-11-01 08:00:00', 125000000, N'Nhập lô hàng TCL tháng 11'),
+(5, 4, 5, '2023-11-05 09:30:00', 85000000, N'Nhập bổ sung Tivi Casper'),
+(6, 1, 8, '2023-11-10 14:00:00', 140000000, N'Nhập Xiaomi phục vụ Black Friday'),
+(7, 2, 9, '2023-11-12 10:15:00', 95000000, N'Nhập hàng Sharp về kho Thủ Đức'),
+(8, 3, 6, '2023-11-15 11:00:00', 110000000, N'Nhập lô Toshiba'),
+(9, 4, 15, '2023-11-20 15:45:00', 65000000, N'Nhập Coocaa giá rẻ cho sinh viên'),
+(10, 1, 1, '2023-11-25 08:30:00', 210000000, N'Nhập Samsung đợt 2 tháng 11'),
+(11, 2, 2, '2023-12-01 09:00:00', 320000000, N'Nhập Sony chuẩn bị Noel'),
+(12, 3, 3, '2023-12-05 13:20:00', 180000000, N'Nhập LG OLED đợt cuối năm'),
+(13, 4, 4, '2023-12-10 16:10:00', 155000000, N'Nhập bổ sung TCL Mini LED'),
+(14, 1, 5, '2023-12-15 10:30:00', 75000000, N'Nhập Casper đợt 2'),
+(15, 2, 8, '2023-12-20 14:45:00', 195000000, N'Nhập Xiaomi đợt 2'),
+(16, 3, 1, '2023-12-25 08:00:00', 450000000, N'Nhập số lượng lớn Samsung bán Tết Dương lịch'),
+(17, 4, 2, '2024-01-05 09:15:00', 500000000, N'Nhập Sony bán Tết Nguyên Đán'),
+(18, 1, 3, '2024-01-10 11:30:00', 380000000, N'Nhập LG bán Tết Nguyên Đán');
 SET IDENTITY_INSERT PhieuNhap OFF;
 GO
 
+-- =========================================================================
+-- PHẦN 6: BẢNG BẢO HÀNH 
+-- =========================================================================
+-- CHÚ Ý: Nếu chạy tới đây SQL báo lỗi "Table 'BaoHanh' does not have the identity property"
+-- thì bạn chỉ cần XÓA bỏ dòng "SET IDENTITY_INSERT BaoHanh ON;" và "OFF;" đi là chạy được nha.
+SET IDENTITY_INSERT BaoHanh ON; 
+INSERT INTO BaoHanh (ID, HoaDonID, SanPhamID, SoSerial, NgayKichHoat, NgayHetHan, TrangThai) VALUES
+(1, 1, 1, 'SN-SONY-10001', '2023-11-01', '2025-11-01', N'Đang bảo hành'),
+(2, 2, 3, 'SN-SAMSUNG-20001', '2023-11-02', '2025-11-02', N'Đang bảo hành'),
+(3, 3, 5, 'SN-SAMSUNG-20002', '2023-11-05', '2025-11-05', N'Đang bảo hành'),
+(4, 4, 7, 'SN-LG-30001', '2023-11-06', '2025-11-06', N'Đang bảo hành'),
+(5, 5, 4, 'SN-SAMSUNG-20003', '2023-11-10', '2025-11-10', N'Đang bảo hành'),
+(6, 6, 8, 'SN-TCL-40001', '2023-11-11', '2026-11-11', N'Đang bảo hành'),
+(7, 7, 2, 'SN-SONY-10002', '2023-11-15', '2025-11-15', N'Đang bảo hành'),
+(8, 8, 6, 'SN-LG-30002', '2023-11-18', '2025-11-18', N'Đang bảo hành'),
+(9, 9, 5, 'SN-SAMSUNG-20004', '2023-11-20', '2025-11-20', N'Đang bảo hành'),
+(10, 10, 1, 'SN-SONY-10003', '2023-11-22', '2025-11-22', N'Đang bảo hành'),
+(11, 11, 3, 'SN-SAMSUNG-20005', '2023-11-25', '2025-11-25', N'Đang bảo hành'),
+(12, 12, 9, 'SN-XIAOMI-50001', '2023-11-28', '2025-11-28', N'Đang bảo hành'),
+(13, 13, 2, 'SN-SONY-10004', '2023-12-01', '2025-12-01', N'Đang bảo hành'),
+(14, 14, 7, 'SN-LG-30003', '2023-12-05', '2025-12-05', N'Đang bảo hành'),
+(15, 15, 10, 'SN-XIAOMI-50002', '2023-12-10', '2025-12-10', N'Đã hủy');
+SET IDENTITY_INSERT BaoHanh OFF;
+GO

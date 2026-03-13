@@ -142,36 +142,70 @@ namespace QuanLyCuaHangTivi.Forms
             try
             {
                 HoaDon hd;
-                if (id == 0)
+                if (id == 0) // LẬP HÓA ĐƠN MỚI
                 {
                     hd = new HoaDon();
                     hd.NgayLap = DateTime.Now;
                     context.HoaDon.Add(hd);
                 }
-                else
+                else // SỬA HÓA ĐƠN CŨ
                 {
                     hd = context.HoaDon.Find(id);
-                    var chiTietCu = context.HoaDon_ChiTiet.Where(x => x.HoaDonID == id);
+
+                    // Lấy danh sách chi tiết cũ (Thêm .ToList() để nạp dữ liệu vào bộ nhớ)
+                    var chiTietCu = context.HoaDon_ChiTiet.Where(x => x.HoaDonID == id).ToList();
+
+                    // --- LOGIC 1: HOÀN TRẢ SỐ LƯỢNG VÀO KHO (KHI SỬA) ---
+                    foreach (var ct in chiTietCu)
+                    {
+                        var sanPhamCu = context.SanPham.Find(ct.SanPhamID);
+                        if (sanPhamCu != null)
+                        {
+                            sanPhamCu.SoLuong += ct.SoLuongBan; // Cộng trả lại kho
+                        }
+                    }
+
+                    // Sau khi trả lại kho, tiến hành xóa các chi tiết cũ
                     context.HoaDon_ChiTiet.RemoveRange(chiTietCu);
                 }
 
+                // Cập nhật thông tin chung của Hóa đơn
                 hd.NhanVienID = (int)cboNhanVien.SelectedValue;
                 hd.KhachHangID = (int)cboKhachHang.SelectedValue;
                 hd.GhiChuHoaDon = txtGhiChuHoaDon.Text;
 
+                // Lưu thông tin Hóa Đơn trước để EF tạo ID (nếu là hóa đơn mới)
                 context.SaveChanges();
 
+                // --- LOGIC 2: TRỪ SỐ LƯỢNG KHO MỚI ---
                 foreach (var item in hoaDonChiTiet)
                 {
+                    // Tìm sản phẩm trong kho
+                    var sp = context.SanPham.Find(item.SanPhamID);
+                    if (sp != null)
+                    {
+                        // Tùy chọn: Cảnh báo nếu số lượng kho không đủ để bán
+                        if (sp.SoLuong < item.SoLuongBan)
+                        {
+                            MessageBox.Show($"Sản phẩm '{sp.TenSanPham}' chỉ còn {sp.SoLuong} cái, không đủ để bán {item.SoLuongBan} cái!\n\nVui lòng kiểm tra lại.", "Cảnh báo Kho", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                            return; // Ngưng lưu hóa đơn lại
+                        }
+
+                        // Trừ số lượng kho
+                        sp.SoLuong -= item.SoLuongBan;
+                    }
+
+                    // Thêm chi tiết hóa đơn mới
                     context.HoaDon_ChiTiet.Add(new HoaDon_ChiTiet
                     {
                         HoaDonID = hd.ID,
                         SanPhamID = item.SanPhamID,
-                       SoLuongBan = item.SoLuongBan, // Gán trực tiếp int
+                        SoLuongBan = item.SoLuongBan,
                         DonGiaBan = item.DonGiaBan
                     });
                 }
 
+                // Lưu toàn bộ chi tiết và cập nhật số lượng tồn kho vào Database
                 context.SaveChanges();
 
                 MessageBox.Show("Lưu hóa đơn thành công!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);

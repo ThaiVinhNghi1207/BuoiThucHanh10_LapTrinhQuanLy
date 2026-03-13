@@ -20,6 +20,7 @@
             DataGridViewCellStyle dataGridViewCellStyle1 = new DataGridViewCellStyle();
             DataGridViewCellStyle dataGridViewCellStyle2 = new DataGridViewCellStyle();
             DataGridViewCellStyle dataGridViewCellStyle3 = new DataGridViewCellStyle();
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(frmHoaDon_ChiTiet));
             groupBoxThongTinChung = new GroupBox();
             txtGhiChuHoaDon = new TextBox();
             lblGhiChu = new Label();
@@ -347,6 +348,7 @@
             Controls.Add(dgvHoaDonChiTiet);
             Controls.Add(groupBoxChiTiet);
             Controls.Add(groupBoxThongTinChung);
+            Icon = (Icon)resources.GetObject("$this.Icon");
             Margin = new Padding(4, 5, 4, 5);
             Name = "frmHoaDon_ChiTiet";
             StartPosition = FormStartPosition.CenterScreen;

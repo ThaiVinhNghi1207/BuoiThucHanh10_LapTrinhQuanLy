@@ -1,4 +1,5 @@
 ﻿using ClosedXML.Excel;
+using Microsoft.EntityFrameworkCore;
 using QuanLyCuaHangTivi.Data;
 using System;
 using System.Data;
@@ -87,15 +88,33 @@ namespace QuanLyCuaHangTivi.Forms
         {
             if (dataGridView.CurrentRow != null)
             {
-                if (MessageBox.Show("Bạn có chắc muốn xóa hóa đơn này cùng toàn bộ chi tiết?", "Xác nhận", MessageBoxButtons.YesNo, MessageBoxIcon.Warning) == DialogResult.Yes)
+                if (MessageBox.Show("Bạn có chắc muốn xóa hóa đơn này cùng toàn bộ chi tiết? (Số lượng sản phẩm sẽ được cộng lại vào kho)", "Xác nhận", MessageBoxButtons.YesNo, MessageBoxIcon.Warning) == DialogResult.Yes)
                 {
                     int id = Convert.ToInt32(dataGridView.CurrentRow.Cells["ID"].Value);
-                    var hd = context.HoaDon.Find(id);
+
+                    // Dùng Include để lấy Hóa Đơn kèm theo toàn bộ Chi Tiết Hóa Đơn của nó
+                    var hd = context.HoaDon.Include(h => h.HoaDon_ChiTiet).FirstOrDefault(h => h.ID == id);
+
                     if (hd != null)
                     {
+                        // 1. LOGIC CỘNG LẠI KHO: Lặp qua các chi tiết của hóa đơn bị xóa
+                        foreach (var chiTiet in hd.HoaDon_ChiTiet)
+                        {
+                            var sanPham = context.SanPham.Find(chiTiet.SanPhamID);
+                            if (sanPham != null)
+                            {
+                                // Trả lại số lượng đã bán vào kho
+                                sanPham.SoLuong += chiTiet.SoLuongBan;
+                            }
+                        }
+
+                        // 2. Xóa hóa đơn (EF sẽ tự động xóa các chi tiết nếu bạn cấu hình Cascade Delete)
                         context.HoaDon.Remove(hd);
+
+                        // 3. Lưu thay đổi
                         context.SaveChanges();
                         LoadData();
+                        MessageBox.Show("Đã xóa hóa đơn và hoàn lại số lượng sản phẩm vào kho thành công!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
                     }
                 }
             }

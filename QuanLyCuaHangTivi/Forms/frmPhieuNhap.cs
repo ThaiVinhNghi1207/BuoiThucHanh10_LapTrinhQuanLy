@@ -126,7 +126,7 @@ namespace QuanLyCuaHangTivi.Forms
         {
             if (dgvChiTiet.Rows.Count == 0 || (dgvChiTiet.Rows.Count == 1 && dgvChiTiet.Rows[0].IsNewRow))
             {
-                MessageBox.Show("Phiếu nhập chưa có sản phẩm nào!");
+                MessageBox.Show("Phiếu nhập chưa có sản phẩm nào!", "Cảnh báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
 
@@ -134,7 +134,11 @@ namespace QuanLyCuaHangTivi.Forms
             {
                 PhieuNhap pn = new PhieuNhap();
                 pn.NhaCungCapID = (int)cboNhaCungCap.SelectedValue;
+
+                // Lưu ý: NhanVienID hiện tại bạn đang gán cứng là 1. 
+                // Nếu sau này có chức năng đăng nhập, nhớ thay bằng ID của nhân viên đang login nhé!
                 pn.NhanVienID = 1;
+
                 pn.NgayNhap = dtpNgayNhap.Value;
                 pn.GhiChu = txtGhiChu.Text;
 
@@ -150,6 +154,7 @@ namespace QuanLyCuaHangTivi.Forms
 
                     if (spID == 0 || soLuong == 0) continue;
 
+                    // 1. Thêm chi tiết vào phiếu nhập
                     pn.PhieuNhap_ChiTiet.Add(new PhieuNhap_ChiTiet
                     {
                         SanPhamID = spID,
@@ -157,26 +162,36 @@ namespace QuanLyCuaHangTivi.Forms
                         DonGiaNhap = donGiaNhap
                     });
 
+                    // =========================================================
+                    // 2. LOGIC MỚI: TĂNG SỐ LƯỢNG TỒN KHO CỦA SẢN PHẨM
+                    // =========================================================
+                    var sp = context.SanPham.Find(spID);
+                    if (sp != null)
+                    {
+                        sp.SoLuong += soLuong; // Cộng thêm số lượng nhập vào kho
+                    }
+
+                    // 3. Cộng dồn tổng tiền phiếu
                     tongTienPhieu += (soLuong * donGiaNhap);
                 }
 
                 pn.TongTien = tongTienPhieu;
 
+                // Thêm phiếu nhập vào context
                 context.PhieuNhap.Add(pn);
+
+                // Lưu toàn bộ (Phiếu Nhập + Chi Tiết + Cập nhật Kho) vào Database cùng 1 lúc
                 context.SaveChanges();
 
-                MessageBox.Show("Lưu phiếu nhập thành công!");
-                this.Close();
+                MessageBox.Show("Lưu phiếu nhập và cập nhật kho thành công!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
 
-                dgvChiTiet.Rows.Clear();
-                txtGhiChu.Clear();
-                TinhTongTien();
+                // Đóng form nhập sau khi lưu thành công (form Danh Sách sẽ tự động reload nhờ code cũ của bạn)
+                this.Close();
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Lỗi khi lưu: " + ex.Message);
+                MessageBox.Show("Lỗi khi lưu: " + ex.Message, "Lỗi hệ thống", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
-            
         }
 
         private void btnXemDanhSach_Click(object sender, EventArgs e)

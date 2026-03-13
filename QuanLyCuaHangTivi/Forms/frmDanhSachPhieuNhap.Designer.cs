@@ -28,6 +28,7 @@
         /// </summary>
         private void InitializeComponent()
         {
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(frmDanhSachPhieuNhap));
             groupBox1 = new GroupBox();
             dgvDanhSach = new DataGridView();
             NhaCungCap = new DataGridViewTextBoxColumn();
@@ -35,13 +36,14 @@
             TongTien = new DataGridViewTextBoxColumn();
             GhiChu = new DataGridViewTextBoxColumn();
             btnThemMoi = new Button();
+            btnXoa = new Button();
             groupBox1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dgvDanhSach).BeginInit();
             SuspendLayout();
             // 
             // groupBox1
             // 
-            groupBox1.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+            groupBox1.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             groupBox1.Controls.Add(dgvDanhSach);
             groupBox1.Location = new Point(12, 35);
             groupBox1.Name = "groupBox1";
@@ -52,7 +54,7 @@
             // 
             // dgvDanhSach
             // 
-            dgvDanhSach.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+            dgvDanhSach.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             dgvDanhSach.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             dgvDanhSach.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dgvDanhSach.Columns.AddRange(new DataGridViewColumn[] { NhaCungCap, NgayNhap, TongTien, GhiChu });
@@ -92,7 +94,8 @@
             // 
             // btnThemMoi
             // 
-            btnThemMoi.Location = new Point(774, 551);
+            btnThemMoi.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
+            btnThemMoi.Location = new Point(565, 551);
             btnThemMoi.Name = "btnThemMoi";
             btnThemMoi.Size = new Size(190, 29);
             btnThemMoi.TabIndex = 1;
@@ -100,13 +103,26 @@
             btnThemMoi.UseVisualStyleBackColor = true;
             btnThemMoi.Click += btnThemMoi_Click;
             // 
+            // btnXoa
+            // 
+            btnXoa.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
+            btnXoa.Location = new Point(1105, 551);
+            btnXoa.Name = "btnXoa";
+            btnXoa.Size = new Size(190, 29);
+            btnXoa.TabIndex = 2;
+            btnXoa.Text = "Xoá phiếu nhập ";
+            btnXoa.UseVisualStyleBackColor = true;
+            btnXoa.Click += btnXoa_Click;
+            // 
             // frmDanhSachPhieuNhap
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(1368, 608);
+            Controls.Add(btnXoa);
             Controls.Add(btnThemMoi);
             Controls.Add(groupBox1);
+            Icon = (Icon)resources.GetObject("$this.Icon");
             Name = "frmDanhSachPhieuNhap";
             Text = "Danh sách phiếu nhập";
             Load += frmDanhSachPhieuNhap_Load;
@@ -124,5 +140,6 @@
         private DataGridViewTextBoxColumn TongTien;
         private DataGridViewTextBoxColumn GhiChu;
         private Button btnThemMoi;
+        private Button btnXoa;
     }
 }

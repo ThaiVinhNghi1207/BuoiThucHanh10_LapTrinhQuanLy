@@ -28,6 +28,7 @@
         /// </summary>
         private void InitializeComponent()
         {
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(frmPhieuNhap));
             label1 = new Label();
             groupBox1 = new GroupBox();
             lblTongTien = new Label();
@@ -313,6 +314,7 @@
             Controls.Add(groupBox2);
             Controls.Add(groupBox1);
             Controls.Add(label1);
+            Icon = (Icon)resources.GetObject("$this.Icon");
             Name = "frmPhieuNhap";
             Text = "Phiếu nhập";
             Load += frmPhieuNhap_Load;
