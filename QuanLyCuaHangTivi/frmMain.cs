@@ -1,4 +1,5 @@
-﻿using QuanLyCuaHangTivi.Forms;
+﻿using QuanLyCuaHangTivi.Data;
+using QuanLyCuaHangTivi.Forms;
 
 namespace QuanLyCuaHangTivi
 {
@@ -8,6 +9,10 @@ namespace QuanLyCuaHangTivi
         {
             InitializeComponent();
         }
+        QLBHDbContext context = new QLBHDbContext(); // Khởi tạo biến ngữ cảnh CSDL
+        frmDangNhap dangNhap = null;
+
+
 
         // Biến để lưu form hiện tại đang mở
         private Form currentFormChild;
@@ -57,7 +62,7 @@ namespace QuanLyCuaHangTivi
             // (Tùy chọn) Đổi màu tiêu đề hoặc làm gì đó...
             // lblTitle.Text = "QUẢN LÝ SẢN PHẨM";
         }
-        
+
 
         private void btnLoai_Click(object sender, EventArgs e)
         {
@@ -96,7 +101,10 @@ namespace QuanLyCuaHangTivi
             OpenChildForm(new frmHoaDon());
         }
 
-        
+        private void btnDanhSachPhieuNhap_Click(object sender, EventArgs e)
+        {
+            OpenChildForm(new frmDanhSachPhieuNhap());
+        }
     }
 }
 

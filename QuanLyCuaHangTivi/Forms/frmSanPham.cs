@@ -19,6 +19,7 @@ namespace QuanLyCuaHangTivi.Forms
         {
             
             InitializeComponent();
+            ThietKeUI.ApDungGiaoDien(this);
         }
 
         private void frmSanPham_Load(object sender, EventArgs e)

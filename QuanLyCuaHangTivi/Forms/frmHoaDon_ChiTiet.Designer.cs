@@ -37,14 +37,14 @@
             cboSanPham = new ComboBox();
             lblSanPham = new Label();
             dgvHoaDonChiTiet = new DataGridView();
-            btnLuuHoaDon = new Button();
-            btnInHoaDon = new Button();
-            btnThoat = new Button();
             SanPhamID = new DataGridViewTextBoxColumn();
             TenSanPham = new DataGridViewTextBoxColumn();
             DonGiaBan = new DataGridViewTextBoxColumn();
             SoLuongBan = new DataGridViewTextBoxColumn();
             ThanhTien = new DataGridViewTextBoxColumn();
+            btnLuuHoaDon = new Button();
+            btnInHoaDon = new Button();
+            btnThoat = new Button();
             groupBoxThongTinChung.SuspendLayout();
             groupBoxChiTiet.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)numDonGiaBan).BeginInit();
@@ -54,6 +54,7 @@
             // 
             // groupBoxThongTinChung
             // 
+            groupBoxThongTinChung.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             groupBoxThongTinChung.Controls.Add(txtGhiChuHoaDon);
             groupBoxThongTinChung.Controls.Add(lblGhiChu);
             groupBoxThongTinChung.Controls.Add(cboKhachHang);
@@ -127,6 +128,7 @@
             // 
             // groupBoxChiTiet
             // 
+            groupBoxChiTiet.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             groupBoxChiTiet.Controls.Add(btnXoa);
             groupBoxChiTiet.Controls.Add(btnXacNhanBan);
             groupBoxChiTiet.Controls.Add(numDonGiaBan);
@@ -234,6 +236,7 @@
             dgvHoaDonChiTiet.AllowUserToAddRows = false;
             dgvHoaDonChiTiet.AllowUserToDeleteRows = false;
             dgvHoaDonChiTiet.AllowUserToOrderColumns = true;
+            dgvHoaDonChiTiet.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             dgvHoaDonChiTiet.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             dgvHoaDonChiTiet.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dgvHoaDonChiTiet.Columns.AddRange(new DataGridViewColumn[] { SanPhamID, TenSanPham, DonGiaBan, SoLuongBan, ThanhTien });
@@ -246,38 +249,6 @@
             dgvHoaDonChiTiet.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
             dgvHoaDonChiTiet.Size = new Size(1035, 308);
             dgvHoaDonChiTiet.TabIndex = 2;
-            // 
-            // btnLuuHoaDon
-            // 
-            btnLuuHoaDon.Location = new Point(307, 631);
-            btnLuuHoaDon.Margin = new Padding(4, 5, 4, 5);
-            btnLuuHoaDon.Name = "btnLuuHoaDon";
-            btnLuuHoaDon.Size = new Size(147, 46);
-            btnLuuHoaDon.TabIndex = 3;
-            btnLuuHoaDon.Text = "Lưu hóa đơn";
-            btnLuuHoaDon.UseVisualStyleBackColor = true;
-            btnLuuHoaDon.Click += btnLuuHoaDon_Click;
-            // 
-            // btnInHoaDon
-            // 
-            btnInHoaDon.Location = new Point(467, 631);
-            btnInHoaDon.Margin = new Padding(4, 5, 4, 5);
-            btnInHoaDon.Name = "btnInHoaDon";
-            btnInHoaDon.Size = new Size(147, 46);
-            btnInHoaDon.TabIndex = 4;
-            btnInHoaDon.Text = "In hóa đơn...";
-            btnInHoaDon.UseVisualStyleBackColor = true;
-            // 
-            // btnThoat
-            // 
-            btnThoat.Location = new Point(627, 631);
-            btnThoat.Margin = new Padding(4, 5, 4, 5);
-            btnThoat.Name = "btnThoat";
-            btnThoat.Size = new Size(147, 46);
-            btnThoat.TabIndex = 5;
-            btnThoat.Text = "Thoát";
-            btnThoat.UseVisualStyleBackColor = true;
-            btnThoat.Click += btnThoat_Click;
             // 
             // SanPhamID
             // 
@@ -329,6 +300,41 @@
             ThanhTien.MinimumWidth = 6;
             ThanhTien.Name = "ThanhTien";
             ThanhTien.ReadOnly = true;
+            // 
+            // btnLuuHoaDon
+            // 
+            btnLuuHoaDon.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+            btnLuuHoaDon.Location = new Point(307, 631);
+            btnLuuHoaDon.Margin = new Padding(4, 5, 4, 5);
+            btnLuuHoaDon.Name = "btnLuuHoaDon";
+            btnLuuHoaDon.Size = new Size(147, 46);
+            btnLuuHoaDon.TabIndex = 3;
+            btnLuuHoaDon.Text = "Lưu hóa đơn";
+            btnLuuHoaDon.UseVisualStyleBackColor = true;
+            btnLuuHoaDon.Click += btnLuuHoaDon_Click;
+            // 
+            // btnInHoaDon
+            // 
+            btnInHoaDon.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+            btnInHoaDon.Location = new Point(467, 631);
+            btnInHoaDon.Margin = new Padding(4, 5, 4, 5);
+            btnInHoaDon.Name = "btnInHoaDon";
+            btnInHoaDon.Size = new Size(147, 46);
+            btnInHoaDon.TabIndex = 4;
+            btnInHoaDon.Text = "In hóa đơn...";
+            btnInHoaDon.UseVisualStyleBackColor = true;
+            // 
+            // btnThoat
+            // 
+            btnThoat.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+            btnThoat.Location = new Point(627, 631);
+            btnThoat.Margin = new Padding(4, 5, 4, 5);
+            btnThoat.Name = "btnThoat";
+            btnThoat.Size = new Size(147, 46);
+            btnThoat.TabIndex = 5;
+            btnThoat.Text = "Thoát";
+            btnThoat.UseVisualStyleBackColor = true;
+            btnThoat.Click += btnThoat_Click;
             // 
             // frmHoaDon_ChiTiet
             // 

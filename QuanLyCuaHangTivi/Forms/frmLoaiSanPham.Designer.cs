@@ -31,10 +31,10 @@ namespace QuanLyCuaHangTivi.Forms
         {
             label1 = new Label();
             groupBox1 = new GroupBox();
+            txtTenLoai = new TextBox();
+            label2 = new Label();
             groupBox2 = new GroupBox();
             dataGridView = new DataGridView();
-            label2 = new Label();
-            txtTenLoai = new TextBox();
             ID = new DataGridViewTextBoxColumn();
             TenLoai = new DataGridViewTextBoxColumn();
             btnThoat = new Button();
@@ -52,7 +52,7 @@ namespace QuanLyCuaHangTivi.Forms
             // 
             label1.AutoSize = true;
             label1.Font = new Font("Times New Roman", 19.8000011F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label1.Location = new Point(536, 21);
+            label1.Location = new Point(625, 23);
             label1.Name = "label1";
             label1.Size = new Size(458, 38);
             label1.TabIndex = 0;
@@ -69,8 +69,25 @@ namespace QuanLyCuaHangTivi.Forms
             groupBox1.TabStop = false;
             groupBox1.Text = "Thông tin loại sản phẩm";
             // 
+            // txtTenLoai
+            // 
+            txtTenLoai.Location = new Point(227, 54);
+            txtTenLoai.Name = "txtTenLoai";
+            txtTenLoai.Size = new Size(125, 27);
+            txtTenLoai.TabIndex = 1;
+            // 
+            // label2
+            // 
+            label2.AutoSize = true;
+            label2.Location = new Point(60, 57);
+            label2.Name = "label2";
+            label2.Size = new Size(129, 20);
+            label2.TabIndex = 0;
+            label2.Text = "Tên loại sản phẩm";
+            // 
             // groupBox2
             // 
+            groupBox2.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             groupBox2.Controls.Add(dataGridView);
             groupBox2.Location = new Point(27, 251);
             groupBox2.Name = "groupBox2";
@@ -84,6 +101,7 @@ namespace QuanLyCuaHangTivi.Forms
             dataGridView.AllowUserToAddRows = false;
             dataGridView.AllowUserToDeleteRows = false;
             dataGridView.AllowUserToResizeColumns = false;
+            dataGridView.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             dataGridView.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             dataGridView.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dataGridView.Columns.AddRange(new DataGridViewColumn[] { ID, TenLoai });
@@ -94,22 +112,6 @@ namespace QuanLyCuaHangTivi.Forms
             dataGridView.Size = new Size(1359, 188);
             dataGridView.TabIndex = 0;
             dataGridView.CellClick += dataGridView_CellClick;
-            // 
-            // label2
-            // 
-            label2.AutoSize = true;
-            label2.Location = new Point(60, 57);
-            label2.Name = "label2";
-            label2.Size = new Size(129, 20);
-            label2.TabIndex = 0;
-            label2.Text = "Tên loại sản phẩm";
-            // 
-            // txtTenLoai
-            // 
-            txtTenLoai.Location = new Point(227, 54);
-            txtTenLoai.Name = "txtTenLoai";
-            txtTenLoai.Size = new Size(125, 27);
-            txtTenLoai.TabIndex = 1;
             // 
             // ID
             // 
@@ -127,6 +129,7 @@ namespace QuanLyCuaHangTivi.Forms
             // 
             // btnThoat
             // 
+            btnThoat.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             btnThoat.Location = new Point(1280, 174);
             btnThoat.Name = "btnThoat";
             btnThoat.Size = new Size(94, 29);
@@ -137,6 +140,7 @@ namespace QuanLyCuaHangTivi.Forms
             // 
             // btnHuy
             // 
+            btnHuy.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             btnHuy.Location = new Point(1280, 107);
             btnHuy.Name = "btnHuy";
             btnHuy.Size = new Size(94, 29);
@@ -147,6 +151,7 @@ namespace QuanLyCuaHangTivi.Forms
             // 
             // btnLuu
             // 
+            btnLuu.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             btnLuu.Location = new Point(1116, 174);
             btnLuu.Name = "btnLuu";
             btnLuu.Size = new Size(94, 29);
@@ -157,6 +162,7 @@ namespace QuanLyCuaHangTivi.Forms
             // 
             // btnXoa
             // 
+            btnXoa.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             btnXoa.Location = new Point(1116, 107);
             btnXoa.Name = "btnXoa";
             btnXoa.Size = new Size(94, 29);
@@ -167,6 +173,7 @@ namespace QuanLyCuaHangTivi.Forms
             // 
             // btnSua
             // 
+            btnSua.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             btnSua.Location = new Point(949, 174);
             btnSua.Name = "btnSua";
             btnSua.Size = new Size(94, 29);
@@ -177,6 +184,7 @@ namespace QuanLyCuaHangTivi.Forms
             // 
             // btnThem
             // 
+            btnThem.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             btnThem.Location = new Point(949, 107);
             btnThem.Name = "btnThem";
             btnThem.Size = new Size(94, 29);

@@ -14,9 +14,10 @@ namespace QuanLyCuaHangTivi.Forms
 
         public frmHangSanXuat()
         {
-            ThietKeUI.ApDungGiaoDien(this);
-            InitializeComponent();
             
+            InitializeComponent();
+            ThietKeUI.ApDungGiaoDien(this);
+
         }
 
         // 2. Hàm bật tắt trạng thái các nút

@@ -52,7 +52,7 @@ namespace QuanLyCuaHangTivi.Forms
             // 
             label1.AutoSize = true;
             label1.Font = new Font("Times New Roman", 19.8000011F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label1.Location = new Point(494, 25);
+            label1.Location = new Point(592, 9);
             label1.Name = "label1";
             label1.Size = new Size(468, 38);
             label1.TabIndex = 0;
@@ -87,6 +87,7 @@ namespace QuanLyCuaHangTivi.Forms
             // 
             // btnThem
             // 
+            btnThem.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             btnThem.Location = new Point(874, 93);
             btnThem.Name = "btnThem";
             btnThem.Size = new Size(94, 29);
@@ -97,6 +98,7 @@ namespace QuanLyCuaHangTivi.Forms
             // 
             // btnSua
             // 
+            btnSua.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             btnSua.Location = new Point(874, 160);
             btnSua.Name = "btnSua";
             btnSua.Size = new Size(94, 29);
@@ -107,6 +109,7 @@ namespace QuanLyCuaHangTivi.Forms
             // 
             // btnXoa
             // 
+            btnXoa.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             btnXoa.Location = new Point(1041, 93);
             btnXoa.Name = "btnXoa";
             btnXoa.Size = new Size(94, 29);
@@ -117,6 +120,7 @@ namespace QuanLyCuaHangTivi.Forms
             // 
             // btnLuu
             // 
+            btnLuu.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             btnLuu.Location = new Point(1041, 160);
             btnLuu.Name = "btnLuu";
             btnLuu.Size = new Size(94, 29);
@@ -127,6 +131,7 @@ namespace QuanLyCuaHangTivi.Forms
             // 
             // btnHuy
             // 
+            btnHuy.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             btnHuy.Location = new Point(1205, 93);
             btnHuy.Name = "btnHuy";
             btnHuy.Size = new Size(94, 29);
@@ -137,6 +142,7 @@ namespace QuanLyCuaHangTivi.Forms
             // 
             // btnThoat
             // 
+            btnThoat.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             btnThoat.Location = new Point(1205, 160);
             btnThoat.Name = "btnThoat";
             btnThoat.Size = new Size(94, 29);
@@ -150,6 +156,7 @@ namespace QuanLyCuaHangTivi.Forms
             dataGridView.AllowUserToAddRows = false;
             dataGridView.AllowUserToDeleteRows = false;
             dataGridView.AllowUserToResizeRows = false;
+            dataGridView.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             dataGridView.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             dataGridView.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dataGridView.Columns.AddRange(new DataGridViewColumn[] { ID, TenHangSanXuat });
@@ -177,6 +184,7 @@ namespace QuanLyCuaHangTivi.Forms
             // 
             // groupBox2
             // 
+            groupBox2.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             groupBox2.Controls.Add(dataGridView);
             groupBox2.Location = new Point(22, 239);
             groupBox2.Name = "groupBox2";

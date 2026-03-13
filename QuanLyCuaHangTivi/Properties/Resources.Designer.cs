@@ -63,6 +63,16 @@ namespace QuanLyCuaHangTivi.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
+        internal static System.Drawing.Bitmap _3D_Warehouse {
+            get {
+                object obj = ResourceManager.GetObject("3D Warehouse", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
         internal static System.Drawing.Bitmap Gemini_Generated_Image_v646hwv646hwv646 {
             get {
                 object obj = ResourceManager.GetObject("Gemini_Generated_Image_v646hwv646hwv646", resourceCulture);

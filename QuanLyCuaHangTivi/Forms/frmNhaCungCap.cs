@@ -14,8 +14,9 @@ namespace QuanLyCuaHangTivi.Forms
 
         public frmNhaCungCap()
         {
-            ThietKeUI.ApDungGiaoDien(this);
+            
             InitializeComponent();
+            ThietKeUI.ApDungGiaoDien(this);
         }
 
         // 2. Hàm bật tắt chức năng (Khóa/Mở ô nhập liệu)

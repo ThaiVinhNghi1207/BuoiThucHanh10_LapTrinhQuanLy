@@ -15,8 +15,12 @@ namespace QuanLyCuaHangTivi.Forms
 
         public frmNhanVien()
         {
-            ThietKeUI.ApDungGiaoDien(this);
+            // 1. Lệnh này BẮT BUỘC phải nằm đầu tiên để vẽ Form
             InitializeComponent();
+
+            // 2. Lệnh làm đẹp giao diện phải nằm SAU InitializeComponent
+            // (Nếu bạn đang dùng tên Class khác thì nhớ đổi lại cho đúng nhé)
+            ThietKeUI.ApDungGiaoDien(this); 
            
         }
 
@@ -53,6 +57,22 @@ namespace QuanLyCuaHangTivi.Forms
                 }).ToList();
 
                 dataGridView.DataSource = listNV;
+
+                // ==========================================
+                // FIX LỖI HIỂN THỊ CỘT QUYỀN HẠN TRÊN GRID
+                // ==========================================
+                // Đổi tên cột chữ thành "Quyền hạn" cho đẹp
+                if (dataGridView.Columns["QuyenHanHienThi"] != null)
+                {
+                    dataGridView.Columns["QuyenHanHienThi"].HeaderText = "Quyền hạn";
+                }
+
+                // Giấu cái cột gốc (nếu nó lỡ được tạo ra từ màn hình Design)
+                if (dataGridView.Columns["QuyenHan"] != null)
+                {
+                    dataGridView.Columns["QuyenHan"].Visible = false;
+                }
+                // ==========================================
 
                 BatTatChucNang(false);
                 XoaTrang();

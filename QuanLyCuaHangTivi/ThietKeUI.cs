@@ -2,8 +2,9 @@
 using System.Drawing;
 using System.Windows.Forms;
 
-namespace QuanLyCuaHangTivi // LƯU Ý: Đổi lại namespace cho khớp với dự án của bạn
+namespace QuanLyCuaHangTivi
 {
+    // LƯU Ý: Đổi lại namespace cho khớp với dự án của bạn
     public static class ThietKeUI
     {
         // Màu sắc chủ đạo (Bạn có thể đổi mã màu RGB tùy thích)
@@ -17,7 +18,7 @@ namespace QuanLyCuaHangTivi // LƯU Ý: Đổi lại namespace cho khớp với 
             // 1. Chỉnh màu nền và font chữ chung cho cả Form
             frm.BackColor = MauNenForm;
             frm.Font = new Font("Segoe UI", 10F, FontStyle.Regular); // Font chữ hiện đại của Windows
-            frm.StartPosition = FormStartPosition.CenterScreen; // Luôn mở form ở giữa màn hình
+            frm.StartPosition = FormStartPosition.CenterScreen;      // Luôn mở form ở giữa màn hình
 
             // 2. Gọi hàm quét đệ quy để định dạng từng thành phần
             DuyetVaDinhDang(frm);
@@ -33,12 +34,13 @@ namespace QuanLyCuaHangTivi // LƯU Ý: Đổi lại namespace cho khớp với 
                 {
                     btn.BackColor = MauNutBam;
                     btn.ForeColor = MauChuNut;
-                    btn.FlatStyle = FlatStyle.Flat; // Bỏ viền 3D cũ kỹ
+                    btn.FlatStyle = FlatStyle.Flat;       // Bỏ viền 3D cũ kỹ
                     btn.FlatAppearance.BorderSize = 0;
                     btn.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
-                    btn.Cursor = Cursors.Hand; // Đổi con trỏ chuột thành hình bàn tay khi rà vào
-                    btn.Height = 40; // Nút to ra một chút cho dễ bấm
+                    btn.Cursor = Cursors.Hand;            // Đổi con trỏ chuột thành bàn tay
+                    btn.Height = 40;                      // Nút to ra cho dễ bấm
                 }
+
                 // Nếu là Bảng dữ liệu (DataGridView)
                 else if (c is DataGridView dgv)
                 {
@@ -52,7 +54,7 @@ namespace QuanLyCuaHangTivi // LƯU Ý: Đổi lại namespace cho khớp với 
 
                     // Header của bảng (Tiêu đề cột)
                     dgv.EnableHeadersVisualStyles = false;
-                    dgv.ColumnHeadersDefaultCellStyle.BackColor = Color.FromArgb(52, 73, 94); // Xám đậm
+                    dgv.ColumnHeadersDefaultCellStyle.BackColor = Color.FromArgb(52, 73, 94);
                     dgv.ColumnHeadersDefaultCellStyle.ForeColor = Color.White;
                     dgv.ColumnHeadersDefaultCellStyle.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
                     dgv.ColumnHeadersHeight = 40;
@@ -62,13 +64,14 @@ namespace QuanLyCuaHangTivi // LƯU Ý: Đổi lại namespace cho khớp với 
                     dgv.DefaultCellStyle.SelectionBackColor = Color.FromArgb(52, 152, 219);
                     dgv.AlternatingRowsDefaultCellStyle.BackColor = Color.FromArgb(240, 240, 240);
                 }
+
                 // Nếu là Ô nhập liệu (TextBox)
                 else if (c is TextBox txt)
                 {
                     txt.BorderStyle = BorderStyle.FixedSingle;
                 }
 
-                // Nếu Control này có chứa các Control con khác (Panel, GroupBox...) thì quét tiếp vào trong
+                // Nếu Control này có chứa các Control con khác (Panel, GroupBox...)
                 if (c.HasChildren)
                 {
                     DuyetVaDinhDang(c);

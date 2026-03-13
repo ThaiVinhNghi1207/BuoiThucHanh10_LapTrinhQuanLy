@@ -15,8 +15,9 @@ namespace QuanLyCuaHangTivi.Forms
 
         public frmLoaiSanPham()
         {
-            ThietKeUI.ApDungGiaoDien(this);
+            
             InitializeComponent();
+            ThietKeUI.ApDungGiaoDien(this);
         }
 
         // 2. Hàm bật tắt các nút

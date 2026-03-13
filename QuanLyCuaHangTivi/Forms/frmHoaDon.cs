@@ -16,8 +16,9 @@ namespace QuanLyCuaHangTivi.Forms
 
         public frmHoaDon()
         {
-            ThietKeUI.ApDungGiaoDien(this);
+            
             InitializeComponent();
+           ThietKeUI.ApDungGiaoDien(this);
         }
 
         private void frmHoaDon_Load(object sender, EventArgs e)

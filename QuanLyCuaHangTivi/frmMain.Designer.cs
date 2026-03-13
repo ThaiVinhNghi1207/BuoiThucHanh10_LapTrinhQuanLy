@@ -31,8 +31,8 @@ namespace QuanLyCuaHangTivi
         /// </summary>
         private void InitializeComponent()
         {
-            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(frmMain));
             pnlMenu = new Panel();
+            btnDanhSachPhieuNhap = new Button();
             btnHoaDon = new Button();
             btnTrangChu = new Button();
             btnNhanVien = new Button();
@@ -43,6 +43,7 @@ namespace QuanLyCuaHangTivi
             btnSanPham = new Button();
             pnlContent = new Panel();
             tblTitle = new Label();
+            btnThoat = new Button();
             pnlMenu.SuspendLayout();
             pnlContent.SuspendLayout();
             SuspendLayout();
@@ -50,6 +51,8 @@ namespace QuanLyCuaHangTivi
             // pnlMenu
             // 
             pnlMenu.BackColor = Color.FromArgb(24, 30, 54);
+            pnlMenu.Controls.Add(btnThoat);
+            pnlMenu.Controls.Add(btnDanhSachPhieuNhap);
             pnlMenu.Controls.Add(btnHoaDon);
             pnlMenu.Controls.Add(btnTrangChu);
             pnlMenu.Controls.Add(btnNhanVien);
@@ -63,6 +66,20 @@ namespace QuanLyCuaHangTivi
             pnlMenu.Name = "pnlMenu";
             pnlMenu.Size = new Size(250, 593);
             pnlMenu.TabIndex = 0;
+            // 
+            // btnDanhSachPhieuNhap
+            // 
+            btnDanhSachPhieuNhap.BackColor = Color.Crimson;
+            btnDanhSachPhieuNhap.FlatStyle = FlatStyle.Flat;
+            btnDanhSachPhieuNhap.ForeColor = Color.White;
+            btnDanhSachPhieuNhap.Location = new Point(0, 399);
+            btnDanhSachPhieuNhap.Name = "btnDanhSachPhieuNhap";
+            btnDanhSachPhieuNhap.Size = new Size(250, 53);
+            btnDanhSachPhieuNhap.TabIndex = 9;
+            btnDanhSachPhieuNhap.Text = "Danh sách phiếu nhập";
+            btnDanhSachPhieuNhap.TextAlign = ContentAlignment.MiddleLeft;
+            btnDanhSachPhieuNhap.UseVisualStyleBackColor = false;
+            btnDanhSachPhieuNhap.Click += btnDanhSachPhieuNhap_Click;
             // 
             // btnHoaDon
             // 
@@ -179,7 +196,6 @@ namespace QuanLyCuaHangTivi
             // pnlContent
             // 
             pnlContent.BackColor = Color.Silver;
-            pnlContent.BackgroundImage = (Image)resources.GetObject("pnlContent.BackgroundImage");
             pnlContent.BackgroundImageLayout = ImageLayout.Stretch;
             pnlContent.Controls.Add(tblTitle);
             pnlContent.Dock = DockStyle.Fill;
@@ -198,6 +214,21 @@ namespace QuanLyCuaHangTivi
             tblTitle.Size = new Size(432, 46);
             tblTitle.TabIndex = 0;
             tblTitle.Text = "QUẢN LÝ CỬA HÀNG TIVI";
+            // 
+            // btnThoat
+            // 
+            btnThoat.BackColor = Color.Crimson;
+            btnThoat.Dock = DockStyle.Bottom;
+            btnThoat.FlatStyle = FlatStyle.Flat;
+            btnThoat.ForeColor = Color.White;
+            btnThoat.Location = new Point(0, 540);
+            btnThoat.Name = "btnThoat";
+            btnThoat.Size = new Size(250, 53);
+            btnThoat.TabIndex = 10;
+            btnThoat.Text = "Thoát";
+            btnThoat.TextAlign = ContentAlignment.MiddleLeft;
+            btnThoat.UseVisualStyleBackColor = false;
+            btnThoat.Click += btnThoat_Click;
             // 
             // frmMain
             // 
@@ -251,5 +282,7 @@ namespace QuanLyCuaHangTivi
         private Button btnTrangChu;
         private Label tblTitle;
         private Button btnHoaDon;
+        private Button btnDanhSachPhieuNhap;
+        private Button btnThoat;
     }
 }

@@ -14,9 +14,10 @@ namespace QuanLyCuaHangTivi.Forms
 
         public frmHoaDon_ChiTiet(int maHoaDon = 0)
         {
-            ThietKeUI.ApDungGiaoDien(this);
+            
             InitializeComponent();
             id = maHoaDon;
+            ThietKeUI.ApDungGiaoDien(this);
         }
 
         private void frmHoaDon_ChiTiet_Load(object sender, EventArgs e)

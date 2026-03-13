@@ -239,6 +239,7 @@ namespace QuanLyCuaHangTivi.Forms
             // 
             // groupBox2
             // 
+            groupBox2.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             groupBox2.Controls.Add(dgvSanPham);
             groupBox2.Location = new Point(14, 289);
             groupBox2.Name = "groupBox2";
@@ -252,6 +253,7 @@ namespace QuanLyCuaHangTivi.Forms
             dgvSanPham.AllowUserToAddRows = false;
             dgvSanPham.AllowUserToDeleteRows = false;
             dgvSanPham.AllowUserToResizeRows = false;
+            dgvSanPham.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             dgvSanPham.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             dgvSanPham.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dgvSanPham.Columns.AddRange(new DataGridViewColumn[] { ID, TenSanPham, LoaiSanPham, HangSanXuat, DonGia, SoLuong, HinhAnh });
@@ -318,7 +320,7 @@ namespace QuanLyCuaHangTivi.Forms
             // 
             label1.AutoSize = true;
             label1.Font = new Font("Times New Roman", 19.8000011F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label1.Location = new Point(691, 21);
+            label1.Location = new Point(752, 17);
             label1.Name = "label1";
             label1.Size = new Size(254, 38);
             label1.TabIndex = 2;
