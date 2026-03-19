@@ -1,6 +1,8 @@
 ﻿using ClosedXML.Excel;
+using DocumentFormat.OpenXml.Office2010.Excel;
 using Microsoft.EntityFrameworkCore;
 using QuanLyCuaHangTivi.Data;
+using QuanLyCuaHangTivi.Reports;
 using System;
 using System.Data;
 using System.IO;
@@ -163,7 +165,12 @@ namespace QuanLyCuaHangTivi.Forms
         }
         private void btnInHoaDon_Click(object sender, EventArgs e)
         {
-            MessageBox.Show("Chức năng in hóa đơn đang được phát triển!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            // Thêm chữ 'int' vào để khai báo biến
+            int id = Convert.ToInt32(dataGridView.CurrentRow.Cells["ID"].Value.ToString());
+            using (frmInHoaDon inHoaDon = new frmInHoaDon(id))
+            {
+                inHoaDon.ShowDialog();
+            }
         }
 
         private void dataGridView_CellContentClick(object sender, DataGridViewCellEventArgs e)

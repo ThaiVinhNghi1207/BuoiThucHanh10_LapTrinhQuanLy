@@ -33,6 +33,7 @@ namespace QuanLyCuaHangTivi
         {
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(frmMain));
             pnlMenuTrai = new Panel();
+            btnThongKe = new Button();
             btnBaoHanh = new Button();
             pictureBox1 = new PictureBox();
             btnThoat = new Button();
@@ -47,6 +48,7 @@ namespace QuanLyCuaHangTivi
             btnSanPham = new Button();
             pnlContent = new Panel();
             tblTitle = new Label();
+            lblXinChao = new Label();
             pnlMenuTrai.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
             pnlContent.SuspendLayout();
@@ -55,6 +57,7 @@ namespace QuanLyCuaHangTivi
             // pnlMenuTrai
             // 
             pnlMenuTrai.BackColor = Color.FromArgb(24, 30, 54);
+            pnlMenuTrai.Controls.Add(btnThongKe);
             pnlMenuTrai.Controls.Add(btnBaoHanh);
             pnlMenuTrai.Controls.Add(pictureBox1);
             pnlMenuTrai.Controls.Add(btnThoat);
@@ -70,8 +73,22 @@ namespace QuanLyCuaHangTivi
             pnlMenuTrai.Dock = DockStyle.Left;
             pnlMenuTrai.Location = new Point(0, 0);
             pnlMenuTrai.Name = "pnlMenuTrai";
-            pnlMenuTrai.Size = new Size(250, 675);
+            pnlMenuTrai.Size = new Size(250, 724);
             pnlMenuTrai.TabIndex = 0;
+            // 
+            // btnThongKe
+            // 
+            btnThongKe.BackColor = Color.Crimson;
+            btnThongKe.FlatStyle = FlatStyle.Flat;
+            btnThongKe.ForeColor = Color.White;
+            btnThongKe.Location = new Point(0, 604);
+            btnThongKe.Name = "btnThongKe";
+            btnThongKe.Size = new Size(250, 50);
+            btnThongKe.TabIndex = 12;
+            btnThongKe.Text = "Thống kê";
+            btnThongKe.TextAlign = ContentAlignment.MiddleLeft;
+            btnThongKe.UseVisualStyleBackColor = false;
+            btnThongKe.Click += btnThongKe_Click;
             // 
             // btnBaoHanh
             // 
@@ -103,7 +120,7 @@ namespace QuanLyCuaHangTivi
             btnThoat.Dock = DockStyle.Bottom;
             btnThoat.FlatStyle = FlatStyle.Flat;
             btnThoat.ForeColor = Color.White;
-            btnThoat.Location = new Point(0, 622);
+            btnThoat.Location = new Point(0, 671);
             btnThoat.Name = "btnThoat";
             btnThoat.Size = new Size(250, 53);
             btnThoat.TabIndex = 10;
@@ -242,11 +259,12 @@ namespace QuanLyCuaHangTivi
             // 
             pnlContent.BackColor = Color.Silver;
             pnlContent.BackgroundImageLayout = ImageLayout.Stretch;
+            pnlContent.Controls.Add(lblXinChao);
             pnlContent.Controls.Add(tblTitle);
             pnlContent.Dock = DockStyle.Fill;
             pnlContent.Location = new Point(250, 0);
             pnlContent.Name = "pnlContent";
-            pnlContent.Size = new Size(1221, 675);
+            pnlContent.Size = new Size(1221, 724);
             pnlContent.TabIndex = 1;
             // 
             // tblTitle
@@ -260,11 +278,19 @@ namespace QuanLyCuaHangTivi
             tblTitle.TabIndex = 0;
             tblTitle.Text = "QUẢN LÝ CỬA HÀNG TIVI";
             // 
+            // lblXinChao
+            // 
+            lblXinChao.AutoSize = true;
+            lblXinChao.Location = new Point(945, 65);
+            lblXinChao.Name = "lblXinChao";
+            lblXinChao.Size = new Size(0, 20);
+            lblXinChao.TabIndex = 1;
+            // 
             // frmMain
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(1471, 675);
+            ClientSize = new Size(1471, 724);
             Controls.Add(pnlContent);
             Controls.Add(pnlMenuTrai);
             Icon = (Icon)resources.GetObject("$this.Icon");
@@ -314,5 +340,7 @@ namespace QuanLyCuaHangTivi
         private Button btnThoat;
         private PictureBox pictureBox1;
         private Button btnBaoHanh;
+        private Button btnThongKe;
+        private Label lblXinChao;
     }
 }

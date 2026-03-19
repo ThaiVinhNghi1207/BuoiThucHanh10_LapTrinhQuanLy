@@ -64,6 +64,7 @@ namespace QuanLyCuaHangTivi.Forms
             btnXoa = new Button();
             btnSua = new Button();
             btnThem = new Button();
+            btnXuatExcel = new Button();
             groupBox1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)picHinhAnh).BeginInit();
             ((System.ComponentModel.ISupportInitialize)numSoLuong).BeginInit();
@@ -334,7 +335,7 @@ namespace QuanLyCuaHangTivi.Forms
             btnThoat.FlatStyle = FlatStyle.Flat;
             btnThoat.Font = new Font("Segoe UI", 10.2F);
             btnThoat.ForeColor = SystemColors.Desktop;
-            btnThoat.Location = new Point(1474, 218);
+            btnThoat.Location = new Point(1474, 204);
             btnThoat.Name = "btnThoat";
             btnThoat.Size = new Size(106, 33);
             btnThoat.TabIndex = 32;
@@ -349,7 +350,7 @@ namespace QuanLyCuaHangTivi.Forms
             btnHuy.FlatStyle = FlatStyle.Flat;
             btnHuy.Font = new Font("Segoe UI", 10.2F);
             btnHuy.ForeColor = SystemColors.Desktop;
-            btnHuy.Location = new Point(1474, 158);
+            btnHuy.Location = new Point(1474, 144);
             btnHuy.Name = "btnHuy";
             btnHuy.Size = new Size(106, 33);
             btnHuy.TabIndex = 31;
@@ -364,7 +365,7 @@ namespace QuanLyCuaHangTivi.Forms
             btnLuu.FlatStyle = FlatStyle.Flat;
             btnLuu.Font = new Font("Segoe UI", 10.2F);
             btnLuu.ForeColor = SystemColors.Desktop;
-            btnLuu.Location = new Point(1474, 99);
+            btnLuu.Location = new Point(1474, 85);
             btnLuu.Name = "btnLuu";
             btnLuu.Size = new Size(106, 33);
             btnLuu.TabIndex = 30;
@@ -379,7 +380,7 @@ namespace QuanLyCuaHangTivi.Forms
             btnXoa.FlatStyle = FlatStyle.Flat;
             btnXoa.Font = new Font("Segoe UI", 10.2F);
             btnXoa.ForeColor = SystemColors.Desktop;
-            btnXoa.Location = new Point(1361, 218);
+            btnXoa.Location = new Point(1361, 204);
             btnXoa.Name = "btnXoa";
             btnXoa.Size = new Size(106, 33);
             btnXoa.TabIndex = 29;
@@ -394,7 +395,7 @@ namespace QuanLyCuaHangTivi.Forms
             btnSua.FlatStyle = FlatStyle.Flat;
             btnSua.Font = new Font("Segoe UI", 10.2F);
             btnSua.ForeColor = SystemColors.Desktop;
-            btnSua.Location = new Point(1361, 158);
+            btnSua.Location = new Point(1361, 144);
             btnSua.Name = "btnSua";
             btnSua.Size = new Size(106, 33);
             btnSua.TabIndex = 28;
@@ -409,7 +410,7 @@ namespace QuanLyCuaHangTivi.Forms
             btnThem.FlatStyle = FlatStyle.Flat;
             btnThem.Font = new Font("Segoe UI", 10.2F);
             btnThem.ForeColor = SystemColors.Desktop;
-            btnThem.Location = new Point(1361, 99);
+            btnThem.Location = new Point(1361, 85);
             btnThem.Name = "btnThem";
             btnThem.Size = new Size(106, 33);
             btnThem.TabIndex = 27;
@@ -417,11 +418,22 @@ namespace QuanLyCuaHangTivi.Forms
             btnThem.UseVisualStyleBackColor = false;
             btnThem.Click += btnThem_Click;
             // 
+            // btnXuatExcel
+            // 
+            btnXuatExcel.Location = new Point(1414, 253);
+            btnXuatExcel.Name = "btnXuatExcel";
+            btnXuatExcel.Size = new Size(110, 29);
+            btnXuatExcel.TabIndex = 33;
+            btnXuatExcel.Text = "Xuất Excel";
+            btnXuatExcel.UseVisualStyleBackColor = true;
+            btnXuatExcel.Click += btnXuatExcel_Click;
+            // 
             // frmSanPham
             // 
             AutoScaleDimensions = new SizeF(9F, 23F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(1596, 572);
+            Controls.Add(btnXuatExcel);
             Controls.Add(btnThoat);
             Controls.Add(btnHuy);
             Controls.Add(btnLuu);
@@ -486,5 +498,6 @@ namespace QuanLyCuaHangTivi.Forms
         private DataGridViewTextBoxColumn DonGia;
         private DataGridViewTextBoxColumn SoLuong;
         private DataGridViewImageColumn HinhAnh;
+        private Button btnXuatExcel;
     }
 }

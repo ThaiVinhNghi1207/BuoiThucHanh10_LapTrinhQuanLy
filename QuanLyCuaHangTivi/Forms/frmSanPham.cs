@@ -5,7 +5,8 @@ using System.Drawing;
 using System.IO;
 using System.Linq;
 using System.Windows.Forms;
-
+using System.Data;
+using ClosedXML.Excel;
 namespace QuanLyCuaHangTivi.Forms
 {
     public partial class frmSanPham : Form
@@ -17,7 +18,7 @@ namespace QuanLyCuaHangTivi.Forms
 
         public frmSanPham()
         {
-            
+
             InitializeComponent();
             ThietKeUI.ApDungGiaoDien(this);
         }
@@ -378,5 +379,85 @@ namespace QuanLyCuaHangTivi.Forms
             dgvSanPham.RowHeadersVisible = false; // Ẩn cái cột mũi tên thừa bên trái ngoài cùng
         }
 
+        private void btnXuatExcel_Click(object sender, EventArgs e)
+        {
+            SaveFileDialog saveFileDialog = new SaveFileDialog();
+            saveFileDialog.Title = "Xuất dữ liệu Sản Phẩm ra tập tin Excel";
+            saveFileDialog.Filter = "Tập tin Excel|*.xlsx";
+            saveFileDialog.FileName = "DanhSachSanPham_" + DateTime.Now.ToString("dd_MM_yyyy") + ".xlsx";
+
+            if (saveFileDialog.ShowDialog() == DialogResult.OK)
+            {
+                try
+                {
+                    // ========================================================
+                    // 1. CHUẨN BỊ BẢNG DỮ LIỆU (DATATABLE)
+                    // ========================================================
+                    DataTable dtSanPham = new DataTable();
+                    dtSanPham.Columns.AddRange(new DataColumn[] {
+                        new DataColumn("ID", typeof(int)),
+                        new DataColumn("Tên Sản Phẩm", typeof(string)),
+                        new DataColumn("Loại Sản Phẩm", typeof(string)),
+                        new DataColumn("Hãng Sản Xuất", typeof(string)),
+                        new DataColumn("Đơn Giá", typeof(double)), // Để double định dạng tiền tệ cho dễ
+                        new DataColumn("Số Lượng", typeof(int)),
+                        new DataColumn("Mô Tả", typeof(string))
+                    });
+
+                    // Lôi dữ liệu từ CSDL (tương tự như cách bạn làm ở LoadData)
+                    var dsSanPham = context.SanPham.Select(s => new
+                    {
+                        ID = s.ID,
+                        TenSanPham = s.TenSanPham,
+                        TenLoai = s.LoaiSanPham.TenLoai,
+                        TenHangSanXuat = s.HangSanXuat.TenHangSanXuat,
+                        DonGia = s.DonGia,
+                        SoLuong = s.SoLuong,
+                        MoTa = s.MoTa
+                    }).ToList();
+
+                    // Đổ dữ liệu vào DataTable
+                    foreach (var sp in dsSanPham)
+                    {
+                        dtSanPham.Rows.Add(
+                            sp.ID,
+                            sp.TenSanPham ?? "",
+                            sp.TenLoai ?? "",
+                            sp.TenHangSanXuat ?? "",
+                            sp.DonGia ,
+                            sp.SoLuong ,
+                            sp.MoTa ?? ""
+                        );
+                    }
+
+                    // ========================================================
+                    // 2. XUẤT RA EXCEL BẰNG CLOSEDXML
+                    // ========================================================
+                    using (XLWorkbook wb = new XLWorkbook())
+                    {
+                        var sheet = wb.Worksheets.Add(dtSanPham, "DanhSachSanPham");
+
+                        // Định dạng cột Đơn Giá (Cột 5) hiển thị dấu phẩy phân cách hàng nghìn
+                        sheet.Column(5).Style.NumberFormat.Format = "#,##0";
+
+                        // Căn chỉnh tự động độ rộng các cột cho vừa vặn nội dung
+                        sheet.Columns().AdjustToContents();
+
+                        // Trang trí dòng Tiêu đề (Row 1): In đậm, nền xanh dương nhạt cho hợp với giao diện
+                        var headerRow = sheet.Row(1);
+                        headerRow.Style.Font.Bold = true;
+                        headerRow.Style.Fill.BackgroundColor = XLColor.LightBlue;
+
+                        // Lưu file
+                        wb.SaveAs(saveFileDialog.FileName);
+                        MessageBox.Show("Đã xuất danh sách sản phẩm ra Excel thành công!", "Thành công", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    }
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show("Lỗi khi xuất Excel: " + ex.Message, "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                }
+            }
+        }
     }
 }

@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Drawing;
 using System.Windows.Forms;
+using Microsoft.Reporting.WinForms; // BẮT BUỘC THÊM DÒNG NÀY CHO REPORT VIEWER
 
 namespace QuanLyCuaHangTivi
 {
@@ -62,7 +63,7 @@ namespace QuanLyCuaHangTivi
             }
         }
 
-        // Hàm duyệt đệ quy (Giữ nguyên của bạn)
+        // Hàm duyệt đệ quy (Giữ nguyên của bạn + Bổ sung ReportViewer)
         private static void DuyetVaDinhDang(Control parent)
         {
             foreach (Control c in parent.Controls)
@@ -105,6 +106,21 @@ namespace QuanLyCuaHangTivi
                 else if (c is TextBox txt)
                 {
                     txt.BorderStyle = BorderStyle.FixedSingle;
+                }
+                // ========================================================
+                // ĐÃ THÊM: CHỈNH LẠI GIAO DIỆN CHO KHUNG REPORT VIEWER
+                // ========================================================
+                else if (c is ReportViewer rv)
+                {
+                    rv.BorderStyle = BorderStyle.None;     // Bỏ cái viền 3D thụt lùi xấu xí mặc định
+                    rv.BackColor = MauNenForm;             // Đồng bộ màu nền bên ngoài khung giấy
+
+                    // Tùy chọn: Ẩn bớt một số nút không cần thiết trên thanh công cụ để nhìn gọn gàng và "pro" hơn
+                    rv.ShowBackButton = false;
+                    rv.ShowStopButton = false;
+                    rv.ShowDocumentMapButton = false;
+                    rv.ShowFindControls = false;
+                    // Giữ lại các nút quan trọng như In (Print), Xuất file (Export), Phóng to (Zoom)
                 }
 
                 if (c.HasChildren)

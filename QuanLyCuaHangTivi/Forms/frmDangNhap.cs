@@ -58,8 +58,10 @@ namespace QuanLyCuaHangTivi.Forms
 
                     this.Hide();
 
-                    // TRUYỀN BIẾN BOOL VÀO FORM MAIN
-                    frmMain frm = new frmMain(quyen);
+                    // =========================================================
+                    // ĐÃ FIX LỖI: TRUYỀN THÊM TÊN NHÂN VIÊN VÀO FORM MAIN Ở ĐÂY
+                    // =========================================================
+                    frmMain frm = new frmMain(quyen, user.HoVaTen);
                     frm.ShowDialog();
 
                     this.Close();

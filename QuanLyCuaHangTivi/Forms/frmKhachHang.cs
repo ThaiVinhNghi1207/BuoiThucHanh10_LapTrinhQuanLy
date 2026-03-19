@@ -1,5 +1,7 @@
-﻿using QuanLyCuaHangTivi.Data;
+﻿using ClosedXML.Excel;
+using QuanLyCuaHangTivi.Data;
 using System;
+using System.Data;
 using System.Linq;
 using System.Windows.Forms;
 
@@ -14,7 +16,7 @@ namespace QuanLyCuaHangTivi.Forms
 
         public frmKhachHang()
         {
-            
+
             InitializeComponent();
             ThietKeUI.ApDungGiaoDien(this);
         }
@@ -166,6 +168,61 @@ namespace QuanLyCuaHangTivi.Forms
                 txtHoVaTen.Text = row.Cells["HoVaTen"].Value?.ToString();
                 txtDienThoai.Text = row.Cells["DienThoai"].Value?.ToString();
                 txtDiaChi.Text = row.Cells["DiaChi"].Value?.ToString();
+            }
+        }
+
+        private void btnXuatExcel_Click(object sender, EventArgs e)
+        {
+            SaveFileDialog saveFileDialog = new SaveFileDialog();
+            saveFileDialog.Title = "Xuất dữ liệu Khách Hàng ra tập tin Excel";
+            saveFileDialog.Filter = "Tập tin Excel|*.xlsx";
+            saveFileDialog.FileName = "DanhSachKhachHang_" + DateTime.Now.ToString("dd_MM_yyyy") + ".xlsx";
+
+            if (saveFileDialog.ShowDialog() == DialogResult.OK)
+            {
+                try
+                {
+                    // 1. CHUẨN BỊ BẢNG DỮ LIỆU (DATATABLE)
+                    DataTable dtKhachHang = new DataTable();
+                    dtKhachHang.Columns.AddRange(new DataColumn[] {
+                        new DataColumn("ID Khách Hàng", typeof(int)),
+                        new DataColumn("Họ và Tên", typeof(string)),
+                        new DataColumn("Điện Thoại", typeof(string)),
+                        new DataColumn("Địa Chỉ", typeof(string))
+                    });
+
+                    // Lấy toàn bộ danh sách khách hàng từ DB
+                    var dsKhachHang = context.KhachHang.ToList();
+
+                    // Đổ dữ liệu vào DataTable
+                    foreach (var kh in dsKhachHang)
+                    {
+                        // Thêm "??" để tránh lỗi nếu Điện thoại hoặc Địa chỉ bị Null (bỏ trống)
+                        dtKhachHang.Rows.Add(kh.ID, kh.HoVaTen, kh.DienThoai ?? "", kh.DiaChi ?? "");
+                    }
+
+                    // 2. XUẤT RA EXCEL BẰNG CLOSEDXML
+                    using (XLWorkbook wb = new XLWorkbook())
+                    {
+                        var sheet = wb.Worksheets.Add(dtKhachHang, "DanhSachKhachHang");
+
+                        // Căn chỉnh tự động độ rộng cột cho vừa nội dung
+                        sheet.Columns().AdjustToContents();
+
+                        // (Tùy chọn) In đậm và tô màu nền cho dòng Tiêu đề (Row 1) để nhìn chuyên nghiệp
+                        var headerRow = sheet.Row(1);
+                        headerRow.Style.Font.Bold = true;
+                        headerRow.Style.Fill.BackgroundColor = XLColor.LightBlue;
+
+                        // Lưu file
+                        wb.SaveAs(saveFileDialog.FileName);
+                        MessageBox.Show("Đã xuất danh sách khách hàng ra Excel thành công!", "Thành công", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    }
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show("Lỗi khi xuất Excel: " + ex.Message, "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                }
             }
         }
     }

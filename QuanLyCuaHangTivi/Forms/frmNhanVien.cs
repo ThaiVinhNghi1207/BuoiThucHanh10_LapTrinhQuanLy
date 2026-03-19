@@ -4,7 +4,8 @@ using System;
 using System.Linq;
 using System.Windows.Forms;
 using BCrypt.Net; // Thư viện mã hóa
-
+using System.Data;
+using ClosedXML.Excel;
 namespace QuanLyCuaHangTivi.Forms
 {
     public partial class frmNhanVien : Form
@@ -20,8 +21,8 @@ namespace QuanLyCuaHangTivi.Forms
 
             // 2. Lệnh làm đẹp giao diện phải nằm SAU InitializeComponent
             // (Nếu bạn đang dùng tên Class khác thì nhớ đổi lại cho đúng nhé)
-            ThietKeUI.ApDungGiaoDien(this); 
-           
+            ThietKeUI.ApDungGiaoDien(this);
+
         }
 
         private void BatTatChucNang(bool trangThai)
@@ -242,6 +243,82 @@ namespace QuanLyCuaHangTivi.Forms
 
                     // KHÔNG hiển thị mật khẩu đã mã hóa lên textbox
                     txtMatKhau.Clear();
+                }
+            }
+        }
+
+        private void btnXuatExcel_Click(object sender, EventArgs e)
+        {
+            SaveFileDialog saveFileDialog = new SaveFileDialog();
+            saveFileDialog.Title = "Xuất danh sách Nhân Viên ra tập tin Excel";
+            saveFileDialog.Filter = "Tập tin Excel|*.xlsx";
+            saveFileDialog.FileName = "DanhSachNhanVien_" + DateTime.Now.ToString("dd_MM_yyyy") + ".xlsx";
+
+            if (saveFileDialog.ShowDialog() == DialogResult.OK)
+            {
+                try
+                {
+                    // ========================================================
+                    // 1. CHUẨN BỊ BẢNG DỮ LIỆU (DATATABLE)
+                    // ========================================================
+                    DataTable dtNhanVien = new DataTable();
+                    dtNhanVien.Columns.AddRange(new DataColumn[] {
+                        new DataColumn("ID", typeof(int)),
+                        new DataColumn("Họ và Tên", typeof(string)),
+                        new DataColumn("Điện Thoại", typeof(string)),
+                        new DataColumn("Địa Chỉ", typeof(string)),
+                        new DataColumn("Tên Đăng Nhập", typeof(string)),
+                        new DataColumn("Quyền Hạn", typeof(string))
+                    });
+
+                    // Lấy dữ liệu từ CSDL
+                    var dsNhanVien = context.NhanVien.Select(x => new
+                    {
+                        ID = x.ID,
+                        HoVaTen = x.HoVaTen,
+                        DienThoai = x.DienThoai,
+                        DiaChi = x.DiaChi,
+                        TenDangNhap = x.TenDangNhap,
+                        QuyenHanHienThi = x.QuyenHan == true ? "Quản lý" : "Nhân viên"
+                    }).ToList();
+
+                    // Đổ dữ liệu vào DataTable
+                    foreach (var nv in dsNhanVien)
+                    {
+                        dtNhanVien.Rows.Add(
+                            nv.ID,
+                            nv.HoVaTen ?? "",
+                            nv.DienThoai ?? "",
+                            nv.DiaChi ?? "",
+                            nv.TenDangNhap ?? "",
+                            nv.QuyenHanHienThi
+                        );
+                    }
+
+                    // ========================================================
+                    // 2. XUẤT RA EXCEL BẰNG CLOSEDXML
+                    // ========================================================
+                    using (XLWorkbook wb = new XLWorkbook())
+                    {
+                        var sheet = wb.Worksheets.Add(dtNhanVien, "DanhSachNhanVien");
+
+                        // Tự động điều chỉnh độ rộng các cột
+                        sheet.Columns().AdjustToContents();
+
+                        // Trang trí dòng tiêu đề (Row 1)
+                        var headerRow = sheet.Row(1);
+                        headerRow.Style.Font.Bold = true;
+                        headerRow.Style.Fill.BackgroundColor = XLColor.Teal; // Chọn màu Teal đồng điệu với lưới
+                        headerRow.Style.Font.FontColor = XLColor.White;
+
+                        // Lưu file
+                        wb.SaveAs(saveFileDialog.FileName);
+                        MessageBox.Show("Đã xuất danh sách nhân viên ra Excel thành công!", "Thành công", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    }
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show("Lỗi khi xuất Excel: " + ex.Message, "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 }
             }
         }

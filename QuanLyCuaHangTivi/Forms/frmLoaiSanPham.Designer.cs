@@ -43,6 +43,7 @@ namespace QuanLyCuaHangTivi.Forms
             btnXoa = new Button();
             btnSua = new Button();
             btnThem = new Button();
+            btnXuatExcel = new Button();
             groupBox1.SuspendLayout();
             groupBox2.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dataGridView).BeginInit();
@@ -130,7 +131,7 @@ namespace QuanLyCuaHangTivi.Forms
             // btnThoat
             // 
             btnThoat.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-            btnThoat.Location = new Point(1280, 174);
+            btnThoat.Location = new Point(1278, 138);
             btnThoat.Name = "btnThoat";
             btnThoat.Size = new Size(94, 29);
             btnThoat.TabIndex = 14;
@@ -141,7 +142,7 @@ namespace QuanLyCuaHangTivi.Forms
             // btnHuy
             // 
             btnHuy.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-            btnHuy.Location = new Point(1280, 107);
+            btnHuy.Location = new Point(1278, 71);
             btnHuy.Name = "btnHuy";
             btnHuy.Size = new Size(94, 29);
             btnHuy.TabIndex = 13;
@@ -152,7 +153,7 @@ namespace QuanLyCuaHangTivi.Forms
             // btnLuu
             // 
             btnLuu.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-            btnLuu.Location = new Point(1116, 174);
+            btnLuu.Location = new Point(1114, 138);
             btnLuu.Name = "btnLuu";
             btnLuu.Size = new Size(94, 29);
             btnLuu.TabIndex = 12;
@@ -163,7 +164,7 @@ namespace QuanLyCuaHangTivi.Forms
             // btnXoa
             // 
             btnXoa.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-            btnXoa.Location = new Point(1116, 107);
+            btnXoa.Location = new Point(1114, 71);
             btnXoa.Name = "btnXoa";
             btnXoa.Size = new Size(94, 29);
             btnXoa.TabIndex = 11;
@@ -174,7 +175,7 @@ namespace QuanLyCuaHangTivi.Forms
             // btnSua
             // 
             btnSua.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-            btnSua.Location = new Point(949, 174);
+            btnSua.Location = new Point(947, 138);
             btnSua.Name = "btnSua";
             btnSua.Size = new Size(94, 29);
             btnSua.TabIndex = 10;
@@ -185,7 +186,7 @@ namespace QuanLyCuaHangTivi.Forms
             // btnThem
             // 
             btnThem.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-            btnThem.Location = new Point(949, 107);
+            btnThem.Location = new Point(947, 71);
             btnThem.Name = "btnThem";
             btnThem.Size = new Size(94, 29);
             btnThem.TabIndex = 9;
@@ -193,11 +194,23 @@ namespace QuanLyCuaHangTivi.Forms
             btnThem.UseVisualStyleBackColor = true;
             btnThem.Click += btnThem_Click;
             // 
+            // btnXuatExcel
+            // 
+            btnXuatExcel.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            btnXuatExcel.Location = new Point(1099, 198);
+            btnXuatExcel.Name = "btnXuatExcel";
+            btnXuatExcel.Size = new Size(126, 29);
+            btnXuatExcel.TabIndex = 36;
+            btnXuatExcel.Text = "Xuất Excel";
+            btnXuatExcel.UseVisualStyleBackColor = true;
+            btnXuatExcel.Click += btnXuatExcel_Click;
+            // 
             // frmLoaiSanPham
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(1432, 503);
+            Controls.Add(btnXuatExcel);
             Controls.Add(btnThoat);
             Controls.Add(btnHuy);
             Controls.Add(btnLuu);
@@ -243,5 +256,6 @@ namespace QuanLyCuaHangTivi.Forms
         private Button btnXoa;
         private Button btnSua;
         private Button btnThem;
+        private Button btnXuatExcel;
     }
 }

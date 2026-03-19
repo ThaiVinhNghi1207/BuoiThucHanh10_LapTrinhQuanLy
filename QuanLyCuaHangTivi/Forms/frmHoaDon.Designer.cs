@@ -149,9 +149,9 @@
             // btnInHoaDon
             // 
             btnInHoaDon.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
-            btnInHoaDon.Location = new Point(92, 425);
+            btnInHoaDon.Location = new Point(74, 425);
             btnInHoaDon.Name = "btnInHoaDon";
-            btnInHoaDon.Size = new Size(94, 29);
+            btnInHoaDon.Size = new Size(138, 29);
             btnInHoaDon.TabIndex = 2;
             btnInHoaDon.Text = "In hoá đơn";
             btnInHoaDon.UseVisualStyleBackColor = true;

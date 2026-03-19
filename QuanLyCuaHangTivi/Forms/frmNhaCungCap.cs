@@ -2,7 +2,8 @@
 using System;
 using System.Linq;
 using System.Windows.Forms;
-
+using System.Data;
+using ClosedXML.Excel;
 namespace QuanLyCuaHangTivi.Forms
 {
     public partial class frmNhaCungCap : Form
@@ -14,7 +15,7 @@ namespace QuanLyCuaHangTivi.Forms
 
         public frmNhaCungCap()
         {
-            
+
             InitializeComponent();
             ThietKeUI.ApDungGiaoDien(this);
         }
@@ -176,6 +177,72 @@ namespace QuanLyCuaHangTivi.Forms
                 txtDienThoai.Text = row.Cells["DienThoai"].Value?.ToString();
                 txtDiaChi.Text = row.Cells["DiaChi"].Value?.ToString();
                 txtEmail.Text = row.Cells["Email"].Value?.ToString();
+            }
+        }
+
+        private void btnXuatExcel_Click(object sender, EventArgs e)
+        {
+            SaveFileDialog saveFileDialog = new SaveFileDialog();
+            saveFileDialog.Title = "Xuất danh sách Nhà Cung Cấp ra tập tin Excel";
+            saveFileDialog.Filter = "Tập tin Excel|*.xlsx";
+            saveFileDialog.FileName = "DanhSachNhaCungCap_" + DateTime.Now.ToString("dd_MM_yyyy") + ".xlsx";
+
+            if (saveFileDialog.ShowDialog() == DialogResult.OK)
+            {
+                try
+                {
+                    // ========================================================
+                    // 1. CHUẨN BỊ BẢNG DỮ LIỆU (DATATABLE)
+                    // ========================================================
+                    DataTable dtNhaCungCap = new DataTable();
+                    dtNhaCungCap.Columns.AddRange(new DataColumn[] {
+                        new DataColumn("ID", typeof(int)),
+                        new DataColumn("Tên Nhà Cung Cấp", typeof(string)),
+                        new DataColumn("Điện Thoại", typeof(string)),
+                        new DataColumn("Địa Chỉ", typeof(string)),
+                        new DataColumn("Email", typeof(string))
+                    });
+
+                    // Lấy dữ liệu từ CSDL
+                    var dsNhaCungCap = context.NhaCungCap.ToList();
+
+                    // Đổ dữ liệu vào DataTable
+                    foreach (var ncc in dsNhaCungCap)
+                    {
+                        dtNhaCungCap.Rows.Add(
+                            ncc.ID,
+                            ncc.TenNhaCungCap ?? "",
+                            ncc.DienThoai ?? "",
+                            ncc.DiaChi ?? "",
+                            ncc.Email ?? ""
+                        );
+                    }
+
+                    // ========================================================
+                    // 2. XUẤT RA EXCEL BẰNG CLOSEDXML
+                    // ========================================================
+                    using (XLWorkbook wb = new XLWorkbook())
+                    {
+                        var sheet = wb.Worksheets.Add(dtNhaCungCap, "DanhSachNhaCungCap");
+
+                        // Tự động điều chỉnh độ rộng các cột cho vừa nội dung
+                        sheet.Columns().AdjustToContents();
+
+                        // Trang trí dòng tiêu đề (Row 1)
+                        var headerRow = sheet.Row(1);
+                        headerRow.Style.Font.Bold = true;
+                        headerRow.Style.Fill.BackgroundColor = XLColor.Teal; // Giữ tone màu Teal đồng bộ với các form khác
+                        headerRow.Style.Font.FontColor = XLColor.White;
+
+                        // Lưu file
+                        wb.SaveAs(saveFileDialog.FileName);
+                        MessageBox.Show("Đã xuất danh sách nhà cung cấp ra Excel thành công!", "Thành công", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    }
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show("Lỗi khi xuất Excel: " + ex.Message, "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                }
             }
         }
     }

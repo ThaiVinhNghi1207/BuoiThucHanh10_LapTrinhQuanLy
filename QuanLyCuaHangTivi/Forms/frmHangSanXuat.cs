@@ -2,6 +2,8 @@
 using System;
 using System.Linq;
 using System.Windows.Forms;
+using System.Data;
+using ClosedXML.Excel;
 
 namespace QuanLyCuaHangTivi.Forms
 {
@@ -14,7 +16,7 @@ namespace QuanLyCuaHangTivi.Forms
 
         public frmHangSanXuat()
         {
-            
+
             InitializeComponent();
             ThietKeUI.ApDungGiaoDien(this);
 
@@ -151,6 +153,66 @@ namespace QuanLyCuaHangTivi.Forms
             {
                 idHienTai = Convert.ToInt32(dataGridView.Rows[e.RowIndex].Cells["ID"].Value);
                 txtTenHangSanXuat.Text = dataGridView.Rows[e.RowIndex].Cells["TenHangSanXuat"].Value.ToString();
+            }
+        }
+
+        private void btnXuatExcel_Click(object sender, EventArgs e)
+        {
+            SaveFileDialog saveFileDialog = new SaveFileDialog();
+            saveFileDialog.Title = "Xuất danh sách Hãng Sản Xuất ra tập tin Excel";
+            saveFileDialog.Filter = "Tập tin Excel|*.xlsx";
+            saveFileDialog.FileName = "DanhSachHangSanXuat_" + DateTime.Now.ToString("dd_MM_yyyy") + ".xlsx";
+
+            if (saveFileDialog.ShowDialog() == DialogResult.OK)
+            {
+                try
+                {
+                    // ========================================================
+                    // 1. CHUẨN BỊ BẢNG DỮ LIỆU (DATATABLE)
+                    // ========================================================
+                    DataTable dtHang = new DataTable();
+                    dtHang.Columns.AddRange(new DataColumn[] {
+                        new DataColumn("ID", typeof(int)),
+                        new DataColumn("Tên Hãng Sản Xuất", typeof(string))
+                    });
+
+                    // Lấy dữ liệu từ CSDL
+                    var dsHang = context.HangSanXuat.ToList();
+
+                    // Đổ dữ liệu vào DataTable
+                    foreach (var hang in dsHang)
+                    {
+                        dtHang.Rows.Add(
+                            hang.ID,
+                            hang.TenHangSanXuat ?? ""
+                        );
+                    }
+
+                    // ========================================================
+                    // 2. XUẤT RA EXCEL BẰNG CLOSEDXML
+                    // ========================================================
+                    using (XLWorkbook wb = new XLWorkbook())
+                    {
+                        var sheet = wb.Worksheets.Add(dtHang, "DanhSachHangSanXuat");
+
+                        // Tự động điều chỉnh độ rộng các cột cho vừa chữ
+                        sheet.Columns().AdjustToContents();
+
+                        // Trang trí dòng tiêu đề (Row 1)
+                        var headerRow = sheet.Row(1);
+                        headerRow.Style.Font.Bold = true;
+                        headerRow.Style.Fill.BackgroundColor = XLColor.Teal; // Giữ nguyên tone màu xanh Teal quen thuộc
+                        headerRow.Style.Font.FontColor = XLColor.White;
+
+                        // Lưu file
+                        wb.SaveAs(saveFileDialog.FileName);
+                        MessageBox.Show("Đã xuất danh sách hãng sản xuất ra Excel thành công!", "Thành công", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    }
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show("Lỗi khi xuất Excel: " + ex.Message, "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                }
             }
         }
     }

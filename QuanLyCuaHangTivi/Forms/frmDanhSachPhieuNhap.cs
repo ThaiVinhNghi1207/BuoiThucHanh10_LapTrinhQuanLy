@@ -2,7 +2,8 @@
 using System;
 using System.Linq;
 using System.Windows.Forms;
-
+using System.Data;
+using ClosedXML.Excel;
 namespace QuanLyCuaHangTivi.Forms
 {
     public partial class frmDanhSachPhieuNhap : Form
@@ -133,6 +134,11 @@ namespace QuanLyCuaHangTivi.Forms
                     MessageBox.Show("Có lỗi xảy ra trong quá trình xóa: " + ex.Message, "Lỗi hệ thống", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 }
             }
+        }
+
+        private void btnXuatExcel_Click(object sender, EventArgs e)
+        {
+
         }
     }
 }

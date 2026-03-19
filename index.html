@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hướng Dẫn Sử Dụng - Quản Lý Cửa Hàng Tivi</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 0; padding: 0; display: flex; color: #333; }
+        /* Cột Menu bên trái */
+        .sidebar { width: 250px; background-color: #2c3e50; color: white; height: 100vh; padding: 20px; position: fixed; }
+        .sidebar h2 { font-size: 18px; border-bottom: 1px solid #7f8c8d; padding-bottom: 10px; }
+        .sidebar ul { list-style: none; padding: 0; }
+        .sidebar ul li { margin: 15px 0; }
+        .sidebar ul li a { color: #ecf0f1; text-decoration: none; font-size: 15px; }
+        .sidebar ul li a:hover { color: #3498db; }
+        
+        /* Cột Nội dung bên phải */
+        .content { margin-left: 290px; padding: 30px; width: 100%; max-width: 800px; line-height: 1.6; }
+        h1 { color: #2980b9; border-bottom: 2px solid #2980b9; padding-bottom: 10px; }
+        h3 { color: #e67e22; margin-top: 30px; }
+        .step-box { background-color: #f9f9f9; border-left: 4px solid #3498db; padding: 15px; margin-bottom: 20px; }
+        img { max-width: 100%; border: 1px solid #ddd; border-radius: 5px; margin-top: 10px; }
+    </style>
+</head>
+<body>
+
+    <div class="sidebar">
+        <h2>MỤC LỤC</h2>
+        <ul>
+            <li><a href="#tong-quan">1. Tổng quan hệ thống</a></li>
+            <li><a href="#dang-nhap">2. Đăng nhập</a></li>
+            <li><a href="#san-pham">3. Quản lý sản phẩm (Tivi)</a></li>
+            <li><a href="#hoa-don">4. Quản lý hóa đơn</a></li>
+            <li><a href="#thong-ke">5. Thống kê & Báo cáo</a></li>
+        </ul>
+    </div>
+
+    <div class="content">
+        <h1>TÀI LIỆU HƯỚNG DẪN SỬ DỤNG</h1>
+        <p>Chào mừng bạn đến với hệ thống phần mềm <strong>Quản Lý Cửa Hàng Tivi</strong>. Tài liệu này sẽ hướng dẫn bạn các thao tác cơ bản để sử dụng phần mềm hiệu quả.</p>
+
+        <h3 id="tong-quan">1. Tổng quan hệ thống</h3>
+        <p>Phần mềm giúp chủ cửa hàng quản lý danh mục Tivi, theo dõi lượng tồn kho, lập hóa đơn bán hàng và xem báo cáo doanh thu nhanh chóng.</p>
+
+        <h3 id="dang-nhap">2. Hướng dẫn Đăng nhập</h3>
+        <div class="step-box">
+            <p><strong>Bước 1:</strong> Mở ứng dụng, màn hình đăng nhập sẽ hiện ra.</p>
+            <p><strong>Bước 2:</strong> Nhập <b>Tên đăng nhập</b> và <b>Mật khẩu</b> do quản trị viên cấp.</p>
+            <p><strong>Bước 3:</strong> Nhấn nút <strong>Đăng nhập</strong> để vào trang chủ (Dashboard).</p>
+        </div>
+
+        <h3 id="san-pham">3. Quản lý Sản Phẩm (Tivi)</h3>
+        <div class="step-box">
+            <p><strong>Thêm mới:</strong> Nhập thông tin (Tên Tivi, Hãng sản xuất, Số lượng, Đơn giá...) rồi nhấn <b>Thêm</b>.</p>
+            <p><strong>Sửa/Xóa:</strong> Click chọn một dòng tivi trên bảng lưới (Grid), sau đó sửa thông tin và nhấn nút <b>Lưu</b> hoặc <b>Xóa</b>.</p>
+            <p><strong>Xuất Excel:</strong> Nhấn nút <b>Xuất Excel</b> để lưu danh sách tivi ra máy tính.</p>
+        </div>
+
+        <h3 id="hoa-don">4. Lập Hóa Đơn và In Hóa Đơn</h3>
+        <div class="step-box">
+            <p><strong>Tạo hóa đơn:</strong> Tại trang lập hóa đơn, chọn khách hàng, chọn các mặt hàng Tivi khách mua và nhập số lượng.</p>
+            <p><strong>In hóa đơn:</strong> Chọn hóa đơn cần in, nhấn nút <b>In Hóa Đơn</b>. Hệ thống sẽ hiển thị bản xem trước, bạn có thể nhấn biểu tượng máy in để in ra giấy.</p>
+        </div>
+        
+        <br><br><br> </div>
+
+</body>
+</html>

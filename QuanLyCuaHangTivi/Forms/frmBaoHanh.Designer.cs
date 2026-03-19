@@ -46,18 +46,19 @@
             label1 = new Label();
             groupBox2 = new GroupBox();
             dgvBaoHanh = new DataGridView();
-            btnThoat = new Button();
-            btnHuy = new Button();
-            btnLuu = new Button();
-            btnXoa = new Button();
-            btnSua = new Button();
-            btnThem = new Button();
             MaHoaDon = new DataGridViewTextBoxColumn();
             TenSanPham = new DataGridViewTextBoxColumn();
             SoSerial = new DataGridViewTextBoxColumn();
             NgayKichHoat = new DataGridViewTextBoxColumn();
             NgayHetHan = new DataGridViewTextBoxColumn();
             TrangThai = new DataGridViewTextBoxColumn();
+            btnThoat = new Button();
+            btnHuy = new Button();
+            btnLuu = new Button();
+            btnXoa = new Button();
+            btnSua = new Button();
+            btnThem = new Button();
+            btnXuatExcel = new Button();
             groupBox1.SuspendLayout();
             groupBox2.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dgvBaoHanh).BeginInit();
@@ -224,6 +225,54 @@
             dgvBaoHanh.Size = new Size(1319, 188);
             dgvBaoHanh.TabIndex = 0;
             // 
+            // MaHoaDon
+            // 
+            MaHoaDon.DataPropertyName = "MaHoaDon";
+            MaHoaDon.HeaderText = "Mã hoá đơn";
+            MaHoaDon.MinimumWidth = 6;
+            MaHoaDon.Name = "MaHoaDon";
+            MaHoaDon.Width = 125;
+            // 
+            // TenSanPham
+            // 
+            TenSanPham.DataPropertyName = "TenSanPham";
+            TenSanPham.HeaderText = "Tên sản phẩm";
+            TenSanPham.MinimumWidth = 6;
+            TenSanPham.Name = "TenSanPham";
+            TenSanPham.Width = 125;
+            // 
+            // SoSerial
+            // 
+            SoSerial.DataPropertyName = "SoSerial";
+            SoSerial.HeaderText = "Số serial";
+            SoSerial.MinimumWidth = 6;
+            SoSerial.Name = "SoSerial";
+            SoSerial.Width = 125;
+            // 
+            // NgayKichHoat
+            // 
+            NgayKichHoat.DataPropertyName = "NgayKichHoat";
+            NgayKichHoat.HeaderText = "Ngày kích hoạt";
+            NgayKichHoat.MinimumWidth = 6;
+            NgayKichHoat.Name = "NgayKichHoat";
+            NgayKichHoat.Width = 125;
+            // 
+            // NgayHetHan
+            // 
+            NgayHetHan.DataPropertyName = "NgayHetHan";
+            NgayHetHan.HeaderText = "Ngày hết hạn";
+            NgayHetHan.MinimumWidth = 6;
+            NgayHetHan.Name = "NgayHetHan";
+            NgayHetHan.Width = 125;
+            // 
+            // TrangThai
+            // 
+            TrangThai.DataPropertyName = "TrangThai";
+            TrangThai.HeaderText = "Trạng thái";
+            TrangThai.MinimumWidth = 6;
+            TrangThai.Name = "TrangThai";
+            TrangThai.Width = 125;
+            // 
             // btnThoat
             // 
             btnThoat.Anchor = AnchorStyles.Top | AnchorStyles.Right;
@@ -320,59 +369,23 @@
             btnThem.UseVisualStyleBackColor = false;
             btnThem.Click += btnThem_Click;
             // 
-            // MaHoaDon
+            // btnXuatExcel
             // 
-            MaHoaDon.DataPropertyName = "MaHoaDon";
-            MaHoaDon.HeaderText = "Mã hoá đơn";
-            MaHoaDon.MinimumWidth = 6;
-            MaHoaDon.Name = "MaHoaDon";
-            MaHoaDon.Width = 125;
-            // 
-            // TenSanPham
-            // 
-            TenSanPham.DataPropertyName = "TenSanPham";
-            TenSanPham.HeaderText = "Tên sản phẩm";
-            TenSanPham.MinimumWidth = 6;
-            TenSanPham.Name = "TenSanPham";
-            TenSanPham.Width = 125;
-            // 
-            // SoSerial
-            // 
-            SoSerial.DataPropertyName = "SoSerial";
-            SoSerial.HeaderText = "Số serial";
-            SoSerial.MinimumWidth = 6;
-            SoSerial.Name = "SoSerial";
-            SoSerial.Width = 125;
-            // 
-            // NgayKichHoat
-            // 
-            NgayKichHoat.DataPropertyName = "NgayKichHoat";
-            NgayKichHoat.HeaderText = "Ngày kích hoạt";
-            NgayKichHoat.MinimumWidth = 6;
-            NgayKichHoat.Name = "NgayKichHoat";
-            NgayKichHoat.Width = 125;
-            // 
-            // NgayHetHan
-            // 
-            NgayHetHan.DataPropertyName = "NgayHetHan";
-            NgayHetHan.HeaderText = "Ngày hết hạn";
-            NgayHetHan.MinimumWidth = 6;
-            NgayHetHan.Name = "NgayHetHan";
-            NgayHetHan.Width = 125;
-            // 
-            // TrangThai
-            // 
-            TrangThai.DataPropertyName = "TrangThai";
-            TrangThai.HeaderText = "Trạng thái";
-            TrangThai.MinimumWidth = 6;
-            TrangThai.Name = "TrangThai";
-            TrangThai.Width = 125;
+            btnXuatExcel.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            btnXuatExcel.Location = new Point(1210, 229);
+            btnXuatExcel.Name = "btnXuatExcel";
+            btnXuatExcel.Size = new Size(94, 29);
+            btnXuatExcel.TabIndex = 39;
+            btnXuatExcel.Text = "Xuất Excel";
+            btnXuatExcel.UseVisualStyleBackColor = true;
+            btnXuatExcel.Click += btnXuatExcel_Click;
             // 
             // frmBaoHanh
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(1398, 556);
+            Controls.Add(btnXuatExcel);
             Controls.Add(btnThoat);
             Controls.Add(btnHuy);
             Controls.Add(btnLuu);
@@ -423,5 +436,6 @@
         private DataGridViewTextBoxColumn NgayKichHoat;
         private DataGridViewTextBoxColumn NgayHetHan;
         private DataGridViewTextBoxColumn TrangThai;
+        private Button btnXuatExcel;
     }
 }

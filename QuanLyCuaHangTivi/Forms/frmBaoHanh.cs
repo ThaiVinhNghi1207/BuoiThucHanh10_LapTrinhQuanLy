@@ -4,7 +4,7 @@ using System;
 using System.Data;
 using System.Linq;
 using System.Windows.Forms;
-
+using ClosedXML.Excel;
 namespace QuanLyCuaHangTivi.Forms
 {
     public partial class frmBaoHanh : Form
@@ -25,7 +25,8 @@ namespace QuanLyCuaHangTivi.Forms
             try
             {
                 // 2. Load dữ liệu cho ComboBox
-                var dsHoaDon = context.HoaDon.Select(hd => new {
+                var dsHoaDon = context.HoaDon.Select(hd => new
+                {
                     ID = hd.ID,
                     TenHienThi = "HĐ" + hd.ID + " - " + hd.KhachHang.HoVaTen
                 }).ToList();
@@ -257,6 +258,87 @@ namespace QuanLyCuaHangTivi.Forms
             if (xuLyThem)
             {
                 dtpNgayHetHan.Value = dtpNgayKichHoat.Value.AddYears(2);
+            }
+        }
+
+        private void btnXuatExcel_Click(object sender, EventArgs e)
+        {
+            SaveFileDialog saveFileDialog = new SaveFileDialog();
+            saveFileDialog.Title = "Xuất dữ liệu Bảo Hành ra tập tin Excel";
+            saveFileDialog.Filter = "Tập tin Excel|*.xlsx";
+            saveFileDialog.FileName = "DanhSachBaoHanh_" + DateTime.Now.ToString("dd_MM_yyyy") + ".xlsx";
+
+            if (saveFileDialog.ShowDialog() == DialogResult.OK)
+            {
+                try
+                {
+                    // 1. CHUẨN BỊ BẢNG DỮ LIỆU (DATATABLE)
+                    DataTable dtBaoHanh = new DataTable();
+                    dtBaoHanh.Columns.AddRange(new DataColumn[] {
+                        new DataColumn("ID", typeof(int)),
+                        new DataColumn("Mã Hóa Đơn", typeof(string)),
+                        new DataColumn("Tên Sản Phẩm", typeof(string)),
+                        new DataColumn("Số Serial", typeof(string)),
+                        new DataColumn("Ngày Kích Hoạt", typeof(DateTime)),
+                        new DataColumn("Ngày Hết Hạn", typeof(DateTime)),
+                        new DataColumn("Trạng Thái", typeof(string))
+                    });
+
+                    // Lấy dữ liệu từ DB (dùng lại logic giống hàm LoadData của bạn)
+                    var dsBaoHanh = context.BaoHanh
+                        .OrderByDescending(bh => bh.ID)
+                        .Select(bh => new
+                        {
+                            ID = bh.ID,
+                            MaHoaDon = "HĐ" + bh.HoaDonID,
+                            TenSanPham = bh.SanPham.TenSanPham,
+                            SoSerial = bh.SoSerial,
+                            NgayKichHoat = bh.NgayKichHoat,
+                            NgayHetHan = bh.NgayHetHan,
+                            TrangThai = bh.TrangThai
+                        }).ToList();
+
+                    // Đổ dữ liệu vào DataTable
+                    foreach (var bh in dsBaoHanh)
+                    {
+                        dtBaoHanh.Rows.Add(
+                            bh.ID,
+                            bh.MaHoaDon,
+                            bh.TenSanPham,
+                            bh.SoSerial ?? "",
+                            bh.NgayKichHoat,
+                            bh.NgayHetHan,
+                            bh.TrangThai ?? ""
+                        );
+                    }
+
+                    // 2. XUẤT RA EXCEL BẰNG CLOSEDXML
+                    // (Lưu ý: Bạn nhớ phải có using ClosedXML.Excel; ở đầu file nhé)
+                    using (ClosedXML.Excel.XLWorkbook wb = new ClosedXML.Excel.XLWorkbook())
+                    {
+                        var sheet = wb.Worksheets.Add(dtBaoHanh, "DanhSachBaoHanh");
+
+                        // Định dạng định dạng ngày tháng cho 2 cột Ngày (Cột 5 và Cột 6)
+                        sheet.Column(5).Style.DateFormat.Format = "dd/MM/yyyy";
+                        sheet.Column(6).Style.DateFormat.Format = "dd/MM/yyyy";
+
+                        // Căn chỉnh tự động độ rộng cột cho vừa nội dung
+                        sheet.Columns().AdjustToContents();
+
+                        // Trang trí Tiêu đề (Row 1): In đậm và tô màu xanh lá mạ
+                        var headerRow = sheet.Row(1);
+                        headerRow.Style.Font.Bold = true;
+                        headerRow.Style.Fill.BackgroundColor = ClosedXML.Excel.XLColor.LightGreen;
+
+                        // Lưu file
+                        wb.SaveAs(saveFileDialog.FileName);
+                        MessageBox.Show("Đã xuất danh sách bảo hành ra Excel thành công!", "Thành công", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    }
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show("Lỗi khi xuất Excel: " + ex.Message, "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                }
             }
         }
     }

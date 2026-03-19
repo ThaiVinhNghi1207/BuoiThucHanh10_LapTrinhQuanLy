@@ -3,7 +3,8 @@ using QuanLyCuaHangTivi.Data;
 using System;
 using System.Linq;
 using System.Windows.Forms;
-
+using System.Data;
+using ClosedXML.Excel;
 namespace QuanLyCuaHangTivi.Forms
 {
     public partial class frmLoaiSanPham : Form
@@ -15,7 +16,7 @@ namespace QuanLyCuaHangTivi.Forms
 
         public frmLoaiSanPham()
         {
-            
+
             InitializeComponent();
             ThietKeUI.ApDungGiaoDien(this);
         }
@@ -139,6 +140,66 @@ namespace QuanLyCuaHangTivi.Forms
                 // Lấy ID và hiển thị tên lên TextBox
                 idHienTai = Convert.ToInt32(dataGridView.Rows[e.RowIndex].Cells["ID"].Value);
                 txtTenLoai.Text = dataGridView.Rows[e.RowIndex].Cells["TenLoai"].Value.ToString();
+            }
+        }
+
+        private void btnXuatExcel_Click(object sender, EventArgs e)
+        {
+            SaveFileDialog saveFileDialog = new SaveFileDialog();
+            saveFileDialog.Title = "Xuất danh sách Loại Sản Phẩm ra tập tin Excel";
+            saveFileDialog.Filter = "Tập tin Excel|*.xlsx";
+            saveFileDialog.FileName = "DanhSachLoaiSanPham_" + DateTime.Now.ToString("dd_MM_yyyy") + ".xlsx";
+
+            if (saveFileDialog.ShowDialog() == DialogResult.OK)
+            {
+                try
+                {
+                    // ========================================================
+                    // 1. CHUẨN BỊ BẢNG DỮ LIỆU (DATATABLE)
+                    // ========================================================
+                    DataTable dtLoai = new DataTable();
+                    dtLoai.Columns.AddRange(new DataColumn[] {
+                        new DataColumn("ID", typeof(int)),
+                        new DataColumn("Tên Loại Sản Phẩm", typeof(string))
+                    });
+
+                    // Lấy dữ liệu từ CSDL
+                    var dsLoai = context.LoaiSanPham.ToList();
+
+                    // Đổ dữ liệu vào DataTable
+                    foreach (var loai in dsLoai)
+                    {
+                        dtLoai.Rows.Add(
+                            loai.ID,
+                            loai.TenLoai ?? ""
+                        );
+                    }
+
+                    // ========================================================
+                    // 2. XUẤT RA EXCEL BẰNG CLOSEDXML
+                    // ========================================================
+                    using (XLWorkbook wb = new XLWorkbook())
+                    {
+                        var sheet = wb.Worksheets.Add(dtLoai, "DanhSachLoaiSanPham");
+
+                        // Tự động điều chỉnh độ rộng các cột cho vừa chữ
+                        sheet.Columns().AdjustToContents();
+
+                        // Trang trí dòng tiêu đề (Row 1)
+                        var headerRow = sheet.Row(1);
+                        headerRow.Style.Font.Bold = true;
+                        headerRow.Style.Fill.BackgroundColor = XLColor.Teal; // Giữ tone màu Teal đồng bộ
+                        headerRow.Style.Font.FontColor = XLColor.White;
+
+                        // Lưu file
+                        wb.SaveAs(saveFileDialog.FileName);
+                        MessageBox.Show("Đã xuất danh sách loại sản phẩm ra Excel thành công!", "Thành công", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    }
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show("Lỗi khi xuất Excel: " + ex.Message, "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                }
             }
         }
     }
