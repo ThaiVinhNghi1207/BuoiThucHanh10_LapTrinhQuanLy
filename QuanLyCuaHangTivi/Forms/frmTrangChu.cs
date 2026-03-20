@@ -19,6 +19,14 @@ namespace QuanLyCuaHangTivi.Forms
         private void frmTrangChu_Load(object sender, EventArgs e)
         {
             LoadTinNhanh();
+            CapNhatDoanhThuHomNay();
+            CapNhatTongSanPham();
+            CapNhatTongKhachHang();
+        }
+        private void frmTrangChu_Activated(object sender, EventArgs e)
+        {
+            CapNhatTongSanPham();
+            CapNhatTongKhachHang();
         }
 
         // Hàm lấy 5 hóa đơn mới nhất đổ lên DataGridView
@@ -70,5 +78,73 @@ namespace QuanLyCuaHangTivi.Forms
                 MessageBox.Show("Lỗi tải tin nhanh: " + ex.Message, "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
+        private void CapNhatDoanhThuHomNay()
+        {
+            // Giả sử bạn đã khai báo QLBHDbContext ở đầu class giống các form khác
+            // QLBHDbContext context = new QLBHDbContext();
+
+            try
+            {
+                // 1. Lấy ngày hôm nay (chỉ lấy phần ngày, bỏ qua giờ phút giây)
+                DateTime homNay = DateTime.Today;
+
+                // 2. Tính tổng tiền các hóa đơn lập trong hôm nay
+                // Truy cập vào bảng HoaDon_ChiTiet, lọc các hóa đơn có NgayLap là hôm nay
+                // Sau đó tính tổng (Số lượng bán * Đơn giá bán)
+                var doanhThu = context.HoaDon_ChiTiet
+                    .Where(ct => ct.HoaDon.NgayLap.Date == homNay)
+                    .Sum(ct => (long)(ct.SoLuongBan * ct.DonGiaBan)); // Ép kiểu (long) để phòng trường hợp số tiền quá lớn bị lỗi
+
+                // 3. Hiển thị lên Label
+                // Thay "lblDoanhThuHomNay" bằng tên Control Label thực tế của bạn trên Form
+                // ToString("N0") giúp tạo dấu chấm phân cách hàng nghìn (VD: 25.000.000)
+                lblDoanhThuHomNay.Text = doanhThu.ToString("N0") + "đ";
+            }
+            catch (Exception ex)
+            {
+                // Nếu hôm nay chưa có hóa đơn nào, hoặc có lỗi thì gán bằng 0đ
+                lblDoanhThuHomNay.Text = "0đ";
+            }
+        }
+        private void CapNhatTongSanPham()
+        {
+            try
+            {
+                // Khởi tạo Context để giao tiếp với CSDL (giống như bên frmSanPham)
+                // Dùng từ khóa 'using' để tự động giải phóng kết nối sau khi truy vấn xong
+                using (QLBHDbContext context = new QLBHDbContext())
+                {
+                    // Tính tổng cột SoLuong. 
+                    // Ép kiểu (int?) để phòng trường hợp bảng rỗng (không có sản phẩm nào) thì nó trả về 0 chứ không bị lỗi văng app.
+                    int tongSoLuong = context.SanPham.Sum(sp => (int?)sp.SoLuong) ?? 0;
+
+                    // Gán kết quả lên Label (thay 'lblTongSanPham' bằng tên Label 150 TV của bạn)
+                    lblTongSanPham.Text = tongSoLuong.ToString() + " TV";
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Lỗi cập nhật tổng sản phẩm: " + ex.Message, "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+        private void CapNhatTongKhachHang()
+        {
+            try
+            {
+                using (QLBHDbContext context = new QLBHDbContext())
+                {
+                    // Đếm tổng số lượng khách hàng đang có trong bảng KhachHang
+                    int tongKhachHang = context.KhachHang.Count();
+
+                    // Gán lên Label tổng khách hàng (bạn nhớ đổi 'lblTongKhachHang' thành tên Label thực tế của bạn nhé)
+                    lblTongKhachHang.Text = tongKhachHang.ToString() + " NGƯỜI";
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Lỗi cập nhật tổng khách hàng: " + ex.Message, "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
     }
 }

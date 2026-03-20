@@ -130,5 +130,10 @@ namespace QuanLyCuaHangTivi
                 this.Close();
             }
         }
+
+        private void btnTraGop_Click(object sender, EventArgs e)
+        {
+            OpenChildForm(new frmTraGop());
+        }
     }
 }

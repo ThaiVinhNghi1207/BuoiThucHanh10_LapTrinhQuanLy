@@ -47,8 +47,9 @@ namespace QuanLyCuaHangTivi
             btnLoai = new Button();
             btnSanPham = new Button();
             pnlContent = new Panel();
-            tblTitle = new Label();
             lblXinChao = new Label();
+            tblTitle = new Label();
+            btnTraGop = new Button();
             pnlMenuTrai.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
             pnlContent.SuspendLayout();
@@ -57,6 +58,7 @@ namespace QuanLyCuaHangTivi
             // pnlMenuTrai
             // 
             pnlMenuTrai.BackColor = Color.FromArgb(24, 30, 54);
+            pnlMenuTrai.Controls.Add(btnTraGop);
             pnlMenuTrai.Controls.Add(btnThongKe);
             pnlMenuTrai.Controls.Add(btnBaoHanh);
             pnlMenuTrai.Controls.Add(pictureBox1);
@@ -73,7 +75,7 @@ namespace QuanLyCuaHangTivi
             pnlMenuTrai.Dock = DockStyle.Left;
             pnlMenuTrai.Location = new Point(0, 0);
             pnlMenuTrai.Name = "pnlMenuTrai";
-            pnlMenuTrai.Size = new Size(250, 724);
+            pnlMenuTrai.Size = new Size(250, 784);
             pnlMenuTrai.TabIndex = 0;
             // 
             // btnThongKe
@@ -120,7 +122,7 @@ namespace QuanLyCuaHangTivi
             btnThoat.Dock = DockStyle.Bottom;
             btnThoat.FlatStyle = FlatStyle.Flat;
             btnThoat.ForeColor = Color.White;
-            btnThoat.Location = new Point(0, 671);
+            btnThoat.Location = new Point(0, 731);
             btnThoat.Name = "btnThoat";
             btnThoat.Size = new Size(250, 53);
             btnThoat.TabIndex = 10;
@@ -264,8 +266,16 @@ namespace QuanLyCuaHangTivi
             pnlContent.Dock = DockStyle.Fill;
             pnlContent.Location = new Point(250, 0);
             pnlContent.Name = "pnlContent";
-            pnlContent.Size = new Size(1221, 724);
+            pnlContent.Size = new Size(1221, 784);
             pnlContent.TabIndex = 1;
+            // 
+            // lblXinChao
+            // 
+            lblXinChao.AutoSize = true;
+            lblXinChao.Location = new Point(945, 65);
+            lblXinChao.Name = "lblXinChao";
+            lblXinChao.Size = new Size(0, 20);
+            lblXinChao.TabIndex = 1;
             // 
             // tblTitle
             // 
@@ -278,19 +288,25 @@ namespace QuanLyCuaHangTivi
             tblTitle.TabIndex = 0;
             tblTitle.Text = "QUẢN LÝ CỬA HÀNG TIVI";
             // 
-            // lblXinChao
+            // btnTraGop
             // 
-            lblXinChao.AutoSize = true;
-            lblXinChao.Location = new Point(945, 65);
-            lblXinChao.Name = "lblXinChao";
-            lblXinChao.Size = new Size(0, 20);
-            lblXinChao.TabIndex = 1;
+            btnTraGop.BackColor = Color.Crimson;
+            btnTraGop.FlatStyle = FlatStyle.Flat;
+            btnTraGop.ForeColor = Color.White;
+            btnTraGop.Location = new Point(0, 650);
+            btnTraGop.Name = "btnTraGop";
+            btnTraGop.Size = new Size(250, 50);
+            btnTraGop.TabIndex = 13;
+            btnTraGop.Text = "Trả góp";
+            btnTraGop.TextAlign = ContentAlignment.MiddleLeft;
+            btnTraGop.UseVisualStyleBackColor = false;
+            btnTraGop.Click += btnTraGop_Click;
             // 
             // frmMain
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(1471, 724);
+            ClientSize = new Size(1471, 784);
             Controls.Add(pnlContent);
             Controls.Add(pnlMenuTrai);
             Icon = (Icon)resources.GetObject("$this.Icon");
@@ -342,5 +358,6 @@ namespace QuanLyCuaHangTivi
         private Button btnBaoHanh;
         private Button btnThongKe;
         private Label lblXinChao;
+        private Button btnTraGop;
     }
 }

@@ -31,7 +31,7 @@ DBCC CHECKIDENT('NhanVien', RESEED, 0);
 GO
 
 -- =========================================================================
--- PHẦN 2: THÊM DỮ LIỆU CÁC BẢNG DANH MỤC
+-- PHẦN 2: THÊM DỮ LIỆU CÁC BẢNG DANH MỤC & KHÁCH HÀNG (40 người)
 -- =========================================================================
 SET IDENTITY_INSERT NhanVien ON;
 INSERT INTO NhanVien (ID, HoVaTen, DienThoai, DiaChi, TenDangNhap, MatKhau, QuyenHan) VALUES 
@@ -60,7 +60,32 @@ INSERT INTO KhachHang (ID, HoVaTen, DienThoai, DiaChi) VALUES
 (12, N'Lý Hải Yến', '0966777888', N'KĐT Ecopark, Văn Giang, Hưng Yên'),
 (13, N'Vương Đình Khang', '0955666777', N'Hẻm 304 Hoàng Diệu, Q4, TP. HCM'),
 (14, N'Châu Tấn Phát', '0999888111', N'89 Võ Văn Ngân, Thủ Đức, TP. HCM'),
-(15, N'Hồ Bảo Trâm', '0908111222', N'Tòa nhà The Manor, Nam Từ Liêm, Hà Nội');
+(15, N'Hồ Bảo Trâm', '0908111222', N'Tòa nhà The Manor, Nam Từ Liêm, Hà Nội'),
+(16, N'Trần Văn Hùng', '0981234567', N'Quận 1, TP. Hồ Chí Minh'),
+(17, N'Lê Thị Bích Trâm', '0902345678', N'Cái Răng, TP. Cần Thơ'),
+(18, N'Nguyễn Hoàng Nam', '0933456789', N'Đống Đa, Hà Nội'),
+(19, N'Phạm Ngọc Thảo', '0944567890', N'Sơn Trà, TP. Đà Nẵng'),
+(20, N'Vũ Hải Đăng', '0915678901', N'Phú Nhuận, TP. Hồ Chí Minh'),
+(21, N'Đặng Thị Kim Ngọc', '0976789012', N'Thuận An, Bình Dương'),
+(22, N'Bùi Minh Triết', '0987890123', N'TP. Mỹ Tho, Tiền Giang'),
+(23, N'Ngô Quỳnh Hương', '0998901234', N'Tân Bình, TP. Hồ Chí Minh'),
+(24, N'Trịnh Công Sơn', '0909012345', N'TP. Huế, Thừa Thiên Huế'),
+(25, N'Lý Thảo My', '0930123456', N'Cầu Giấy, Hà Nội'),
+(26, N'Hồ Tấn Đạt', '0941234567', N'Quận 8, TP. Hồ Chí Minh'),
+(27, N'Đinh Trọng Quý', '0912345670', N'TP. Biên Hòa, Đồng Nai'),
+(28, N'Tăng Thanh Hà', '0973456781', N'Quận 2, TP. Hồ Chí Minh'),
+(29, N'Châu Khải Phong', '0984567892', N'Thanh Khê, TP. Đà Nẵng'),
+(30, N'Mai Phương Thúy', '0995678903', N'Nam Từ Liêm, Hà Nội'),
+(31, N'Lương Gia Huy', '0906789014', N'Tân Phú, TP. Hồ Chí Minh'),
+(32, N'Vương Tú Anh', '0937890125', N'Gò Vấp, TP. Hồ Chí Minh'),
+(33, N'Cao Thái Sơn', '0948901236', N'TP. Vũng Tàu, Bà Rịa - Vũng Tàu'),
+(34, N'Đoàn Văn Hậu', '0919012347', N'Hưng Hà, Thái Bình'),
+(35, N'Nguyễn Quang Hải', '0970123458', N'Đông Anh, Hà Nội'),
+(36, N'Phan Văn Đức', '0981234569', N'TP. Vinh, Nghệ An'),
+(37, N'Quách Ngọc Ngoan', '0992345670', N'TP. Cà Mau, Cà Mau'),
+(38, N'Trương Đình Hoàng', '0903456781', N'TP. Buôn Ma Thuột, Đắk Lắk'),
+(39, N'Khổng Tú Quỳnh', '0934567892', N'Quận 5, TP. Hồ Chí Minh'),
+(40, N'Lâm Chấn Khang', '0945678903', N'Bình Thủy, TP. Cần Thơ');
 SET IDENTITY_INSERT KhachHang OFF;
 GO
 
@@ -101,7 +126,7 @@ SET IDENTITY_INSERT LoaiSanPham OFF;
 GO
 
 -- =========================================================================
--- PHẦN 3: BẢNG SẢN PHẨM (Đã sửa dấu chấm phẩy ở dòng số 10 thành dấu phẩy)
+-- PHẦN 3: BẢNG SẢN PHẨM 
 -- =========================================================================
 SET IDENTITY_INSERT SanPham ON;
 INSERT INTO SanPham (ID, LoaiSanPhamID, HangSanXuatID, TenSanPham, DonGia, SoLuong, HinhAnh, MoTa) VALUES 
@@ -162,7 +187,7 @@ SET IDENTITY_INSERT HoaDon_ChiTiet OFF;
 GO
 
 -- =========================================================================
--- PHẦN 5: BẢNG PHIẾU NHẬP (Đã gộp đầy đủ từ ID 1 đến 18)
+-- PHẦN 5: BẢNG PHIẾU NHẬP 
 -- =========================================================================
 SET IDENTITY_INSERT PhieuNhap ON;
 INSERT INTO PhieuNhap (ID, NhanVienID, NhaCungCapID, NgayNhap, TongTien, GhiChu) VALUES
@@ -190,8 +215,8 @@ GO
 -- =========================================================================
 -- PHẦN 6: BẢNG BẢO HÀNH 
 -- =========================================================================
--- CHÚ Ý: Nếu chạy tới đây SQL báo lỗi "Table 'BaoHanh' does not have the identity property"
--- thì bạn chỉ cần XÓA bỏ dòng "SET IDENTITY_INSERT BaoHanh ON;" và "OFF;" đi là chạy được nha.
+-- CHÚ Ý: Nếu SQL báo lỗi "Table 'BaoHanh' does not have the identity property",
+-- hãy XÓA 2 dòng "SET IDENTITY_INSERT BaoHanh ON;" và "OFF;".
 SET IDENTITY_INSERT BaoHanh ON; 
 INSERT INTO BaoHanh (ID, HoaDonID, SanPhamID, SoSerial, NgayKichHoat, NgayHetHan, TrangThai) VALUES
 (1, 1, 1, 'SN-SONY-10001', '2023-11-01', '2025-11-01', N'Đang bảo hành'),

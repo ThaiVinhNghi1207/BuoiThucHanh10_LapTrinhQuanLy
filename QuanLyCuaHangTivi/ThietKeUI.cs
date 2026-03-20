@@ -15,7 +15,7 @@ namespace QuanLyCuaHangTivi
         private static Color MauChuNut = Color.White;
 
         // ==========================================
-        // MÀU SẮC DÀNH RIÊNG CHO MENU BÊN TRÁI (FRM MAIN)
+        // MÀU SẮC DÀNH RIÊNG CHO MENU (FRM MAIN)
         // ==========================================
         // Giả sử thanh menu của bạn có màu xanh đen (Dark Navy). Bạn có thể đổi mã màu này cho khớp.
         private static Color MauNenMenu = Color.FromArgb(27, 38, 59);
@@ -32,7 +32,7 @@ namespace QuanLyCuaHangTivi
             DuyetVaDinhDang(frm);
         }
 
-        // Hàm 2: HÀM MỚI - CHỈ DÙNG CHO THANH MENU BÊN TRÁI CỦA FRM MAIN
+        // Hàm 2: HÀM MỚI - CHỈ DÙNG CHO THANH MENU CỦA FRM MAIN
         public static void ApDungGiaoDienMenuTrai(Panel pnlMenu)
         {
             // Đổi màu nền của cả cái Panel chứa nút

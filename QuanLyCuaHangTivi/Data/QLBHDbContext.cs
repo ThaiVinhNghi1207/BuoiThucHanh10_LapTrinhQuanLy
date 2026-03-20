@@ -30,11 +30,30 @@ namespace QuanLyCuaHangTivi.Data
 
         // --- 6. Hậu Mãi ---
         public DbSet<BaoHanh> BaoHanh { get; set; }
+        public DbSet<TraGop> TraGop { get; set; }
 
         protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
         {
             // Đảm bảo bạn đã có chuỗi kết nối trong App.config
             optionsBuilder.UseSqlServer(ConfigurationManager.ConnectionStrings["QLBHConnection"].ConnectionString);
+        }
+        protected override void OnModelCreating(ModelBuilder modelBuilder)
+        {
+            // Nếu bạn đang có code gì trong hàm này rồi thì CỨ GIỮ NGUYÊN nhé, 
+            // chỉ dán thêm đoạn cấu hình TraGop này vào dưới cùng thôi:
+
+            // --- CẤU HÌNH BẢNG TRẢ GÓP: TẮT XÓA DÂY CHUYỀN ---
+            modelBuilder.Entity<TraGop>()
+                .HasOne(t => t.KhachHang)
+                .WithMany()
+                .HasForeignKey(t => t.KhachHangID)
+                .OnDelete(DeleteBehavior.NoAction); // Tắt cascade delete
+
+            modelBuilder.Entity<TraGop>()
+                .HasOne(t => t.HoaDon)
+                .WithMany()
+                .HasForeignKey(t => t.HoaDonID)
+                .OnDelete(DeleteBehavior.NoAction); // Tắt cascade delete
         }
     }
 }

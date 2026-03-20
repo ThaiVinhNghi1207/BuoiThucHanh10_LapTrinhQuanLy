@@ -334,6 +334,51 @@ namespace QuanLyCuaHangTivi.Migrations
                     b.ToTable("SanPham");
                 });
 
+            modelBuilder.Entity("QuanLyCuaHangTivi.Data.TraGop", b =>
+                {
+                    b.Property<int>("ID")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("ID"));
+
+                    b.Property<int>("ConLai")
+                        .HasColumnType("int");
+
+                    b.Property<int>("HoaDonID")
+                        .HasColumnType("int");
+
+                    b.Property<int>("KhachHangID")
+                        .HasColumnType("int");
+
+                    b.Property<double>("LaiSuat")
+                        .HasColumnType("float");
+
+                    b.Property<DateTime>("NgayLap")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("SoThang")
+                        .HasColumnType("int");
+
+                    b.Property<int>("TongTien")
+                        .HasColumnType("int");
+
+                    b.Property<int>("TraTruoc")
+                        .HasColumnType("int");
+
+                    b.Property<string>("TrangThai")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("ID");
+
+                    b.HasIndex("HoaDonID");
+
+                    b.HasIndex("KhachHangID");
+
+                    b.ToTable("TraGop");
+                });
+
             modelBuilder.Entity("QuanLyCuaHangTivi.Data.BaoHanh", b =>
                 {
                     b.HasOne("QuanLyCuaHangTivi.Data.HoaDon", "HoaDon")
@@ -446,6 +491,25 @@ namespace QuanLyCuaHangTivi.Migrations
                     b.Navigation("HangSanXuat");
 
                     b.Navigation("LoaiSanPham");
+                });
+
+            modelBuilder.Entity("QuanLyCuaHangTivi.Data.TraGop", b =>
+                {
+                    b.HasOne("QuanLyCuaHangTivi.Data.HoaDon", "HoaDon")
+                        .WithMany()
+                        .HasForeignKey("HoaDonID")
+                        .OnDelete(DeleteBehavior.NoAction)
+                        .IsRequired();
+
+                    b.HasOne("QuanLyCuaHangTivi.Data.KhachHang", "KhachHang")
+                        .WithMany()
+                        .HasForeignKey("KhachHangID")
+                        .OnDelete(DeleteBehavior.NoAction)
+                        .IsRequired();
+
+                    b.Navigation("HoaDon");
+
+                    b.Navigation("KhachHang");
                 });
 
             modelBuilder.Entity("QuanLyCuaHangTivi.Data.HangSanXuat", b =>

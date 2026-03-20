@@ -30,13 +30,13 @@
         {
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(frmTrangChu));
             panel1 = new Panel();
-            label2 = new Label();
+            lblTongSanPham = new Label();
             label1 = new Label();
             panel2 = new Panel();
-            label4 = new Label();
+            lblDoanhThuHomNay = new Label();
             label3 = new Label();
             panel3 = new Panel();
-            label6 = new Label();
+            lblTongKhachHang = new Label();
             label5 = new Label();
             panel4 = new Panel();
             label10 = new Label();
@@ -59,23 +59,23 @@
             // 
             panel1.BackColor = Color.DeepSkyBlue;
             panel1.BorderStyle = BorderStyle.Fixed3D;
-            panel1.Controls.Add(label2);
+            panel1.Controls.Add(lblTongSanPham);
             panel1.Controls.Add(label1);
             panel1.Location = new Point(400, 30);
             panel1.Name = "panel1";
             panel1.Size = new Size(216, 245);
             panel1.TabIndex = 0;
             // 
-            // label2
+            // lblTongSanPham
             // 
-            label2.AutoSize = true;
-            label2.BackColor = Color.Transparent;
-            label2.Font = new Font("Segoe UI", 19.8000011F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label2.Location = new Point(39, 92);
-            label2.Name = "label2";
-            label2.Size = new Size(133, 46);
-            label2.TabIndex = 1;
-            label2.Text = "150 TV";
+            lblTongSanPham.AutoSize = true;
+            lblTongSanPham.BackColor = Color.Transparent;
+            lblTongSanPham.Font = new Font("Segoe UI", 19.8000011F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblTongSanPham.Location = new Point(39, 92);
+            lblTongSanPham.Name = "lblTongSanPham";
+            lblTongSanPham.Size = new Size(133, 46);
+            lblTongSanPham.TabIndex = 1;
+            lblTongSanPham.Text = "150 TV";
             // 
             // label1
             // 
@@ -91,22 +91,22 @@
             // 
             panel2.BackColor = Color.LimeGreen;
             panel2.BorderStyle = BorderStyle.Fixed3D;
-            panel2.Controls.Add(label4);
+            panel2.Controls.Add(lblDoanhThuHomNay);
             panel2.Controls.Add(label3);
             panel2.Location = new Point(646, 30);
             panel2.Name = "panel2";
             panel2.Size = new Size(222, 245);
             panel2.TabIndex = 1;
             // 
-            // label4
+            // lblDoanhThuHomNay
             // 
-            label4.AutoSize = true;
-            label4.Font = new Font("Segoe UI", 18F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label4.Location = new Point(13, 97);
-            label4.Name = "label4";
-            label4.Size = new Size(189, 41);
-            label4.TabIndex = 3;
-            label4.Text = "25.000.000đ";
+            lblDoanhThuHomNay.AutoSize = true;
+            lblDoanhThuHomNay.Font = new Font("Segoe UI", 18F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblDoanhThuHomNay.Location = new Point(13, 97);
+            lblDoanhThuHomNay.Name = "lblDoanhThuHomNay";
+            lblDoanhThuHomNay.Size = new Size(189, 41);
+            lblDoanhThuHomNay.TabIndex = 3;
+            lblDoanhThuHomNay.Text = "25.000.000đ";
             // 
             // label3
             // 
@@ -122,22 +122,22 @@
             // 
             panel3.BackColor = Color.OrangeRed;
             panel3.BorderStyle = BorderStyle.Fixed3D;
-            panel3.Controls.Add(label6);
+            panel3.Controls.Add(lblTongKhachHang);
             panel3.Controls.Add(label5);
             panel3.Location = new Point(895, 30);
             panel3.Name = "panel3";
             panel3.Size = new Size(233, 245);
             panel3.TabIndex = 1;
             // 
-            // label6
+            // lblTongKhachHang
             // 
-            label6.AutoSize = true;
-            label6.Font = new Font("Segoe UI", 18F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label6.Location = new Point(26, 95);
-            label6.Name = "label6";
-            label6.Size = new Size(162, 41);
-            label6.TabIndex = 5;
-            label6.Text = "45 NGƯỜI";
+            lblTongKhachHang.AutoSize = true;
+            lblTongKhachHang.Font = new Font("Segoe UI", 18F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblTongKhachHang.Location = new Point(26, 95);
+            lblTongKhachHang.Name = "lblTongKhachHang";
+            lblTongKhachHang.Size = new Size(162, 41);
+            lblTongKhachHang.TabIndex = 5;
+            lblTongKhachHang.Text = "45 NGƯỜI";
             // 
             // label5
             // 
@@ -277,13 +277,13 @@
         #endregion
 
         private Panel panel1;
-        private Label label2;
+        private Label lblTongSanPham;
         private Label label1;
         private Panel panel2;
-        private Label label4;
+        private Label lblDoanhThuHomNay;
         private Label label3;
         private Panel panel3;
-        private Label label6;
+        private Label lblTongKhachHang;
         private Label label5;
         private Panel panel4;
         private Label label7;

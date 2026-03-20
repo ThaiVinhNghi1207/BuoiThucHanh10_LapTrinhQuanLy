@@ -44,7 +44,6 @@
             SoLuongBan = new DataGridViewTextBoxColumn();
             ThanhTien = new DataGridViewTextBoxColumn();
             btnLuuHoaDon = new Button();
-            btnInHoaDon = new Button();
             btnThoat = new Button();
             groupBoxThongTinChung.SuspendLayout();
             groupBoxChiTiet.SuspendLayout();
@@ -314,17 +313,6 @@
             btnLuuHoaDon.UseVisualStyleBackColor = true;
             btnLuuHoaDon.Click += btnLuuHoaDon_Click;
             // 
-            // btnInHoaDon
-            // 
-            btnInHoaDon.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
-            btnInHoaDon.Location = new Point(467, 631);
-            btnInHoaDon.Margin = new Padding(4, 5, 4, 5);
-            btnInHoaDon.Name = "btnInHoaDon";
-            btnInHoaDon.Size = new Size(147, 46);
-            btnInHoaDon.TabIndex = 4;
-            btnInHoaDon.Text = "In hóa đơn...";
-            btnInHoaDon.UseVisualStyleBackColor = true;
-            // 
             // btnThoat
             // 
             btnThoat.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
@@ -343,7 +331,6 @@
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(1071, 708);
             Controls.Add(btnThoat);
-            Controls.Add(btnInHoaDon);
             Controls.Add(btnLuuHoaDon);
             Controls.Add(dgvHoaDonChiTiet);
             Controls.Add(groupBoxChiTiet);
@@ -385,7 +372,6 @@
         private System.Windows.Forms.Label lblSanPham;
         private System.Windows.Forms.DataGridView dgvHoaDonChiTiet;
         private System.Windows.Forms.Button btnLuuHoaDon;
-        private System.Windows.Forms.Button btnInHoaDon;
         private System.Windows.Forms.Button btnThoat;
         private DataGridViewTextBoxColumn SanPhamID;
         private DataGridViewTextBoxColumn TenSanPham;
