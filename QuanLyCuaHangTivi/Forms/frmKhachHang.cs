@@ -16,8 +16,11 @@ namespace QuanLyCuaHangTivi.Forms
 
         public frmKhachHang()
         {
-
             InitializeComponent();
+
+            // Ép buộc TextBox chỉ nhận tối đa 10 ký tự ngay từ khi mở Form lên
+            txtDienThoai.MaxLength = 10;
+
             ThietKeUI.ApDungGiaoDien(this);
         }
 
@@ -62,6 +65,7 @@ namespace QuanLyCuaHangTivi.Forms
         {
             dataGridView.AutoGenerateColumns = false;
             LoadDuLieu();
+            btnXoa.Visible = Session.IsAdmin();
         }
 
         private void btnThem_Click(object sender, EventArgs e)
@@ -92,33 +96,81 @@ namespace QuanLyCuaHangTivi.Forms
         {
             if (idHienTai == 0) return;
 
-            if (MessageBox.Show("Bạn có chắc chắn muốn xóa?", "Xác nhận", MessageBoxButtons.YesNo) == DialogResult.Yes)
+            if (MessageBox.Show("Bạn có chắc chắn muốn xóa khách hàng này?", "Xác nhận", MessageBoxButtons.YesNo, MessageBoxIcon.Warning) == DialogResult.Yes)
             {
-                var kh = context.KhachHang.Find(idHienTai);
-                if (kh != null)
+                // =========================================================
+                // GỌI FORM XÁC NHẬN MẬT KHẨU ADMIN
+                // =========================================================
+                frmXacNhanMatKhau frmXacNhan = new frmXacNhanMatKhau();
+                frmXacNhan.ShowDialog();
+
+                // Nếu nhập sai mật khẩu hoặc bấm Hủy thì dừng lại
+                if (frmXacNhan.IsThanhCong == false)
                 {
-                    context.KhachHang.Remove(kh);
-                    context.SaveChanges();
-                    LoadDuLieu();
+                    return;
+                }
+
+                // =========================================================
+                // NẾU ADMIN NHẬP ĐÚNG PASS -> TIẾN HÀNH XÓA
+                // =========================================================
+                try
+                {
+                    var kh = context.KhachHang.Find(idHienTai);
+                    if (kh != null)
+                    {
+                        context.KhachHang.Remove(kh);
+                        context.SaveChanges();
+
+                        MessageBox.Show("Đã xóa khách hàng thành công!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                        LoadDuLieu(); // Tải lại lưới sau khi xóa
+                    }
+                }
+                catch (Exception ex)
+                {
+                    // Cảnh báo lỗi thân thiện nếu khách hàng này đang có Hóa đơn hoặc Trả góp
+                    MessageBox.Show("Không thể xóa khách hàng này vì họ đang có giao dịch (Hóa đơn / Trả góp) trên hệ thống.\n\nLỗi chi tiết: " + ex.Message, "Lỗi khóa dữ liệu", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 }
             }
         }
 
         private void btnLuu_Click(object sender, EventArgs e)
         {
-            if (string.IsNullOrWhiteSpace(txtHoVaTen.Text))
+            string hoTen = txtHoVaTen.Text.Trim();
+            string dienThoai = txtDienThoai.Text.Trim();
+            string diaChi = txtDiaChi.Text.Trim();
+
+            if (string.IsNullOrWhiteSpace(hoTen))
             {
-                MessageBox.Show("Tên khách hàng không được để trống!");
+                MessageBox.Show("Tên khách hàng không được để trống!", "Cảnh báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                txtHoVaTen.Focus();
                 return;
             }
+
+            // ==========================================
+            // KIỂM TRA SỐ ĐIỆN THOẠI HỢP LỆ
+            // ==========================================
+            if (dienThoai.Length != 10)
+            {
+                MessageBox.Show("Số điện thoại phải có đúng 10 chữ số!", "Cảnh báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                txtDienThoai.Focus();
+                return;
+            }
+
+            if (!dienThoai.StartsWith("0"))
+            {
+                MessageBox.Show("Số điện thoại không hợp lệ (phải bắt đầu bằng số 0)!", "Cảnh báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                txtDienThoai.Focus();
+                return;
+            }
+            // ==========================================
 
             if (xuLyThem)
             {
                 // Thêm mới
                 KhachHang kh = new KhachHang();
-                kh.HoVaTen = txtHoVaTen.Text;
-                kh.DienThoai = txtDienThoai.Text;
-                kh.DiaChi = txtDiaChi.Text;
+                kh.HoVaTen = hoTen;
+                kh.DienThoai = dienThoai;
+                kh.DiaChi = diaChi;
 
                 context.KhachHang.Add(kh);
             }
@@ -128,9 +180,9 @@ namespace QuanLyCuaHangTivi.Forms
                 var kh = context.KhachHang.Find(idHienTai);
                 if (kh != null)
                 {
-                    kh.HoVaTen = txtHoVaTen.Text;
-                    kh.DienThoai = txtDienThoai.Text;
-                    kh.DiaChi = txtDiaChi.Text;
+                    kh.HoVaTen = hoTen;
+                    kh.DienThoai = dienThoai;
+                    kh.DiaChi = diaChi;
 
                     context.KhachHang.Update(kh);
                 }
@@ -138,7 +190,7 @@ namespace QuanLyCuaHangTivi.Forms
 
             context.SaveChanges();
             LoadDuLieu();
-            MessageBox.Show("Đã lưu thành công!");
+            MessageBox.Show("Đã lưu thành công!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
 
         private void btnHuyBo_Click(object sender, EventArgs e)
@@ -159,15 +211,20 @@ namespace QuanLyCuaHangTivi.Forms
         {
             if (e.RowIndex >= 0)
             {
+                // 1. Chỉ lấy duy nhất ID từ lưới (Vì cột ID lúc nào cũng chuẩn)
                 DataGridViewRow row = dataGridView.Rows[e.RowIndex];
-
-                // Lấy ID
                 idHienTai = Convert.ToInt32(row.Cells["ID"].Value);
 
-                // Đổ dữ liệu lên các ô TextBox
-                txtHoVaTen.Text = row.Cells["HoVaTen"].Value?.ToString();
-                txtDienThoai.Text = row.Cells["DienThoai"].Value?.ToString();
-                txtDiaChi.Text = row.Cells["DiaChi"].Value?.ToString();
+                // 2. Dùng ID chui vào Database lấy cục dữ liệu Khách Hàng ra
+                var kh = context.KhachHang.Find(idHienTai);
+
+                if (kh != null)
+                {
+                    // 3. Đổ dữ liệu lên các ô TextBox an toàn tuyệt đối, không bao giờ sợ sai tên cột lưới
+                    txtHoVaTen.Text = kh.HoVaTen;
+                    txtDienThoai.Text = kh.DienThoai;
+                    txtDiaChi.Text = kh.DiaChi;
+                }
             }
         }
 
@@ -223,6 +280,53 @@ namespace QuanLyCuaHangTivi.Forms
                 {
                     MessageBox.Show("Lỗi khi xuất Excel: " + ex.Message, "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 }
+            }
+        }
+
+        // ==========================================
+        // SỰ KIỆN CHẶN NHẬP CHỮ CHO Ô ĐIỆN THOẠI
+        // ==========================================
+        private void txtDienThoai_KeyPress(object sender, KeyPressEventArgs e)
+        {
+            // Chỉ cho phép nhập các chữ số (0-9) và phím xóa (Backspace)
+            if (!char.IsDigit(e.KeyChar) && !char.IsControl(e.KeyChar))
+            {
+                e.Handled = true; // Chặn ký tự nếu không phải là số
+            }
+        }
+
+        private void txtHoVaTen_TextChanged(object sender, EventArgs e)
+        {
+            // ĐÃ XÓA DÒNG IF CHẶN ĐỂ LÚC NÀO GÕ CŨNG TÌM KIẾM ĐƯỢC
+
+            string tuKhoa = txtHoVaTen.Text.Trim().ToLower();
+
+            // TRƯỜNG HỢP 1: Ô nhập bị xóa trắng -> Load lại toàn bộ khách hàng
+            if (string.IsNullOrEmpty(tuKhoa))
+            {
+                LoadDuLieu(); // Đảm bảo ông có hàm này
+                return;
+            }
+
+            // TRƯỜNG HỢP 2: Đang gõ chữ -> Lọc tìm người có tên chứa chữ đó
+            try
+            {
+                var listTimKiem = context.KhachHang
+                    .Where(kh => kh.HoVaTen.ToLower().Contains(tuKhoa))
+                    .Select(kh => new
+                    {
+                        ID = kh.ID,
+                        HoVaTen = kh.HoVaTen,
+                        DienThoai = kh.DienThoai,
+                        DiaChi = kh.DiaChi
+                    }).ToList();
+
+                // Đổ dữ liệu đã lọc lên lưới
+                dataGridView.DataSource = listTimKiem;
+            }
+            catch (Exception ex)
+            {
+                // Bắt lỗi ngầm để app không bị văng
             }
         }
     }

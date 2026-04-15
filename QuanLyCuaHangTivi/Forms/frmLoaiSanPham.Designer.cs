@@ -29,7 +29,7 @@ namespace QuanLyCuaHangTivi.Forms
         /// </summary>
         private void InitializeComponent()
         {
-            label1 = new Label();
+            lblTieuDe = new Label();
             groupBox1 = new GroupBox();
             txtTenLoai = new TextBox();
             label2 = new Label();
@@ -49,15 +49,16 @@ namespace QuanLyCuaHangTivi.Forms
             ((System.ComponentModel.ISupportInitialize)dataGridView).BeginInit();
             SuspendLayout();
             // 
-            // label1
+            // lblTieuDe
             // 
-            label1.AutoSize = true;
-            label1.Font = new Font("Times New Roman", 19.8000011F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label1.Location = new Point(625, 23);
-            label1.Name = "label1";
-            label1.Size = new Size(458, 38);
-            label1.TabIndex = 0;
-            label1.Text = "QUẢN LÝ LOẠI SẢN PHẨM";
+            lblTieuDe.AutoSize = true;
+            lblTieuDe.Font = new Font("Segoe UI", 19.8000011F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblTieuDe.ForeColor = Color.FromArgb(52, 73, 94);
+            lblTieuDe.Location = new Point(625, 23);
+            lblTieuDe.Name = "lblTieuDe";
+            lblTieuDe.Size = new Size(445, 46);
+            lblTieuDe.TabIndex = 0;
+            lblTieuDe.Text = "QUẢN LÝ LOẠI SẢN PHẨM";
             // 
             // groupBox1
             // 
@@ -74,7 +75,7 @@ namespace QuanLyCuaHangTivi.Forms
             // 
             txtTenLoai.Location = new Point(227, 54);
             txtTenLoai.Name = "txtTenLoai";
-            txtTenLoai.Size = new Size(125, 27);
+            txtTenLoai.Size = new Size(244, 27);
             txtTenLoai.TabIndex = 1;
             // 
             // label2
@@ -219,7 +220,7 @@ namespace QuanLyCuaHangTivi.Forms
             Controls.Add(btnThem);
             Controls.Add(groupBox2);
             Controls.Add(groupBox1);
-            Controls.Add(label1);
+            Controls.Add(lblTieuDe);
             Name = "frmLoaiSanPham";
             Text = "Loại sản phẩm";
             Load += frmLoaiSanPham_Load;
@@ -242,7 +243,7 @@ namespace QuanLyCuaHangTivi.Forms
 
         #endregion
 
-        private Label label1;
+        private Label lblTieuDe;
         private GroupBox groupBox1;
         private GroupBox groupBox2;
         private DataGridView dataGridView;

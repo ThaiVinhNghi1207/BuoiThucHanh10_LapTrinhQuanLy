@@ -23,9 +23,15 @@ namespace QuanLyCuaHangTivi.Data
         public DateTime NgayLap { get; set; }   // Ngày lập hợp đồng trả góp
         public string TrangThai { get; set; }   // Ví dụ: "Đang trả góp", "Đã hoàn tất", "Đang trễ hạn"
 
+        public int SoLanNhac { get; set; } = 0;
+
+        public int TienDu { get; set; } = 0;
+
         // Liên kết với các bảng khác (Navigation properties)
         public virtual KhachHang KhachHang { get; set; } = null!;
         public virtual HoaDon HoaDon { get; set; } = null!;
+
+        public virtual ICollection<ChiTietDongTien> ChiTietDongTiens { get; set; }
 
 
         // Lớp ảo này dùng để lôi dữ liệu hiển thị lên DataGridView cho đẹp
@@ -42,11 +48,13 @@ namespace QuanLyCuaHangTivi.Data
             public string TraTruoc { get; set; }
             public string ConLai { get; set; }
 
+            
             public string KyHan { get; set; }        // Hiển thị chữ kiểu "6 Tháng"
             public string LaiSuat { get; set; }      // Hiển thị "1.5 %"
 
             public string NgayLap { get; set; }      // Format thành ngày tháng (dd/MM/yyyy)
             public string TrangThai { get; set; }
+            public int SoLanNhac { get; set; } // Thêm dòng này
         }
     }
 }

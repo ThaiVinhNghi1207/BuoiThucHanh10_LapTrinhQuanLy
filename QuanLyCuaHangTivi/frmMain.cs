@@ -1,6 +1,7 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.Windows.Forms;
-using System.Linq; // BẮT BUỘC THÊM DÒNG NÀY ĐỂ DỒN NÚT VÀ SẮP XẾP
+using System.Linq;
 using QuanLyCuaHangTivi.Data;
 using QuanLyCuaHangTivi.Forms;
 using QuanLyCuaHangTivi.Reports;
@@ -9,26 +10,22 @@ namespace QuanLyCuaHangTivi
 {
     public partial class frmMain : Form
     {
-        QLBHDbContext context = new QLBHDbContext(); // Khởi tạo biến ngữ cảnh CSDL
+        QLBHDbContext context = new QLBHDbContext();
         frmDangNhap dangNhap = null;
 
         private bool isQuanLy;
         private string tenNguoiDung;
 
-        // --- ĐÃ SỬA: Nhận thêm tham số 'string ten' ---
+        private int tabHienTaiIndex = 0;
+        private List<Button> danhSachNutMenu = new List<Button>();
+
         public frmMain(bool quyen, string ten)
         {
             InitializeComponent();
-            // ==========================================
-            // KHỞI TẠO HELP PROVIDER BẰNG CODE
-            // ==========================================
-            HelpProvider helpProvider = new HelpProvider();
 
-            // Gắn đường dẫn GitHub Pages của bạn vào đây
+            HelpProvider helpProvider = new HelpProvider();
             string helpUrl = "https://thaivinhnghi1207.github.io/HuongDanSuDung-QLTivi/index.html";
             helpProvider.HelpNamespace = helpUrl;
-
-            // Cài đặt để Form này nhận phím F1
             helpProvider.SetShowHelp(this, true);
             helpProvider.SetHelpNavigator(this, HelpNavigator.Topic);
 
@@ -36,7 +33,7 @@ namespace QuanLyCuaHangTivi
             ThietKeUI.ApDungGiaoDienMenuTrai(pnlMenuTrai);
 
             isQuanLy = quyen;
-            tenNguoiDung = ten; // Gán tên nhận được vào biến
+            tenNguoiDung = ten;
         }
 
         private Form currentFormChild;
@@ -60,50 +57,110 @@ namespace QuanLyCuaHangTivi
             childForm.Show();
         }
 
-        // --- SỰ KIỆN LOAD FORM ĐỂ PHÂN QUYỀN ---
         private void frmMain_Load(object sender, EventArgs e)
         {
             OpenChildForm(new frmTrangChu());
 
-            // 1. XÁC ĐỊNH VAI TRÒ VÀ HIỂN THỊ CỬA SỔ CHÀO MỪNG
             string vaiTro = isQuanLy ? "Quản lý" : "Nhân viên";
             MessageBox.Show($"Chào mừng {tenNguoiDung} ({vaiTro}) đã đăng nhập vào hệ thống!",
                             "Đăng nhập thành công",
                             MessageBoxButtons.OK,
                             MessageBoxIcon.Information);
 
-            // Hiển thị tên lên góc phải (Label này bạn nhớ đặt tên là lblXinChao nhé)
             lblXinChao.Text = "Chào " + tenNguoiDung;
 
-            // 2. PHÂN QUYỀN (Ẩn các nút không được phép)
-            if (isQuanLy == false)
+            // ==========================================================
+            // 1. PHÂN QUYỀN CHI TIẾT DỰA VÀO CHECKBOX TỪ DATABASE
+            // ==========================================================
+            if (isQuanLy == true)
             {
+                // Nếu là Quản lý tối cao: Tất cả các nút được bật sẵn, không cần ẩn gì cả.
+            }
+            else
+            {
+                // Tắt các quyền cấm kỵ của Quản Lý trước
                 btnNhanVien.Visible = false;
-                btnNhaCungCap.Visible = false;
-                btnDanhSachPhieuNhap.Visible = false;
                 btnThongKe.Visible = false;
+
+                // Cấp quyền dựa vào phiên đăng nhập
+                if (Session.TaiKhoanHienTai != null)
+                {
+                    // Các quyền nghiệp vụ riêng lẻ
+                    btnHoaDon.Visible = Session.TaiKhoanHienTai.QuyenHoaDon;
+                    btnTraGop.Visible = Session.TaiKhoanHienTai.QuyenTraGop;
+                    btnBaoHanh.Visible = Session.TaiKhoanHienTai.QuyenBaoHanh;
+                    btnDoiTra.Visible = Session.TaiKhoanHienTai.QuyenDoiTra;
+
+                    // Nhóm quyền thủ kho (Sản phẩm, Loại, Hãng, Nhập hàng)
+                    btnSanPham.Visible = Session.TaiKhoanHienTai.QuyenKho;
+                    btnLoai.Visible = Session.TaiKhoanHienTai.QuyenKho;
+                    btnHang.Visible = Session.TaiKhoanHienTai.QuyenKho;
+                    btnNhaCungCap.Visible = Session.TaiKhoanHienTai.QuyenKho;
+                    btnDanhSachPhieuNhap.Visible = Session.TaiKhoanHienTai.QuyenKho;
+                }
             }
 
-            // 3. THUẬT TOÁN TỰ ĐỘNG DỒN CÁC NÚT LÊN SÁT NHAU (Lấp đầy khoảng trống)
-            // Lấy tất cả các nút trong Panel Menu Trái, sắp xếp theo thứ tự hiển thị từ trên xuống
-            var danhSachNut = pnlMenuTrai.Controls.OfType<Button>().OrderBy(b => b.Top).ToList();
+            // ==========================================================
+            // 2. LẤY DANH SÁCH MENU DÀNH CHO CTRL + TAB (ĐÃ LOẠI TRỪ NÚT THOÁT)
+            // ==========================================================
+            danhSachNutMenu = pnlMenuTrai.Controls.OfType<Button>()
+     .Where(b => b.Visible && b.Name != "btnThoat" && b.Name != "btnDangXuat" && b.Name != "btnDoiMatKhau") // <--- Thêm cái tên nút Đổi pass vào đây để né nó ra
+     .OrderBy(b => b.Top).ToList();
 
-            if (danhSachNut.Count > 0)
+            // ==========================================================
+            // 3. THUẬT TOÁN TỰ ĐỘNG DỒN NÚT
+            // ==========================================================
+            if (danhSachNutMenu.Count > 0)
             {
-                // Lấy vị trí Y (Top) của cái nút đầu tiên trên cùng làm mốc bắt đầu
-                int viTriY = danhSachNut.First().Top;
+                // Riêng phần dồn nút (giao diện) thì phải lấy lại toàn bộ để dồn cả nút Thoát lên
+                var tatCaNutHienThi = pnlMenuTrai.Controls.OfType<Button>().Where(b => b.Visible).OrderBy(b => b.Top).ToList();
+                int viTriY = tatCaNutHienThi.First().Top;
 
-                foreach (var btn in danhSachNut)
+                foreach (var btn in tatCaNutHienThi)
                 {
-                    if (btn.Visible) // Chỉ lấy những nút KHÔNG bị ẩn
+                    btn.Top = viTriY;
+                    viTriY += btn.Height;
+
+                    // Nếu click bằng chuột, hệ thống sẽ nhớ vị trí đó để Ctrl+Tab đi tiếp
+                    btn.Click += (s, ev) =>
                     {
-                        btn.Top = viTriY;       // Kéo nút này lên đúng vị trí Y
-                        viTriY += btn.Height;   // Cộng dồn chiều cao để lấy vị trí xếp nút tiếp theo
-                    }
+                        int index = danhSachNutMenu.IndexOf((Button)s);
+                        if (index != -1) // Đảm bảo nút click nằm trong danh sách xoay vòng
+                        {
+                            tabHienTaiIndex = index;
+                        }
+                    };
                 }
             }
         }
 
+        // ==========================================================
+        // HÀM BẮT TỔ HỢP PHÍM CTRL + TAB 
+        // ==========================================================
+        protected override bool ProcessCmdKey(ref Message msg, Keys keyData)
+        {
+            if (keyData == (Keys.Control | Keys.Tab))
+            {
+                if (danhSachNutMenu.Count > 0)
+                {
+                    tabHienTaiIndex++;
+
+                    if (tabHienTaiIndex >= danhSachNutMenu.Count)
+                    {
+                        tabHienTaiIndex = 0;
+                    }
+
+                    danhSachNutMenu[tabHienTaiIndex].PerformClick();
+                }
+                return true;
+            }
+
+            return base.ProcessCmdKey(ref msg, keyData);
+        }
+
+        // ==========================================================
+        // CÁC SỰ KIỆN CLICK MỞ MÀN HÌNH
+        // ==========================================================
         private void btnTrangChu_Click(object sender, EventArgs e) { OpenChildForm(new frmTrangChu()); }
         private void btnSanPham_Click(object sender, EventArgs e) { OpenChildForm(new frmSanPham()); }
         private void btnLoai_Click(object sender, EventArgs e) { OpenChildForm(new frmLoaiSanPham()); }
@@ -114,11 +171,11 @@ namespace QuanLyCuaHangTivi
         private void btnDanhSachPhieuNhap_Click(object sender, EventArgs e) { OpenChildForm(new frmDanhSachPhieuNhap()); }
         private void btnBaoHanh_Click(object sender, EventArgs e) { OpenChildForm(new frmBaoHanh()); }
         private void btnThongKe_Click(object sender, EventArgs e) { OpenChildForm(new frmThongKeDoanhThu()); }
+        private void btnTraGop_Click(object sender, EventArgs e) { OpenChildForm(new frmTraGop()); }
+        private void btnDoiTra_Click(object sender, EventArgs e) { OpenChildForm(new frmDoiTra()); }
 
-        // Nút Thoát
         private void btnThoat_Click(object sender, EventArgs e) { this.Close(); }
 
-        // Nút Đăng xuất ở góc phải (Bạn nhớ thêm sự kiện click cho nút "Đăng xuất" trên form)
         private void btnDangXuat_Click(object sender, EventArgs e)
         {
             DialogResult tl = MessageBox.Show("Bạn có chắc chắn muốn đăng xuất khỏi hệ thống?", "Xác nhận", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
@@ -131,9 +188,10 @@ namespace QuanLyCuaHangTivi
             }
         }
 
-        private void btnTraGop_Click(object sender, EventArgs e)
+        private void btnDoiMatKhau_Click(object sender, EventArgs e)
         {
-            OpenChildForm(new frmTraGop());
+            frmDoiMatKhau fDmk = new frmDoiMatKhau();
+            fDmk.ShowDialog(); // Dùng ShowDialog để người dùng phải đổi pass hoặc bấm Thoát mới quay lại xài app được
         }
     }
 }

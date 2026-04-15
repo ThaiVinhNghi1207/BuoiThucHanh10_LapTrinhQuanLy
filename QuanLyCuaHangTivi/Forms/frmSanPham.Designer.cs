@@ -57,7 +57,7 @@ namespace QuanLyCuaHangTivi.Forms
             DonGia = new DataGridViewTextBoxColumn();
             SoLuong = new DataGridViewTextBoxColumn();
             HinhAnh = new DataGridViewImageColumn();
-            label1 = new Label();
+            lblTieuDe = new Label();
             btnThoat = new Button();
             btnHuy = new Button();
             btnLuu = new Button();
@@ -318,15 +318,16 @@ namespace QuanLyCuaHangTivi.Forms
             HinhAnh.Resizable = DataGridViewTriState.True;
             HinhAnh.SortMode = DataGridViewColumnSortMode.Automatic;
             // 
-            // label1
+            // lblTieuDe
             // 
-            label1.AutoSize = true;
-            label1.Font = new Font("Times New Roman", 19.8000011F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label1.Location = new Point(752, 17);
-            label1.Name = "label1";
-            label1.Size = new Size(254, 38);
-            label1.TabIndex = 2;
-            label1.Text = "QUẢN LÝ TIVI";
+            lblTieuDe.AutoSize = true;
+            lblTieuDe.Font = new Font("Segoe UI", 19.8000011F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblTieuDe.ForeColor = Color.FromArgb(52, 73, 94);
+            lblTieuDe.Location = new Point(771, 9);
+            lblTieuDe.Name = "lblTieuDe";
+            lblTieuDe.Size = new Size(241, 46);
+            lblTieuDe.TabIndex = 2;
+            lblTieuDe.Text = "QUẢN LÝ TIVI";
             // 
             // btnThoat
             // 
@@ -440,7 +441,7 @@ namespace QuanLyCuaHangTivi.Forms
             Controls.Add(btnXoa);
             Controls.Add(btnSua);
             Controls.Add(btnThem);
-            Controls.Add(label1);
+            Controls.Add(lblTieuDe);
             Controls.Add(groupBox2);
             Controls.Add(groupBox1);
             Font = new Font("Segoe UI", 10.2F, FontStyle.Regular, GraphicsUnit.Point, 0);
@@ -467,7 +468,7 @@ namespace QuanLyCuaHangTivi.Forms
 
         private GroupBox groupBox1;
         private GroupBox groupBox2;
-        private Label label1;
+        private Label lblTieuDe;
         private TextBox txtMoTa;
         private TextBox txtTenSanPham;
         private Label label5;

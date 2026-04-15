@@ -46,6 +46,9 @@
     <Compile Update="Reports\frmInHoaDon.cs">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Compile>
+    <Compile Update="Reports\frmInPhieuTraGop.cs">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Compile>
     <Compile Update="Reports\QLBHDataSet.Designer.cs">
       <DesignTime>True</DesignTime>
       <AutoGen>True</AutoGen>
@@ -64,6 +67,9 @@
     <None Update="Reports\QLBHDataSet.xsd">
       <Generator>MSDataSetGenerator</Generator>
       <LastGenOutput>QLBHDataSet.Designer.cs</LastGenOutput>
+    </None>
+    <None Update="Reports\rptInBaoHanh.rdlc">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
     <None Update="Reports\rptThongKeDoanhThu.rdlc">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>

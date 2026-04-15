@@ -63,6 +63,7 @@ namespace QuanLyCuaHangTivi.Forms
         {
             dataGridView.AutoGenerateColumns = false;
             LoadDuLieu();
+            btnXoa.Visible = Session.IsAdmin();
         }
 
         private void btnThem_Click(object sender, EventArgs e)
@@ -91,12 +92,37 @@ namespace QuanLyCuaHangTivi.Forms
 
             if (MessageBox.Show("Bạn có chắc chắn muốn xóa hãng này?", "Xác nhận", MessageBoxButtons.YesNo, MessageBoxIcon.Warning) == DialogResult.Yes)
             {
-                var hang = context.HangSanXuat.Find(idHienTai);
-                if (hang != null)
+                // =========================================================
+                // GỌI FORM XÁC NHẬN MẬT KHẨU ADMIN
+                // =========================================================
+                frmXacNhanMatKhau frmXacNhan = new frmXacNhanMatKhau();
+                frmXacNhan.ShowDialog();
+
+                // Nếu nhập sai mật khẩu hoặc bấm Hủy thì dừng lại
+                if (frmXacNhan.IsThanhCong == false)
                 {
-                    context.HangSanXuat.Remove(hang);
-                    context.SaveChanges();
-                    LoadDuLieu(); // Tải lại lưới sau khi xóa
+                    return;
+                }
+
+                // =========================================================
+                // NẾU ĐÚNG MẬT KHẨU -> TIẾN HÀNH XÓA
+                // =========================================================
+                try
+                {
+                    var hang = context.HangSanXuat.Find(idHienTai);
+                    if (hang != null)
+                    {
+                        context.HangSanXuat.Remove(hang);
+                        context.SaveChanges();
+
+                        MessageBox.Show("Đã xóa hãng sản xuất thành công!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                        LoadDuLieu(); // Tải lại lưới sau khi xóa
+                    }
+                }
+                catch (Exception ex)
+                {
+                    // Báo lỗi thân thiện nếu Hãng này đang có Sản phẩm liên kết
+                    MessageBox.Show("Không thể xóa hãng này (có thể do hệ thống đang có sản phẩm thuộc hãng này).\n\nLỗi chi tiết: " + ex.Message, "Lỗi khóa ngoại", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 }
             }
         }

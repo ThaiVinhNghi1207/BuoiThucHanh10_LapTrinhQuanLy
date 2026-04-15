@@ -42,7 +42,7 @@ namespace QuanLyCuaHangTivi.Forms
             HoVaTen = new DataGridViewTextBoxColumn();
             DienThoai = new DataGridViewTextBoxColumn();
             DiaChi = new DataGridViewTextBoxColumn();
-            label1 = new Label();
+            lblTieuDe = new Label();
             btnThoat = new Button();
             btnHuy = new Button();
             btnLuu = new Button();
@@ -74,22 +74,25 @@ namespace QuanLyCuaHangTivi.Forms
             // 
             txtDiaChi.Location = new Point(587, 42);
             txtDiaChi.Name = "txtDiaChi";
-            txtDiaChi.Size = new Size(125, 27);
+            txtDiaChi.Size = new Size(194, 27);
             txtDiaChi.TabIndex = 5;
             // 
             // txtDienThoai
             // 
             txtDienThoai.Location = new Point(199, 93);
+            txtDienThoai.MaxLength = 10;
             txtDienThoai.Name = "txtDienThoai";
-            txtDienThoai.Size = new Size(125, 27);
+            txtDienThoai.Size = new Size(190, 27);
             txtDienThoai.TabIndex = 4;
+            txtDienThoai.KeyPress += txtDienThoai_KeyPress;
             // 
             // txtHoVaTen
             // 
             txtHoVaTen.Location = new Point(199, 42);
             txtHoVaTen.Name = "txtHoVaTen";
-            txtHoVaTen.Size = new Size(125, 27);
+            txtHoVaTen.Size = new Size(190, 27);
             txtHoVaTen.TabIndex = 3;
+            txtHoVaTen.TextChanged += txtHoVaTen_TextChanged;
             // 
             // label4
             // 
@@ -175,15 +178,16 @@ namespace QuanLyCuaHangTivi.Forms
             DiaChi.MinimumWidth = 6;
             DiaChi.Name = "DiaChi";
             // 
-            // label1
+            // lblTieuDe
             // 
-            label1.AutoSize = true;
-            label1.Font = new Font("Times New Roman", 19.8000011F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label1.Location = new Point(643, 19);
-            label1.Name = "label1";
-            label1.Size = new Size(422, 38);
-            label1.TabIndex = 2;
-            label1.Text = "QUẢN LÝ KHÁCH HÀNG";
+            lblTieuDe.AutoSize = true;
+            lblTieuDe.Font = new Font("Segoe UI", 19.8000011F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblTieuDe.ForeColor = Color.FromArgb(52, 73, 94);
+            lblTieuDe.Location = new Point(643, 19);
+            lblTieuDe.Name = "lblTieuDe";
+            lblTieuDe.Size = new Size(405, 46);
+            lblTieuDe.TabIndex = 2;
+            lblTieuDe.Text = "QUẢN LÝ KHÁCH HÀNG";
             // 
             // btnThoat
             // 
@@ -274,7 +278,7 @@ namespace QuanLyCuaHangTivi.Forms
             Controls.Add(btnXoa);
             Controls.Add(btnSua);
             Controls.Add(btnThem);
-            Controls.Add(label1);
+            Controls.Add(lblTieuDe);
             Controls.Add(groupBox2);
             Controls.Add(groupBox1);
             Name = "frmKhachHang";
@@ -307,7 +311,7 @@ namespace QuanLyCuaHangTivi.Forms
         private Label label3;
         private Label label2;
         private GroupBox groupBox2;
-        private Label label1;
+        private Label lblTieuDe;
         private DataGridView dataGridView;
         private Button btnThoat;
         private Button btnHuy;

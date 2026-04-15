@@ -236,3 +236,23 @@ INSERT INTO BaoHanh (ID, HoaDonID, SanPhamID, SoSerial, NgayKichHoat, NgayHetHan
 (15, 15, 10, 'SN-XIAOMI-50002', '2023-12-10', '2025-12-10', N'Đã hủy');
 SET IDENTITY_INSERT BaoHanh OFF;
 GO
+
+USE QuanLyCuaHangTivi;
+GO
+
+-- 1. Xóa sạch dữ liệu nhân viên cũ và reset bộ đếm ID về 0
+DELETE FROM NhanVien;
+DBCC CHECKIDENT('NhanVien', RESEED, 0);
+GO
+
+-- 2. Thêm dữ liệu mới (Đã bổ sung NgaySinh và NgayVaoLam)
+SET IDENTITY_INSERT NhanVien ON;
+INSERT INTO NhanVien (ID, HoVaTen, NgaySinh, NgayVaoLam, DienThoai, DiaChi, TenDangNhap, MatKhau, QuyenHan) VALUES 
+(1, N'Thái Vĩnh Nghi', '1995-05-15', '2020-01-10', '0931082845', N'Long Xuyên, An Giang', 'Bo', '123', 1),
+(2, N'Phó Bảo Phong', '1998-08-22', '2022-03-15', '0912345678', N'Long Xuyên, An Giang', 'Vu', '123', 0),
+(3, N'Huỳnh Minh Thuận', '1999-11-30', '2023-05-20', '0923456789', N'Long Xuyên, An Giang', 'Thuan', '123', 0),
+(4, N'Lê Tấn Phát', '1990-02-14', '2021-07-01', '0934567890', N'Ninh Kiều, TP. Cần Thơ', 'phatle', '123', 0),
+(5, N'Đặng Phương Nam', '2001-09-09', '2023-10-05', '0945678901', N'Gò Vấp, TP. Hồ Chí Minh', 'namdang', '123', 0),
+(6, N'Lý Nhã Kỳ', '1985-12-25', '2018-06-15', '0956789012', N'Bình Thạnh, TP. Hồ Chí Minh', 'kyly', '123', 1);
+SET IDENTITY_INSERT NhanVien OFF;
+GO

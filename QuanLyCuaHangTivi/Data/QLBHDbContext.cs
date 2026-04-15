@@ -32,6 +32,10 @@ namespace QuanLyCuaHangTivi.Data
         public DbSet<BaoHanh> BaoHanh { get; set; }
         public DbSet<TraGop> TraGop { get; set; }
 
+        public DbSet<ChiTietDongTien> ChiTietDongTien { get; set; }
+
+        public virtual DbSet<PhieuDoiTra> PhieuDoiTra { get; set; }
+
         protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
         {
             // Đảm bảo bạn đã có chuỗi kết nối trong App.config

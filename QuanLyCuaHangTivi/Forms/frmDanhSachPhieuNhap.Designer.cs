@@ -37,6 +37,7 @@
             GhiChu = new DataGridViewTextBoxColumn();
             btnThemMoi = new Button();
             btnXoa = new Button();
+            lblTieuDe = new Label();
             groupBox1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dgvDanhSach).BeginInit();
             SuspendLayout();
@@ -45,9 +46,9 @@
             // 
             groupBox1.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             groupBox1.Controls.Add(dgvDanhSach);
-            groupBox1.Location = new Point(12, 35);
+            groupBox1.Location = new Point(12, 58);
             groupBox1.Name = "groupBox1";
-            groupBox1.Size = new Size(1344, 497);
+            groupBox1.Size = new Size(1344, 511);
             groupBox1.TabIndex = 0;
             groupBox1.TabStop = false;
             groupBox1.Text = "Danh sách phiếu nhập";
@@ -61,7 +62,7 @@
             dgvDanhSach.Location = new Point(16, 26);
             dgvDanhSach.Name = "dgvDanhSach";
             dgvDanhSach.RowHeadersWidth = 51;
-            dgvDanhSach.Size = new Size(1307, 450);
+            dgvDanhSach.Size = new Size(1307, 464);
             dgvDanhSach.TabIndex = 0;
             // 
             // NhaCungCap
@@ -95,7 +96,7 @@
             // btnThemMoi
             // 
             btnThemMoi.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
-            btnThemMoi.Location = new Point(565, 551);
+            btnThemMoi.Location = new Point(565, 588);
             btnThemMoi.Name = "btnThemMoi";
             btnThemMoi.Size = new Size(190, 29);
             btnThemMoi.TabIndex = 1;
@@ -106,7 +107,7 @@
             // btnXoa
             // 
             btnXoa.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
-            btnXoa.Location = new Point(1105, 551);
+            btnXoa.Location = new Point(1105, 588);
             btnXoa.Name = "btnXoa";
             btnXoa.Size = new Size(190, 29);
             btnXoa.TabIndex = 2;
@@ -114,11 +115,23 @@
             btnXoa.UseVisualStyleBackColor = true;
             btnXoa.Click += btnXoa_Click;
             // 
+            // lblTieuDe
+            // 
+            lblTieuDe.AutoSize = true;
+            lblTieuDe.Font = new Font("Segoe UI", 19.8000011F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblTieuDe.ForeColor = Color.FromArgb(52, 73, 94);
+            lblTieuDe.Location = new Point(689, 9);
+            lblTieuDe.Name = "lblTieuDe";
+            lblTieuDe.Size = new Size(494, 46);
+            lblTieuDe.TabIndex = 3;
+            lblTieuDe.Text = "QUẢN LÝ PHIẾU NHẬP HÀNG";
+            // 
             // frmDanhSachPhieuNhap
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(1368, 608);
+            ClientSize = new Size(1368, 622);
+            Controls.Add(lblTieuDe);
             Controls.Add(btnXoa);
             Controls.Add(btnThemMoi);
             Controls.Add(groupBox1);
@@ -129,6 +142,7 @@
             groupBox1.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)dgvDanhSach).EndInit();
             ResumeLayout(false);
+            PerformLayout();
         }
 
         #endregion
@@ -141,5 +155,6 @@
         private DataGridViewTextBoxColumn GhiChu;
         private Button btnThemMoi;
         private Button btnXoa;
+        private Label lblTieuDe;
     }
 }

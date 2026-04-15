@@ -54,6 +54,7 @@ namespace QuanLyCuaHangTivi.Forms
         {
             dataGridView.AutoGenerateColumns = false;
             LoadDuLieu();
+            btnXoa.Visible = Session.IsAdmin();
         }
 
         private void btnThem_Click(object sender, EventArgs e)
@@ -80,14 +81,39 @@ namespace QuanLyCuaHangTivi.Forms
         {
             if (idHienTai == 0) return;
 
-            if (MessageBox.Show("Bạn có chắc muốn xóa?", "Thông báo", MessageBoxButtons.YesNo) == DialogResult.Yes)
+            if (MessageBox.Show("Bạn có chắc chắn muốn xóa loại sản phẩm này?", "Xác nhận", MessageBoxButtons.YesNo, MessageBoxIcon.Warning) == DialogResult.Yes)
             {
-                var loai = context.LoaiSanPham.Find(idHienTai);
-                if (loai != null)
+                // =========================================================
+                // GỌI FORM XÁC NHẬN MẬT KHẨU ADMIN
+                // =========================================================
+                frmXacNhanMatKhau frmXacNhan = new frmXacNhanMatKhau();
+                frmXacNhan.ShowDialog();
+
+                // Nếu nhập sai mật khẩu hoặc bấm Hủy thì dừng lại
+                if (frmXacNhan.IsThanhCong == false)
                 {
-                    context.LoaiSanPham.Remove(loai);
-                    context.SaveChanges();
-                    LoadDuLieu();
+                    return;
+                }
+
+                // =========================================================
+                // NẾU ADMIN NHẬP ĐÚNG PASS -> TIẾN HÀNH XÓA
+                // =========================================================
+                try
+                {
+                    var loai = context.LoaiSanPham.Find(idHienTai);
+                    if (loai != null)
+                    {
+                        context.LoaiSanPham.Remove(loai);
+                        context.SaveChanges();
+
+                        MessageBox.Show("Đã xóa loại sản phẩm thành công!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                        LoadDuLieu(); // Tải lại lưới sau khi xóa
+                    }
+                }
+                catch (Exception ex)
+                {
+                    // Cảnh báo lỗi thân thiện nếu Loại này đang có Sản phẩm liên kết
+                    MessageBox.Show("Không thể xóa loại sản phẩm này vì hệ thống đang có sản phẩm thuộc loại này.\n\nLỗi chi tiết: " + ex.Message, "Lỗi khóa dữ liệu", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 }
             }
         }

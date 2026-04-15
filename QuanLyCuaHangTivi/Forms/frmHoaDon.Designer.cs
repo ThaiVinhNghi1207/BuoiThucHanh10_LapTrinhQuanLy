@@ -42,12 +42,12 @@
             btnLapHoaDon = new Button();
             btnInHoaDon = new Button();
             btnSua = new Button();
-            btnXoa = new Button();
             btnThoat = new Button();
             btnTimKiem = new Button();
             btnXuat = new Button();
-            label1 = new Label();
+            lblTieuDe = new Label();
             txtTimKiem = new TextBox();
+            btnXoa = new Button();
             groupBox1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dataGridView).BeginInit();
             SuspendLayout();
@@ -168,21 +168,10 @@
             btnSua.UseVisualStyleBackColor = true;
             btnSua.Click += btnSua_Click;
             // 
-            // btnXoa
-            // 
-            btnXoa.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
-            btnXoa.Location = new Point(331, 425);
-            btnXoa.Name = "btnXoa";
-            btnXoa.Size = new Size(94, 29);
-            btnXoa.TabIndex = 4;
-            btnXoa.Text = "Xoá";
-            btnXoa.UseVisualStyleBackColor = true;
-            btnXoa.Click += btnXoa_Click;
-            // 
             // btnThoat
             // 
             btnThoat.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
-            btnThoat.Location = new Point(559, 371);
+            btnThoat.Location = new Point(537, 425);
             btnThoat.Name = "btnThoat";
             btnThoat.Size = new Size(94, 29);
             btnThoat.TabIndex = 5;
@@ -193,7 +182,7 @@
             // btnTimKiem
             // 
             btnTimKiem.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
-            btnTimKiem.Location = new Point(803, 399);
+            btnTimKiem.Location = new Point(716, 407);
             btnTimKiem.Name = "btnTimKiem";
             btnTimKiem.Size = new Size(94, 29);
             btnTimKiem.TabIndex = 6;
@@ -204,7 +193,7 @@
             // btnXuat
             // 
             btnXuat.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
-            btnXuat.Location = new Point(559, 425);
+            btnXuat.Location = new Point(321, 425);
             btnXuat.Name = "btnXuat";
             btnXuat.Size = new Size(94, 29);
             btnXuat.TabIndex = 7;
@@ -212,35 +201,47 @@
             btnXuat.UseVisualStyleBackColor = true;
             btnXuat.Click += btnXuatExcel_Click;
             // 
-            // label1
+            // lblTieuDe
             // 
-            label1.AutoSize = true;
-            label1.Font = new Font("Segoe UI", 19.8000011F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label1.Location = new Point(686, 9);
-            label1.Name = "label1";
-            label1.Size = new Size(338, 46);
-            label1.TabIndex = 8;
-            label1.Text = "QUẢN LÝ HOÁ ĐƠN";
+            lblTieuDe.AutoSize = true;
+            lblTieuDe.Font = new Font("Segoe UI", 19.8000011F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblTieuDe.ForeColor = Color.FromArgb(52, 73, 94);
+            lblTieuDe.Location = new Point(686, 9);
+            lblTieuDe.Name = "lblTieuDe";
+            lblTieuDe.Size = new Size(338, 46);
+            lblTieuDe.TabIndex = 8;
+            lblTieuDe.Text = "QUẢN LÝ HOÁ ĐƠN";
             // 
             // txtTimKiem
             // 
             txtTimKiem.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
-            txtTimKiem.Location = new Point(940, 399);
+            txtTimKiem.Location = new Point(852, 409);
             txtTimKiem.Name = "txtTimKiem";
-            txtTimKiem.Size = new Size(125, 27);
+            txtTimKiem.Size = new Size(178, 27);
             txtTimKiem.TabIndex = 9;
+            // 
+            // btnXoa
+            // 
+            btnXoa.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
+            btnXoa.Location = new Point(537, 371);
+            btnXoa.Name = "btnXoa";
+            btnXoa.Size = new Size(94, 29);
+            btnXoa.TabIndex = 10;
+            btnXoa.Text = "Xoá";
+            btnXoa.UseVisualStyleBackColor = true;
+            btnXoa.Click += btnXoa_Click;
             // 
             // frmHoaDon
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(1422, 479);
+            Controls.Add(btnXoa);
             Controls.Add(txtTimKiem);
-            Controls.Add(label1);
+            Controls.Add(lblTieuDe);
             Controls.Add(btnXuat);
             Controls.Add(btnTimKiem);
             Controls.Add(btnThoat);
-            Controls.Add(btnXoa);
             Controls.Add(btnSua);
             Controls.Add(btnInHoaDon);
             Controls.Add(btnLapHoaDon);
@@ -262,11 +263,10 @@
         private Button btnLapHoaDon;
         private Button btnInHoaDon;
         private Button btnSua;
-        private Button btnXoa;
         private Button btnThoat;
         private Button btnTimKiem;
         private Button btnXuat;
-        private Label label1;
+        private Label lblTieuDe;
         private TextBox txtTimKiem;
         private DataGridViewTextBoxColumn ID;
         private DataGridViewTextBoxColumn HoVaTenNhanVien;
@@ -274,5 +274,6 @@
         private DataGridViewTextBoxColumn TongTien;
         private DataGridViewTextBoxColumn NgayLap;
         private DataGridViewLinkColumn ChiTiet;
+        private Button btnXoa;
     }
 }

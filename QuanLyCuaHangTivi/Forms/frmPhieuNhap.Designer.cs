@@ -29,7 +29,7 @@
         private void InitializeComponent()
         {
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(frmPhieuNhap));
-            label1 = new Label();
+            lblTieuDe = new Label();
             groupBox1 = new GroupBox();
             lblTongTien = new Label();
             label4 = new Label();
@@ -61,15 +61,16 @@
             ((System.ComponentModel.ISupportInitialize)dgvChiTiet).BeginInit();
             SuspendLayout();
             // 
-            // label1
+            // lblTieuDe
             // 
-            label1.AutoSize = true;
-            label1.Font = new Font("Segoe UI", 19.8000011F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label1.Location = new Point(544, 9);
-            label1.Name = "label1";
-            label1.Size = new Size(384, 46);
-            label1.TabIndex = 0;
-            label1.Text = "QUẢN LÝ PHIẾU NHẬP";
+            lblTieuDe.AutoSize = true;
+            lblTieuDe.Font = new Font("Segoe UI", 19.8000011F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblTieuDe.ForeColor = Color.FromArgb(52, 73, 94);
+            lblTieuDe.Location = new Point(544, 9);
+            lblTieuDe.Name = "lblTieuDe";
+            lblTieuDe.Size = new Size(384, 46);
+            lblTieuDe.TabIndex = 0;
+            lblTieuDe.Text = "QUẢN LÝ PHIẾU NHẬP";
             // 
             // groupBox1
             // 
@@ -313,7 +314,7 @@
             Controls.Add(groupBox3);
             Controls.Add(groupBox2);
             Controls.Add(groupBox1);
-            Controls.Add(label1);
+            Controls.Add(lblTieuDe);
             Icon = (Icon)resources.GetObject("$this.Icon");
             Name = "frmPhieuNhap";
             Text = "Phiếu nhập";
@@ -330,7 +331,7 @@
 
         #endregion
 
-        private Label label1;
+        private Label lblTieuDe;
         private GroupBox groupBox1;
         private GroupBox groupBox2;
         private Label lblTongTien;

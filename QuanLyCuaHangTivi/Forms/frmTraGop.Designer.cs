@@ -49,6 +49,13 @@
             dgvTraGop = new DataGridView();
             btnTinhToan = new Button();
             btnLuu = new Button();
+            lblTieuDe = new Label();
+            btnInPhieu = new Button();
+            btnSua = new Button();
+            btnXoa = new Button();
+            btnXuatExcel = new Button();
+            btnNhacNho = new Button();
+            btnMoFormThuTien = new Button();
             groupBox1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)numTraTruoc).BeginInit();
             ((System.ComponentModel.ISupportInitialize)numTongTien).BeginInit();
@@ -68,9 +75,9 @@
             groupBox1.Controls.Add(numTongTien);
             groupBox1.Controls.Add(cboHoaDon);
             groupBox1.Controls.Add(cboKhachHang);
-            groupBox1.Location = new Point(12, 29);
+            groupBox1.Location = new Point(12, 76);
             groupBox1.Name = "groupBox1";
-            groupBox1.Size = new Size(660, 229);
+            groupBox1.Size = new Size(660, 225);
             groupBox1.TabIndex = 0;
             groupBox1.TabStop = false;
             groupBox1.Text = "Nhập dữ liệu";
@@ -107,7 +114,7 @@
             numTraTruoc.Location = new Point(287, 184);
             numTraTruoc.Maximum = new decimal(new int[] { 1215752192, 23, 0, 0 });
             numTraTruoc.Name = "numTraTruoc";
-            numTraTruoc.Size = new Size(151, 27);
+            numTraTruoc.Size = new Size(215, 27);
             numTraTruoc.TabIndex = 3;
             numTraTruoc.ValueChanged += numTraTruoc_ValueChanged;
             // 
@@ -126,7 +133,7 @@
             numTongTien.Maximum = new decimal(new int[] { 1215752192, 23, 0, 0 });
             numTongTien.Name = "numTongTien";
             numTongTien.ReadOnly = true;
-            numTongTien.Size = new Size(151, 27);
+            numTongTien.Size = new Size(215, 27);
             numTongTien.TabIndex = 2;
             numTongTien.ValueChanged += cboHoaDon_SelectedIndexChanged;
             // 
@@ -135,7 +142,7 @@
             cboHoaDon.FormattingEnabled = true;
             cboHoaDon.Location = new Point(287, 88);
             cboHoaDon.Name = "cboHoaDon";
-            cboHoaDon.Size = new Size(151, 28);
+            cboHoaDon.Size = new Size(215, 28);
             cboHoaDon.TabIndex = 1;
             cboHoaDon.SelectedIndexChanged += cboHoaDon_SelectedIndexChanged;
             // 
@@ -144,7 +151,7 @@
             cboKhachHang.FormattingEnabled = true;
             cboKhachHang.Location = new Point(287, 40);
             cboKhachHang.Name = "cboKhachHang";
-            cboKhachHang.Size = new Size(151, 28);
+            cboKhachHang.Size = new Size(215, 28);
             cboKhachHang.TabIndex = 0;
             cboKhachHang.SelectedIndexChanged += cboKhachHang_SelectedIndexChanged;
             // 
@@ -158,9 +165,9 @@
             groupBox2.Controls.Add(numLaiSuat);
             groupBox2.Controls.Add(cboSoThang);
             groupBox2.Controls.Add(txtConLai);
-            groupBox2.Location = new Point(716, 29);
+            groupBox2.Location = new Point(716, 76);
             groupBox2.Name = "groupBox2";
-            groupBox2.Size = new Size(589, 229);
+            groupBox2.Size = new Size(589, 225);
             groupBox2.TabIndex = 1;
             groupBox2.TabStop = false;
             groupBox2.Text = "Kì hạn và lãi suất";
@@ -170,7 +177,7 @@
             lblKetQua.AutoSize = true;
             lblKetQua.Font = new Font("Segoe UI", 13.8F, FontStyle.Bold, GraphicsUnit.Point, 0);
             lblKetQua.ForeColor = Color.Red;
-            lblKetQua.Location = new Point(117, 177);
+            lblKetQua.Location = new Point(149, 177);
             lblKetQua.Name = "lblKetQua";
             lblKetQua.Size = new Size(403, 31);
             lblKetQua.TabIndex = 10;
@@ -208,7 +215,8 @@
             numLaiSuat.DecimalPlaces = 1;
             numLaiSuat.Location = new Point(333, 138);
             numLaiSuat.Name = "numLaiSuat";
-            numLaiSuat.Size = new Size(151, 27);
+            numLaiSuat.ReadOnly = true;
+            numLaiSuat.Size = new Size(166, 27);
             numLaiSuat.TabIndex = 6;
             numLaiSuat.ValueChanged += numLaiSuat_ValueChanged;
             // 
@@ -218,24 +226,24 @@
             cboSoThang.Items.AddRange(new object[] { "3", "6", "9", "12", "18", "24" });
             cboSoThang.Location = new Point(333, 88);
             cboSoThang.Name = "cboSoThang";
-            cboSoThang.Size = new Size(151, 28);
+            cboSoThang.Size = new Size(166, 28);
             cboSoThang.TabIndex = 6;
             cboSoThang.SelectedIndexChanged += cboSoThang_SelectedIndexChanged;
             // 
             // txtConLai
             // 
-            txtConLai.Location = new Point(347, 40);
+            txtConLai.Location = new Point(333, 40);
             txtConLai.Name = "txtConLai";
-            txtConLai.Size = new Size(125, 27);
+            txtConLai.Size = new Size(166, 27);
             txtConLai.TabIndex = 0;
             // 
             // groupBox3
             // 
             groupBox3.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             groupBox3.Controls.Add(dgvTraGop);
-            groupBox3.Location = new Point(12, 264);
+            groupBox3.Location = new Point(12, 317);
             groupBox3.Name = "groupBox3";
-            groupBox3.Size = new Size(1293, 257);
+            groupBox3.Size = new Size(1293, 254);
             groupBox3.TabIndex = 2;
             groupBox3.TabStop = false;
             groupBox3.Text = "Hiển thị kết quả";
@@ -247,13 +255,14 @@
             dgvTraGop.Location = new Point(0, 26);
             dgvTraGop.Name = "dgvTraGop";
             dgvTraGop.RowHeadersWidth = 51;
-            dgvTraGop.Size = new Size(1287, 226);
+            dgvTraGop.Size = new Size(1287, 192);
             dgvTraGop.TabIndex = 0;
+            dgvTraGop.CellClick += dgvTraGop_CellClick;
+            dgvTraGop.CellFormatting += dgvTraGop_CellFormatting;
             // 
             // btnTinhToan
             // 
-            btnTinhToan.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
-            btnTinhToan.Location = new Point(491, 539);
+            btnTinhToan.Location = new Point(491, 577);
             btnTinhToan.Name = "btnTinhToan";
             btnTinhToan.Size = new Size(94, 29);
             btnTinhToan.TabIndex = 3;
@@ -263,8 +272,7 @@
             // 
             // btnLuu
             // 
-            btnLuu.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
-            btnLuu.Location = new Point(812, 539);
+            btnLuu.Location = new Point(812, 577);
             btnLuu.Name = "btnLuu";
             btnLuu.Size = new Size(94, 29);
             btnLuu.TabIndex = 4;
@@ -272,11 +280,89 @@
             btnLuu.UseVisualStyleBackColor = true;
             btnLuu.Click += btnLuu_Click;
             // 
+            // lblTieuDe
+            // 
+            lblTieuDe.AutoSize = true;
+            lblTieuDe.Font = new Font("Segoe UI", 19.8000011F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblTieuDe.ForeColor = Color.FromArgb(52, 73, 94);
+            lblTieuDe.Location = new Point(598, 9);
+            lblTieuDe.Name = "lblTieuDe";
+            lblTieuDe.Size = new Size(432, 46);
+            lblTieuDe.TabIndex = 5;
+            lblTieuDe.Text = "QUẢN LÝ PHIẾU TRẢ GÓP";
+            // 
+            // btnInPhieu
+            // 
+            btnInPhieu.Location = new Point(657, 577);
+            btnInPhieu.Name = "btnInPhieu";
+            btnInPhieu.Size = new Size(94, 29);
+            btnInPhieu.TabIndex = 6;
+            btnInPhieu.Text = "In phiếu";
+            btnInPhieu.UseVisualStyleBackColor = true;
+            btnInPhieu.Click += btnInPhieu_Click;
+            // 
+            // btnSua
+            // 
+            btnSua.Location = new Point(948, 577);
+            btnSua.Name = "btnSua";
+            btnSua.Size = new Size(94, 29);
+            btnSua.TabIndex = 7;
+            btnSua.Text = "Sửa";
+            btnSua.UseVisualStyleBackColor = true;
+            btnSua.Click += btnSua_Click;
+            // 
+            // btnXoa
+            // 
+            btnXoa.Location = new Point(1094, 577);
+            btnXoa.Name = "btnXoa";
+            btnXoa.Size = new Size(94, 29);
+            btnXoa.TabIndex = 8;
+            btnXoa.Text = "Xoá";
+            btnXoa.UseVisualStyleBackColor = true;
+            btnXoa.Click += btnXoa_Click;
+            // 
+            // btnXuatExcel
+            // 
+            btnXuatExcel.Location = new Point(1237, 577);
+            btnXuatExcel.Name = "btnXuatExcel";
+            btnXuatExcel.Size = new Size(94, 29);
+            btnXuatExcel.TabIndex = 9;
+            btnXuatExcel.Text = "Xuất";
+            btnXuatExcel.UseVisualStyleBackColor = true;
+            btnXuatExcel.Click += btnXuatExcel_Click;
+            // 
+            // btnNhacNho
+            // 
+            btnNhacNho.Location = new Point(282, 577);
+            btnNhacNho.Name = "btnNhacNho";
+            btnNhacNho.Size = new Size(94, 29);
+            btnNhacNho.TabIndex = 10;
+            btnNhacNho.Text = "Nhắc nhở";
+            btnNhacNho.UseVisualStyleBackColor = true;
+            btnNhacNho.Click += btnNhacNho_Click;
+            // 
+            // btnMoFormThuTien
+            // 
+            btnMoFormThuTien.Location = new Point(103, 577);
+            btnMoFormThuTien.Name = "btnMoFormThuTien";
+            btnMoFormThuTien.Size = new Size(94, 29);
+            btnMoFormThuTien.TabIndex = 11;
+            btnMoFormThuTien.Text = "Thu tiền";
+            btnMoFormThuTien.UseVisualStyleBackColor = true;
+            btnMoFormThuTien.Click += btnMoFormThuTien_Click;
+            // 
             // frmTraGop
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(1378, 580);
+            ClientSize = new Size(1378, 618);
+            Controls.Add(btnMoFormThuTien);
+            Controls.Add(btnNhacNho);
+            Controls.Add(btnXuatExcel);
+            Controls.Add(btnXoa);
+            Controls.Add(btnSua);
+            Controls.Add(btnInPhieu);
+            Controls.Add(lblTieuDe);
             Controls.Add(btnLuu);
             Controls.Add(btnTinhToan);
             Controls.Add(groupBox3);
@@ -295,6 +381,7 @@
             groupBox3.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)dgvTraGop).EndInit();
             ResumeLayout(false);
+            PerformLayout();
         }
 
         #endregion
@@ -320,5 +407,12 @@
         private DataGridView dgvTraGop;
         private Button btnTinhToan;
         private Button btnLuu;
+        private Label lblTieuDe;
+        private Button btnInPhieu;
+        private Button btnSua;
+        private Button btnXoa;
+        private Button btnXuatExcel;
+        private Button btnNhacNho;
+        private Button btnMoFormThuTien;
     }
 }

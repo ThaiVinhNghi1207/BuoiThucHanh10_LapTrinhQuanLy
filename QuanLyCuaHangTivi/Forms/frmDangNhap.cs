@@ -13,7 +13,8 @@ namespace QuanLyCuaHangTivi.Forms
         public frmDangNhap()
         {
             InitializeComponent();
-            ThietKeUI.ApDungGiaoDien(this);
+            this.AcceptButton = btnDangNhap;
+            // ThietKeUI.ApDungGiaoDien(this);
         }
 
         // =======================================================
@@ -49,26 +50,49 @@ namespace QuanLyCuaHangTivi.Forms
 
             try
             {
-                var user = context.NhanVien.FirstOrDefault(nv => nv.TenDangNhap == taiKhoan && nv.MatKhau == matKhau);
+                // 1. CHỈ tìm user theo tên đăng nhập (không so sánh pass bằng LINQ ở đây)
+                // 1. CHỈ tìm user theo tên đăng nhập
+                var user = context.NhanVien.FirstOrDefault(nv => nv.TenDangNhap == taiKhoan);
 
                 if (user != null)
                 {
-                    // Lấy thẳng giá trị bool (True/False) từ Database
-                    bool quyen = user.QuyenHan;
+                    bool isPasswordCorrect = false;
 
-                    this.Hide();
+                    // Kiểm tra xem mật khẩu trong CSDL có phải là dạng đã mã hóa bởi BCrypt không
+                    // BCrypt hash luôn bắt đầu bằng "$2" (ví dụ: $2a$11$...)
+                    if (user.MatKhau != null && user.MatKhau.StartsWith("$2"))
+                    {
+                        // Nếu là pass mới -> dùng BCrypt để Verify
+                        isPasswordCorrect = BCrypt.Net.BCrypt.Verify(matKhau, user.MatKhau);
+                    }
+                    else
+                    {
+                        // Nếu là pass cũ (chữ thường như "123") -> so sánh bằng dấu ==
+                        isPasswordCorrect = (matKhau == user.MatKhau);
+                    }
 
-                    // =========================================================
-                    // ĐÃ FIX LỖI: TRUYỀN THÊM TÊN NHÂN VIÊN VÀO FORM MAIN Ở ĐÂY
-                    // =========================================================
-                    frmMain frm = new frmMain(quyen, user.HoVaTen);
-                    frm.ShowDialog();
+                    if (isPasswordCorrect)
+                    {
+                        Session.TaiKhoanHienTai = user;
+                        // Đăng nhập thành công!
+                        bool quyen = user.QuyenHan;
 
-                    this.Close();
+                        this.Hide();
+
+                        // Mở Form Main và truyền quyền + họ tên
+                        frmMain frm = new frmMain(quyen, user.HoVaTen);
+                        frm.ShowDialog();
+
+                        this.Close();
+                    }
+                    else
+                    {
+                        MessageBox.Show("Mật khẩu không chính xác!", "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    }
                 }
                 else
                 {
-                    MessageBox.Show("Tài khoản hoặc mật khẩu không chính xác!", "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    MessageBox.Show("Tài khoản không tồn tại!", "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 }
             }
             catch (Exception ex)
@@ -77,12 +101,10 @@ namespace QuanLyCuaHangTivi.Forms
             }
         }
 
-        private void txtMatKhau_KeyDown(object sender, KeyEventArgs e)
+        private void btnDoiMatKhau_Click(object sender, EventArgs e)
         {
-            if (e.KeyCode == Keys.Enter)
-            {
-                btnDangNhap.PerformClick();
-            }
+            frmDoiMatKhau fDmk = new frmDoiMatKhau();
+            fDmk.ShowDialog(); // Dùng ShowDialog để người dùng phải đổi pass hoặc bấm Thoát mới quay lại xài app được
         }
     }
 }

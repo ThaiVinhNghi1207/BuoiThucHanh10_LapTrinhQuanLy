@@ -83,6 +83,7 @@
             btnXemBaoCao.TabIndex = 4;
             btnXemBaoCao.Text = "Xem doanh thu";
             btnXemBaoCao.UseVisualStyleBackColor = true;
+            btnXemBaoCao.Click += btnXemBaoCao_Click_1;
             // 
             // reportViewerDoanhThu
             // 

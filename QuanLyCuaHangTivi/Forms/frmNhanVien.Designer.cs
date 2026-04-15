@@ -31,6 +31,16 @@ namespace QuanLyCuaHangTivi.Forms
         {
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(frmNhanVien));
             groupBox1 = new GroupBox();
+            chkQuyenKho = new CheckBox();
+            chkQuyenDoiTra = new CheckBox();
+            chkQuyenBaoHanh = new CheckBox();
+            chkQuyenHoaDon = new CheckBox();
+            chkQuyenTraGop = new CheckBox();
+            picHinhAnh = new PictureBox();
+            dtpNgayVaoLam = new DateTimePicker();
+            label8 = new Label();
+            label1 = new Label();
+            dtpNgaySinh = new DateTimePicker();
             cboQuyenHan = new ComboBox();
             txtMatKhau = new TextBox();
             txtTenDangNhap = new TextBox();
@@ -49,7 +59,7 @@ namespace QuanLyCuaHangTivi.Forms
             HoVaTen = new DataGridViewTextBoxColumn();
             TenDangNhap = new DataGridViewTextBoxColumn();
             QuyenHan = new DataGridViewTextBoxColumn();
-            label1 = new Label();
+            lblTieuDe = new Label();
             btnThoat = new Button();
             btnHuy = new Button();
             btnLuu = new Button();
@@ -57,13 +67,25 @@ namespace QuanLyCuaHangTivi.Forms
             btnSua = new Button();
             btnThem = new Button();
             btnXuatExcel = new Button();
+            btnDoiAnh = new Button();
             groupBox1.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)picHinhAnh).BeginInit();
             groupBox2.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dataGridView).BeginInit();
             SuspendLayout();
             // 
             // groupBox1
             // 
+            groupBox1.Controls.Add(chkQuyenKho);
+            groupBox1.Controls.Add(chkQuyenDoiTra);
+            groupBox1.Controls.Add(chkQuyenBaoHanh);
+            groupBox1.Controls.Add(chkQuyenHoaDon);
+            groupBox1.Controls.Add(chkQuyenTraGop);
+            groupBox1.Controls.Add(picHinhAnh);
+            groupBox1.Controls.Add(dtpNgayVaoLam);
+            groupBox1.Controls.Add(label8);
+            groupBox1.Controls.Add(label1);
+            groupBox1.Controls.Add(dtpNgaySinh);
             groupBox1.Controls.Add(cboQuyenHan);
             groupBox1.Controls.Add(txtMatKhau);
             groupBox1.Controls.Add(txtTenDangNhap);
@@ -78,24 +100,119 @@ namespace QuanLyCuaHangTivi.Forms
             groupBox1.Controls.Add(label2);
             groupBox1.Location = new Point(12, 81);
             groupBox1.Name = "groupBox1";
-            groupBox1.Size = new Size(919, 162);
+            groupBox1.Size = new Size(1119, 238);
             groupBox1.TabIndex = 0;
             groupBox1.TabStop = false;
             groupBox1.Text = "Thông tin nhân viên";
+            // 
+            // chkQuyenKho
+            // 
+            chkQuyenKho.AutoSize = true;
+            chkQuyenKho.Location = new Point(670, 143);
+            chkQuyenKho.Name = "chkQuyenKho";
+            chkQuyenKho.Size = new Size(101, 24);
+            chkQuyenKho.TabIndex = 48;
+            chkQuyenKho.Text = "Quyền kho";
+            chkQuyenKho.UseVisualStyleBackColor = true;
+            // 
+            // chkQuyenDoiTra
+            // 
+            chkQuyenDoiTra.AutoSize = true;
+            chkQuyenDoiTra.Location = new Point(778, 91);
+            chkQuyenDoiTra.Name = "chkQuyenDoiTra";
+            chkQuyenDoiTra.Size = new Size(121, 24);
+            chkQuyenDoiTra.TabIndex = 47;
+            chkQuyenDoiTra.Text = "Quyền đổi trả";
+            chkQuyenDoiTra.UseVisualStyleBackColor = true;
+            // 
+            // chkQuyenBaoHanh
+            // 
+            chkQuyenBaoHanh.AutoSize = true;
+            chkQuyenBaoHanh.Location = new Point(585, 91);
+            chkQuyenBaoHanh.Name = "chkQuyenBaoHanh";
+            chkQuyenBaoHanh.Size = new Size(139, 24);
+            chkQuyenBaoHanh.TabIndex = 46;
+            chkQuyenBaoHanh.Text = "Quyền bảo hành";
+            chkQuyenBaoHanh.UseVisualStyleBackColor = true;
+            // 
+            // chkQuyenHoaDon
+            // 
+            chkQuyenHoaDon.AutoSize = true;
+            chkQuyenHoaDon.Location = new Point(585, 40);
+            chkQuyenHoaDon.Name = "chkQuyenHoaDon";
+            chkQuyenHoaDon.Size = new Size(132, 24);
+            chkQuyenHoaDon.TabIndex = 45;
+            chkQuyenHoaDon.Text = "Quyền hoá đơn";
+            chkQuyenHoaDon.UseVisualStyleBackColor = true;
+            // 
+            // chkQuyenTraGop
+            // 
+            chkQuyenTraGop.AutoSize = true;
+            chkQuyenTraGop.Location = new Point(778, 40);
+            chkQuyenTraGop.Name = "chkQuyenTraGop";
+            chkQuyenTraGop.Size = new Size(126, 24);
+            chkQuyenTraGop.TabIndex = 44;
+            chkQuyenTraGop.Text = "Quyền trả góp";
+            chkQuyenTraGop.UseVisualStyleBackColor = true;
+            // 
+            // picHinhAnh
+            // 
+            picHinhAnh.Location = new Point(935, 31);
+            picHinhAnh.Name = "picHinhAnh";
+            picHinhAnh.Size = new Size(178, 136);
+            picHinhAnh.SizeMode = PictureBoxSizeMode.Zoom;
+            picHinhAnh.TabIndex = 43;
+            picHinhAnh.TabStop = false;
+            // 
+            // dtpNgayVaoLam
+            // 
+            dtpNgayVaoLam.CustomFormat = "dd/MM/yyyy";
+            dtpNgayVaoLam.Format = DateTimePickerFormat.Custom;
+            dtpNgayVaoLam.Location = new Point(432, 185);
+            dtpNgayVaoLam.Name = "dtpNgayVaoLam";
+            dtpNgayVaoLam.Size = new Size(125, 27);
+            dtpNgayVaoLam.TabIndex = 42;
+            // 
+            // label8
+            // 
+            label8.AutoSize = true;
+            label8.Location = new Point(325, 190);
+            label8.Name = "label8";
+            label8.Size = new Size(101, 20);
+            label8.TabIndex = 41;
+            label8.Text = "Ngày vào làm";
+            // 
+            // label1
+            // 
+            label1.AutoSize = true;
+            label1.Location = new Point(23, 138);
+            label1.Name = "label1";
+            label1.Size = new Size(74, 20);
+            label1.TabIndex = 40;
+            label1.Text = "Ngày sinh";
+            // 
+            // dtpNgaySinh
+            // 
+            dtpNgaySinh.CustomFormat = "dd/MM/yyyy";
+            dtpNgaySinh.Format = DateTimePickerFormat.Custom;
+            dtpNgaySinh.Location = new Point(127, 133);
+            dtpNgaySinh.Name = "dtpNgaySinh";
+            dtpNgaySinh.Size = new Size(125, 27);
+            dtpNgaySinh.TabIndex = 39;
             // 
             // cboQuyenHan
             // 
             cboQuyenHan.DropDownStyle = ComboBoxStyle.DropDownList;
             cboQuyenHan.FormattingEnabled = true;
             cboQuyenHan.Items.AddRange(new object[] { "Quản lý", "Nhân viên" });
-            cboQuyenHan.Location = new Point(680, 91);
+            cboQuyenHan.Location = new Point(438, 139);
             cboQuyenHan.Name = "cboQuyenHan";
-            cboQuyenHan.Size = new Size(151, 28);
+            cboQuyenHan.Size = new Size(125, 28);
             cboQuyenHan.TabIndex = 38;
             // 
             // txtMatKhau
             // 
-            txtMatKhau.Location = new Point(680, 33);
+            txtMatKhau.Location = new Point(438, 91);
             txtMatKhau.Name = "txtMatKhau";
             txtMatKhau.PasswordChar = '*';
             txtMatKhau.Size = new Size(125, 27);
@@ -103,14 +220,14 @@ namespace QuanLyCuaHangTivi.Forms
             // 
             // txtTenDangNhap
             // 
-            txtTenDangNhap.Location = new Point(415, 84);
+            txtTenDangNhap.Location = new Point(438, 33);
             txtTenDangNhap.Name = "txtTenDangNhap";
             txtTenDangNhap.Size = new Size(125, 27);
             txtTenDangNhap.TabIndex = 36;
             // 
             // txtDiaChi
             // 
-            txtDiaChi.Location = new Point(415, 33);
+            txtDiaChi.Location = new Point(127, 183);
             txtDiaChi.Name = "txtDiaChi";
             txtDiaChi.Size = new Size(125, 27);
             txtDiaChi.TabIndex = 35;
@@ -118,9 +235,11 @@ namespace QuanLyCuaHangTivi.Forms
             // txtDienThoai
             // 
             txtDienThoai.Location = new Point(127, 84);
+            txtDienThoai.MaxLength = 10;
             txtDienThoai.Name = "txtDienThoai";
             txtDienThoai.Size = new Size(125, 27);
             txtDienThoai.TabIndex = 34;
+            txtDienThoai.KeyPress += txtDienThoai_KeyPress;
             // 
             // txtHoVaTen
             // 
@@ -132,7 +251,7 @@ namespace QuanLyCuaHangTivi.Forms
             // label7
             // 
             label7.AutoSize = true;
-            label7.Location = new Point(582, 95);
+            label7.Location = new Point(325, 142);
             label7.Name = "label7";
             label7.Size = new Size(79, 20);
             label7.TabIndex = 32;
@@ -141,7 +260,7 @@ namespace QuanLyCuaHangTivi.Forms
             // label6
             // 
             label6.AutoSize = true;
-            label6.Location = new Point(582, 33);
+            label6.Location = new Point(334, 87);
             label6.Name = "label6";
             label6.Size = new Size(70, 20);
             label6.TabIndex = 31;
@@ -150,7 +269,7 @@ namespace QuanLyCuaHangTivi.Forms
             // label5
             // 
             label5.AutoSize = true;
-            label5.Location = new Point(289, 91);
+            label5.Location = new Point(312, 40);
             label5.Name = "label5";
             label5.Size = new Size(107, 20);
             label5.TabIndex = 30;
@@ -159,7 +278,7 @@ namespace QuanLyCuaHangTivi.Forms
             // label4
             // 
             label4.AutoSize = true;
-            label4.Location = new Point(316, 36);
+            label4.Location = new Point(41, 190);
             label4.Name = "label4";
             label4.Size = new Size(55, 20);
             label4.TabIndex = 29;
@@ -187,9 +306,9 @@ namespace QuanLyCuaHangTivi.Forms
             // 
             groupBox2.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             groupBox2.Controls.Add(dataGridView);
-            groupBox2.Location = new Point(12, 271);
+            groupBox2.Location = new Point(12, 325);
             groupBox2.Name = "groupBox2";
-            groupBox2.Size = new Size(1378, 210);
+            groupBox2.Size = new Size(1378, 156);
             groupBox2.TabIndex = 1;
             groupBox2.TabStop = false;
             groupBox2.Text = "Danh sách nhân viên";
@@ -207,7 +326,7 @@ namespace QuanLyCuaHangTivi.Forms
             dataGridView.Name = "dataGridView";
             dataGridView.RowHeadersWidth = 51;
             dataGridView.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            dataGridView.Size = new Size(1366, 178);
+            dataGridView.Size = new Size(1366, 124);
             dataGridView.TabIndex = 0;
             dataGridView.CellClick += dataGridView_CellClick;
             // 
@@ -239,15 +358,16 @@ namespace QuanLyCuaHangTivi.Forms
             QuyenHan.MinimumWidth = 6;
             QuyenHan.Name = "QuyenHan";
             // 
-            // label1
+            // lblTieuDe
             // 
-            label1.AutoSize = true;
-            label1.Font = new Font("Times New Roman", 19.8000011F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label1.Location = new Point(671, 23);
-            label1.Name = "label1";
-            label1.Size = new Size(376, 38);
-            label1.TabIndex = 2;
-            label1.Text = "QUẢN LÝ NHÂN VIÊN";
+            lblTieuDe.AutoSize = true;
+            lblTieuDe.Font = new Font("Segoe UI", 19.8000011F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblTieuDe.ForeColor = Color.FromArgb(52, 73, 94);
+            lblTieuDe.Location = new Point(671, 23);
+            lblTieuDe.Name = "lblTieuDe";
+            lblTieuDe.Size = new Size(368, 46);
+            lblTieuDe.TabIndex = 2;
+            lblTieuDe.Text = "QUẢN LÝ NHÂN VIÊN";
             // 
             // btnThoat
             // 
@@ -274,7 +394,7 @@ namespace QuanLyCuaHangTivi.Forms
             // btnLuu
             // 
             btnLuu.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-            btnLuu.Location = new Point(1120, 154);
+            btnLuu.Location = new Point(1186, 154);
             btnLuu.Name = "btnLuu";
             btnLuu.Size = new Size(94, 29);
             btnLuu.TabIndex = 24;
@@ -285,7 +405,7 @@ namespace QuanLyCuaHangTivi.Forms
             // btnXoa
             // 
             btnXoa.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-            btnXoa.Location = new Point(1120, 87);
+            btnXoa.Location = new Point(1186, 87);
             btnXoa.Name = "btnXoa";
             btnXoa.Size = new Size(94, 29);
             btnXoa.TabIndex = 23;
@@ -296,7 +416,7 @@ namespace QuanLyCuaHangTivi.Forms
             // btnSua
             // 
             btnSua.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-            btnSua.Location = new Point(953, 154);
+            btnSua.Location = new Point(1086, 154);
             btnSua.Name = "btnSua";
             btnSua.Size = new Size(94, 29);
             btnSua.TabIndex = 22;
@@ -307,7 +427,7 @@ namespace QuanLyCuaHangTivi.Forms
             // btnThem
             // 
             btnThem.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-            btnThem.Location = new Point(953, 87);
+            btnThem.Location = new Point(1086, 87);
             btnThem.Name = "btnThem";
             btnThem.Size = new Size(94, 29);
             btnThem.TabIndex = 21;
@@ -318,7 +438,7 @@ namespace QuanLyCuaHangTivi.Forms
             // btnXuatExcel
             // 
             btnXuatExcel.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-            btnXuatExcel.Location = new Point(1108, 214);
+            btnXuatExcel.Location = new Point(1223, 212);
             btnXuatExcel.Name = "btnXuatExcel";
             btnXuatExcel.Size = new Size(121, 29);
             btnXuatExcel.TabIndex = 34;
@@ -326,11 +446,23 @@ namespace QuanLyCuaHangTivi.Forms
             btnXuatExcel.UseVisualStyleBackColor = true;
             btnXuatExcel.Click += btnXuatExcel_Click;
             // 
+            // btnDoiAnh
+            // 
+            btnDoiAnh.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            btnDoiAnh.Location = new Point(1086, 212);
+            btnDoiAnh.Name = "btnDoiAnh";
+            btnDoiAnh.Size = new Size(94, 29);
+            btnDoiAnh.TabIndex = 35;
+            btnDoiAnh.Text = "Đổi ảnh";
+            btnDoiAnh.UseVisualStyleBackColor = true;
+            btnDoiAnh.Click += btnDoiAnh_Click;
+            // 
             // frmNhanVien
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(1402, 493);
+            Controls.Add(btnDoiAnh);
             Controls.Add(btnXuatExcel);
             Controls.Add(btnThoat);
             Controls.Add(btnHuy);
@@ -338,7 +470,7 @@ namespace QuanLyCuaHangTivi.Forms
             Controls.Add(btnXoa);
             Controls.Add(btnSua);
             Controls.Add(btnThem);
-            Controls.Add(label1);
+            Controls.Add(lblTieuDe);
             Controls.Add(groupBox2);
             Controls.Add(groupBox1);
             Icon = (Icon)resources.GetObject("$this.Icon");
@@ -347,6 +479,7 @@ namespace QuanLyCuaHangTivi.Forms
             Load += frmNhanVien_Load;
             groupBox1.ResumeLayout(false);
             groupBox1.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)picHinhAnh).EndInit();
             groupBox2.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)dataGridView).EndInit();
             ResumeLayout(false);
@@ -366,7 +499,7 @@ namespace QuanLyCuaHangTivi.Forms
 
         private GroupBox groupBox1;
         private GroupBox groupBox2;
-        private Label label1;
+        private Label lblTieuDe;
         private ComboBox cboQuyenHan;
         private TextBox txtMatKhau;
         private TextBox txtTenDangNhap;
@@ -391,5 +524,16 @@ namespace QuanLyCuaHangTivi.Forms
         private DataGridViewTextBoxColumn TenDangNhap;
         private DataGridViewTextBoxColumn QuyenHan;
         private Button btnXuatExcel;
+        private Label label1;
+        private DateTimePicker dtpNgaySinh;
+        private DateTimePicker dtpNgayVaoLam;
+        private Label label8;
+        private PictureBox picHinhAnh;
+        private Button btnDoiAnh;
+        private CheckBox chkQuyenHoaDon;
+        private CheckBox chkQuyenTraGop;
+        private CheckBox chkQuyenKho;
+        private CheckBox chkQuyenDoiTra;
+        private CheckBox chkQuyenBaoHanh;
     }
 }

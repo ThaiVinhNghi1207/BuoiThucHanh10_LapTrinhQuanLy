@@ -70,7 +70,7 @@
             // 
             btnDangNhap.BackColor = SystemColors.ActiveCaption;
             btnDangNhap.ForeColor = SystemColors.ActiveCaptionText;
-            btnDangNhap.Location = new Point(400, 535);
+            btnDangNhap.Location = new Point(419, 539);
             btnDangNhap.Name = "btnDangNhap";
             btnDangNhap.Size = new Size(131, 35);
             btnDangNhap.TabIndex = 3;
@@ -82,7 +82,7 @@
             // 
             btnThoat.BackColor = SystemColors.ActiveCaption;
             btnThoat.ForeColor = SystemColors.ActiveCaptionText;
-            btnThoat.Location = new Point(616, 535);
+            btnThoat.Location = new Point(598, 539);
             btnThoat.Name = "btnThoat";
             btnThoat.Size = new Size(131, 35);
             btnThoat.TabIndex = 4;

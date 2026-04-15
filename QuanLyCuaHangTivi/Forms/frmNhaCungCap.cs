@@ -63,6 +63,7 @@ namespace QuanLyCuaHangTivi.Forms
         {
             dataGridView.AutoGenerateColumns = false;
             LoadDuLieu();
+            btnXoa.Visible = Session.IsAdmin();
         }
 
         private void btnThem_Click(object sender, EventArgs e)
@@ -94,14 +95,39 @@ namespace QuanLyCuaHangTivi.Forms
         {
             if (idHienTai == 0) return;
 
-            if (MessageBox.Show("Bạn có chắc chắn muốn xóa?", "Xác nhận", MessageBoxButtons.YesNo) == DialogResult.Yes)
+            if (MessageBox.Show("Bạn có chắc chắn muốn xóa nhà cung cấp này?", "Xác nhận", MessageBoxButtons.YesNo, MessageBoxIcon.Warning) == DialogResult.Yes)
             {
-                var ncc = context.NhaCungCap.Find(idHienTai);
-                if (ncc != null)
+                // =========================================================
+                // GỌI FORM XÁC NHẬN MẬT KHẨU ADMIN
+                // =========================================================
+                frmXacNhanMatKhau frmXacNhan = new frmXacNhanMatKhau();
+                frmXacNhan.ShowDialog();
+
+                // Nếu nhập sai mật khẩu hoặc bấm Hủy thì dừng lại
+                if (frmXacNhan.IsThanhCong == false)
                 {
-                    context.NhaCungCap.Remove(ncc);
-                    context.SaveChanges();
-                    LoadDuLieu();
+                    return;
+                }
+
+                // =========================================================
+                // NẾU ADMIN NHẬP ĐÚNG PASS -> TIẾN HÀNH XÓA
+                // =========================================================
+                try
+                {
+                    var ncc = context.NhaCungCap.Find(idHienTai);
+                    if (ncc != null)
+                    {
+                        context.NhaCungCap.Remove(ncc);
+                        context.SaveChanges();
+
+                        MessageBox.Show("Đã xóa nhà cung cấp thành công!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                        LoadDuLieu(); // Tải lại lưới sau khi xóa
+                    }
+                }
+                catch (Exception ex)
+                {
+                    // Cảnh báo lỗi thân thiện nếu Nhà cung cấp này đang có Phiếu nhập liên kết
+                    MessageBox.Show("Không thể xóa nhà cung cấp này vì hệ thống đang có dữ liệu (Phiếu nhập / Sản phẩm) liên quan đến họ.\n\nLỗi chi tiết: " + ex.Message, "Lỗi khóa dữ liệu", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 }
             }
         }

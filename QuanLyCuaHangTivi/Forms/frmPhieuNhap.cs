@@ -24,7 +24,7 @@ namespace QuanLyCuaHangTivi.Forms
 
             // Load danh sách Sản phẩm
             cboSanPham.DataSource = context.SanPham.ToList();
-            cboSanPham.DisplayMember = "TenSanPham";
+            cboSanPham.DisplayMember = "TenHienThiCbo";
             cboSanPham.ValueMember = "ID";
         }
 

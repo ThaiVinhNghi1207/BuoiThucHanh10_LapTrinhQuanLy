@@ -1,11 +1,13 @@
 ﻿using QuanLyCuaHangTivi.Data;
-using System.ComponentModel.DataAnnotations.Schema;
 using System;
 using System.Linq;
 using System.Windows.Forms;
-using BCrypt.Net; // Thư viện mã hóa
+using BCrypt.Net;
 using System.Data;
 using ClosedXML.Excel;
+using System.IO;
+using System.Drawing;
+
 namespace QuanLyCuaHangTivi.Forms
 {
     public partial class frmNhanVien : Form
@@ -14,15 +16,19 @@ namespace QuanLyCuaHangTivi.Forms
         bool xuLyThem = false;
         int idHienTai = 0;
 
+        string tenFileAnh = "";
+        string thuMucAnh = Path.Combine(Application.StartupPath, "Images", "NhanVien");
+
         public frmNhanVien()
         {
-            // 1. Lệnh này BẮT BUỘC phải nằm đầu tiên để vẽ Form
             InitializeComponent();
-
-            // 2. Lệnh làm đẹp giao diện phải nằm SAU InitializeComponent
-            // (Nếu bạn đang dùng tên Class khác thì nhớ đổi lại cho đúng nhé)
+            txtDienThoai.MaxLength = 10;
             ThietKeUI.ApDungGiaoDien(this);
 
+            if (!Directory.Exists(thuMucAnh))
+            {
+                Directory.CreateDirectory(thuMucAnh);
+            }
         }
 
         private void BatTatChucNang(bool trangThai)
@@ -31,83 +37,148 @@ namespace QuanLyCuaHangTivi.Forms
             btnHuy.Enabled = trangThai;
 
             txtHoVaTen.Enabled = trangThai;
+            dtpNgaySinh.Enabled = trangThai;
+            dtpNgayVaoLam.Enabled = trangThai;
             txtDienThoai.Enabled = trangThai;
             txtDiaChi.Enabled = trangThai;
             txtTenDangNhap.Enabled = trangThai;
             txtMatKhau.Enabled = trangThai;
             cboQuyenHan.Enabled = trangThai;
+            btnDoiAnh.Enabled = trangThai;
+
+            // --- BẬT TẮT 5 CHECKBOX PHÂN QUYỀN ---
+            chkQuyenHoaDon.Enabled = trangThai;
+            chkQuyenTraGop.Enabled = trangThai;
+            chkQuyenBaoHanh.Enabled = trangThai;
+            chkQuyenDoiTra.Enabled = trangThai;
+            chkQuyenKho.Enabled = trangThai;
 
             btnThem.Enabled = !trangThai;
             btnSua.Enabled = !trangThai;
             btnXoa.Enabled = !trangThai;
         }
 
+        private Image LayHinhAnh(string fileName)
+        {
+            if (string.IsNullOrEmpty(fileName)) return null;
+            string duongDanPath = Path.Combine(thuMucAnh, fileName);
+
+            if (File.Exists(duongDanPath))
+            {
+                using (var ms = new MemoryStream(File.ReadAllBytes(duongDanPath)))
+                {
+                    return Image.FromStream(ms);
+                }
+            }
+            return null;
+        }
+
         private void LoadDuLieu()
         {
             try
             {
-                // Chọn các cột cần thiết để hiện lên lưới (tránh hiện mật khẩu)
-                var listNV = context.NhanVien.Select(x => new
+                context = new QLBHDbContext();
+
+                var listNV = context.NhanVien.ToList().Select(x => new
                 {
                     x.ID,
                     x.HoVaTen,
+                    x.NgaySinh,
+                    x.NgayVaoLam,
                     x.DienThoai,
                     x.DiaChi,
                     x.TenDangNhap,
-                    QuyenHanHienThi = x.QuyenHan == true ? "Quản lý" : "Nhân viên" // Chuyển true/false thành chữ
+                    QuyenHanHienThi = x.QuyenHan == true ? "Quản lý" : "Nhân viên",
+                    HinhAnh = LayHinhAnh(x.HinhAnh)
                 }).ToList();
 
                 dataGridView.DataSource = listNV;
 
-                // ==========================================
-                // FIX LỖI HIỂN THỊ CỘT QUYỀN HẠN TRÊN GRID
-                // ==========================================
-                // Đổi tên cột chữ thành "Quyền hạn" cho đẹp
                 if (dataGridView.Columns["QuyenHanHienThi"] != null)
-                {
                     dataGridView.Columns["QuyenHanHienThi"].HeaderText = "Quyền hạn";
+
+                if (dataGridView.Columns["NgaySinh"] != null)
+                {
+                    dataGridView.Columns["NgaySinh"].HeaderText = "Ngày Sinh";
+                    dataGridView.Columns["NgaySinh"].DefaultCellStyle.Format = "dd/MM/yyyy";
                 }
 
-                // Giấu cái cột gốc (nếu nó lỡ được tạo ra từ màn hình Design)
-                if (dataGridView.Columns["QuyenHan"] != null)
+                if (dataGridView.Columns["NgayVaoLam"] != null)
                 {
-                    dataGridView.Columns["QuyenHan"].Visible = false;
+                    dataGridView.Columns["NgayVaoLam"].HeaderText = "Ngày Vào Làm";
+                    dataGridView.Columns["NgayVaoLam"].DefaultCellStyle.Format = "dd/MM/yyyy";
                 }
-                // ==========================================
+
+                if (dataGridView.Columns["HinhAnh"] != null)
+                {
+                    dataGridView.Columns["HinhAnh"].HeaderText = "Hình ảnh";
+                    var colAnh = (DataGridViewImageColumn)dataGridView.Columns["HinhAnh"];
+                    colAnh.ImageLayout = DataGridViewImageCellLayout.Zoom;
+                }
+
+                if (dataGridView.Columns["QuyenHan"] != null)
+                    dataGridView.Columns["QuyenHan"].Visible = false;
+
+                dataGridView.RowTemplate.Height = 60;
 
                 BatTatChucNang(false);
                 XoaTrang();
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Lỗi: " + ex.Message);
+                MessageBox.Show("Lỗi tải dữ liệu: " + ex.Message, "Lỗi hệ thống", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 
         private void XoaTrang()
         {
             txtHoVaTen.Clear();
+            dtpNgaySinh.Value = DateTime.Now;
+            dtpNgayVaoLam.Value = DateTime.Now;
             txtDienThoai.Clear();
             txtDiaChi.Clear();
             txtTenDangNhap.Clear();
             txtMatKhau.Clear();
             cboQuyenHan.SelectedIndex = -1;
-        }
 
-        // --- CÁC SỰ KIỆN ---
+            picHinhAnh.Image = null;
+            tenFileAnh = "";
+
+            // --- RESET 5 CHECKBOX PHÂN QUYỀN ---
+            chkQuyenHoaDon.Checked = false;
+            chkQuyenTraGop.Checked = false;
+            chkQuyenBaoHanh.Checked = false;
+            chkQuyenDoiTra.Checked = false;
+            chkQuyenKho.Checked = false;
+        }
 
         private void frmNhanVien_Load(object sender, EventArgs e)
         {
+            txtDienThoai.MaxLength = 10;
             LoadDuLieu();
+            btnXoa.Visible = Session.IsAdmin();
         }
 
+        private void btnDoiAnh_Click(object sender, EventArgs e)
+        {
+            OpenFileDialog ofd = new OpenFileDialog();
+            ofd.Filter = "Image Files(*.jpg; *.jpeg; *.gif; *.bmp; *.png)|*.jpg; *.jpeg; *.gif; *.bmp; *.png";
+            if (ofd.ShowDialog() == DialogResult.OK)
+            {
+                picHinhAnh.Image = Image.FromFile(ofd.FileName);
+                string extension = Path.GetExtension(ofd.FileName);
+                tenFileAnh = txtTenDangNhap.Text.Trim() != "" ? $"{txtTenDangNhap.Text.Trim()}_{DateTime.Now.Ticks}{extension}" : $"NV_{DateTime.Now.Ticks}{extension}";
+                string duongDanCopy = Path.Combine(thuMucAnh, tenFileAnh);
+                File.Copy(ofd.FileName, duongDanCopy, true);
+            }
+        }
 
         private void btnThem_Click(object sender, EventArgs e)
         {
             xuLyThem = true;
             BatTatChucNang(true);
             XoaTrang();
-            cboQuyenHan.SelectedIndex = 1; // Mặc định chọn Nhân viên
+            cboQuyenHan.SelectedIndex = 1;
             txtHoVaTen.Focus();
         }
 
@@ -115,13 +186,11 @@ namespace QuanLyCuaHangTivi.Forms
         {
             if (idHienTai == 0)
             {
-                MessageBox.Show("Vui lòng chọn nhân viên cần sửa!");
+                MessageBox.Show("Vui lòng chọn nhân viên cần sửa!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 return;
             }
             xuLyThem = false;
             BatTatChucNang(true);
-            // Khi sửa, ta xóa ô mật khẩu đi để ngầm hiểu: 
-            // "Nếu nhập thì đổi pass mới, không nhập thì giữ pass cũ"
             txtMatKhau.Clear();
             txtHoVaTen.Focus();
         }
@@ -130,84 +199,174 @@ namespace QuanLyCuaHangTivi.Forms
         {
             if (idHienTai == 0) return;
 
-            if (MessageBox.Show("Bạn có chắc chắn muốn xóa?", "Xác nhận", MessageBoxButtons.YesNo) == DialogResult.Yes)
+            if (MessageBox.Show("Bạn có chắc chắn muốn xóa nhân viên này?", "Xác nhận", MessageBoxButtons.YesNo, MessageBoxIcon.Warning) == DialogResult.Yes)
             {
-                var nv = context.NhanVien.Find(idHienTai);
-                if (nv != null)
+                frmXacNhanMatKhau frmXacNhan = new frmXacNhanMatKhau();
+                frmXacNhan.ShowDialog();
+
+                if (frmXacNhan.IsThanhCong == false) return;
+
+                try
                 {
-                    context.NhanVien.Remove(nv);
-                    context.SaveChanges();
-                    LoadDuLieu();
+                    if (Session.TaiKhoanHienTai != null && Session.TaiKhoanHienTai.ID == idHienTai)
+                    {
+                        MessageBox.Show("Bạn không thể tự xóa chính tài khoản đang đăng nhập!", "Từ chối", MessageBoxButtons.OK, MessageBoxIcon.Stop);
+                        return;
+                    }
+
+                    var nv = context.NhanVien.Find(idHienTai);
+                    if (nv != null)
+                    {
+                        if (!string.IsNullOrEmpty(nv.HinhAnh))
+                        {
+                            string fileXoa = Path.Combine(thuMucAnh, nv.HinhAnh);
+                            if (File.Exists(fileXoa)) File.Delete(fileXoa);
+                        }
+
+                        context.NhanVien.Remove(nv);
+                        context.SaveChanges();
+
+                        MessageBox.Show("Đã xóa nhân viên thành công!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                        LoadDuLieu();
+                    }
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show("Không thể xóa nhân viên này vì họ đã từng lập Hóa đơn hoặc Phiếu nhập trên hệ thống.\n\nLỗi chi tiết: " + ex.Message, "Lỗi khóa dữ liệu", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 }
             }
         }
 
         private void btnLuu_Click(object sender, EventArgs e)
         {
-            // Kiểm tra nhập thiếu
-            if (string.IsNullOrWhiteSpace(txtHoVaTen.Text) || string.IsNullOrWhiteSpace(txtTenDangNhap.Text))
+            try
             {
-                MessageBox.Show("Vui lòng nhập đầy đủ thông tin!");
-                return;
-            }
+                string tenDangNhap = txtTenDangNhap.Text.Trim();
+                string matKhau = txtMatKhau.Text.Trim();
+                string hoTen = txtHoVaTen.Text.Trim();
+                string dienThoai = txtDienThoai.Text.Trim();
 
-            if (xuLyThem)
-            {
-                // --- THÊM MỚI ---
-                // Kiểm tra tên đăng nhập đã tồn tại chưa
-                var checkUser = context.NhanVien.FirstOrDefault(x => x.TenDangNhap == txtTenDangNhap.Text);
-                if (checkUser != null)
+                if (string.IsNullOrWhiteSpace(hoTen) || string.IsNullOrWhiteSpace(tenDangNhap) || cboQuyenHan.SelectedIndex == -1)
                 {
-                    MessageBox.Show("Tên đăng nhập này đã có người dùng!");
+                    MessageBox.Show("Vui lòng nhập đầy đủ Họ tên, Tên đăng nhập và chọn Quyền hạn!", "Cảnh báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                     return;
                 }
 
-                if (string.IsNullOrWhiteSpace(txtMatKhau.Text))
+                DateTime ngaySinh = dtpNgaySinh.Value.Date;
+                DateTime ngayVaoLam = dtpNgayVaoLam.Value.Date;
+                DateTime ngayHienTai = DateTime.Now.Date;
+
+                int tuoi = ngayHienTai.Year - ngaySinh.Year;
+                if (ngaySinh > ngayHienTai.AddYears(-tuoi)) tuoi--;
+
+                if (tuoi < 18)
                 {
-                    MessageBox.Show("Thêm mới phải nhập mật khẩu!");
+                    MessageBox.Show("Nhân viên phải từ đủ 18 tuổi trở lên!", "Cảnh báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    dtpNgaySinh.Focus();
                     return;
                 }
 
-                NhanVien nv = new NhanVien();
-                nv.HoVaTen = txtHoVaTen.Text;
-                nv.DienThoai = txtDienThoai.Text;
-                nv.DiaChi = txtDiaChi.Text;
-                nv.TenDangNhap = txtTenDangNhap.Text;
-
-                // Mã hóa mật khẩu
-                nv.MatKhau = BCrypt.Net.BCrypt.HashPassword(txtMatKhau.Text);
-
-                // Quy đổi: Chọn dòng 0 (Quản lý) -> true, ngược lại false
-                nv.QuyenHan = cboQuyenHan.SelectedIndex == 0 ? true : false;
-
-                context.NhanVien.Add(nv);
-            }
-            else
-            {
-                // --- CẬP NHẬT ---
-                var nv = context.NhanVien.Find(idHienTai);
-                if (nv != null)
+                if (ngayVaoLam < ngaySinh.AddYears(18))
                 {
-                    nv.HoVaTen = txtHoVaTen.Text;
-                    nv.DienThoai = txtDienThoai.Text;
-                    nv.DiaChi = txtDiaChi.Text;
-                    // Không cho sửa Tên đăng nhập (thường là vậy)
+                    MessageBox.Show("Ngày vào làm không hợp lý! Nhân viên phải đủ 18 tuổi mới được nhận vào làm.", "Lỗi logic", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    dtpNgayVaoLam.Focus();
+                    return;
+                }
 
-                    nv.QuyenHan = cboQuyenHan.SelectedIndex == 0 ? true : false;
+                if (dienThoai.Length != 10 || !dienThoai.StartsWith("0"))
+                {
+                    MessageBox.Show("Số điện thoại không hợp lệ (phải đủ 10 số và bắt đầu bằng số 0)!", "Cảnh báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    txtDienThoai.Focus();
+                    return;
+                }
 
-                    // Chỉ đổi mật khẩu nếu người dùng có nhập vào ô Text
-                    if (!string.IsNullOrWhiteSpace(txtMatKhau.Text))
+                if (xuLyThem)
+                {
+                    var checkUser = context.NhanVien.FirstOrDefault(x => x.TenDangNhap == tenDangNhap);
+                    if (checkUser != null)
                     {
-                        nv.MatKhau = BCrypt.Net.BCrypt.HashPassword(txtMatKhau.Text);
+                        MessageBox.Show("Tên đăng nhập này đã có người dùng! Vui lòng chọn tên khác.", "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                        txtTenDangNhap.Focus();
+                        return;
                     }
 
-                    context.NhanVien.Update(nv);
-                }
-            }
+                    if (string.IsNullOrWhiteSpace(matKhau))
+                    {
+                        MessageBox.Show("Thêm mới nhân viên BẮT BUỘC phải nhập mật khẩu!", "Cảnh báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                        txtMatKhau.Focus();
+                        return;
+                    }
 
-            context.SaveChanges();
-            LoadDuLieu();
-            MessageBox.Show("Đã lưu thành công!");
+                    NhanVien nv = new NhanVien();
+                    nv.HoVaTen = hoTen;
+                    nv.NgaySinh = ngaySinh;
+                    nv.NgayVaoLam = ngayVaoLam;
+                    nv.DienThoai = dienThoai;
+                    nv.DiaChi = txtDiaChi.Text.Trim();
+                    nv.TenDangNhap = tenDangNhap;
+                    nv.HinhAnh = tenFileAnh;
+
+                    nv.MatKhau = BCrypt.Net.BCrypt.HashPassword(matKhau);
+                    nv.QuyenHan = cboQuyenHan.SelectedIndex == 0 ? true : false;
+
+                    // --- LƯU 5 CHECKBOX PHÂN QUYỀN VÀO DATABASE ---
+                    nv.QuyenHoaDon = chkQuyenHoaDon.Checked;
+                    nv.QuyenTraGop = chkQuyenTraGop.Checked;
+                    nv.QuyenBaoHanh = chkQuyenBaoHanh.Checked;
+                    nv.QuyenDoiTra = chkQuyenDoiTra.Checked;
+                    nv.QuyenKho = chkQuyenKho.Checked;
+
+                    context.NhanVien.Add(nv);
+                }
+                else
+                {
+                    var nv = context.NhanVien.Find(idHienTai);
+                    if (nv != null)
+                    {
+                        var checkUser = context.NhanVien.FirstOrDefault(x => x.TenDangNhap == tenDangNhap && x.ID != idHienTai);
+                        if (checkUser != null)
+                        {
+                            MessageBox.Show("Tên đăng nhập này đã có người dùng! Vui lòng chọn tên khác.", "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                            return;
+                        }
+
+                        nv.HoVaTen = hoTen;
+                        nv.NgaySinh = ngaySinh;
+                        nv.NgayVaoLam = ngayVaoLam;
+                        nv.DienThoai = dienThoai;
+                        nv.DiaChi = txtDiaChi.Text.Trim();
+                        nv.TenDangNhap = tenDangNhap;
+                        nv.QuyenHan = cboQuyenHan.SelectedIndex == 0 ? true : false;
+
+                        // --- CẬP NHẬT 5 CHECKBOX PHÂN QUYỀN VÀO DATABASE ---
+                        nv.QuyenHoaDon = chkQuyenHoaDon.Checked;
+                        nv.QuyenTraGop = chkQuyenTraGop.Checked;
+                        nv.QuyenBaoHanh = chkQuyenBaoHanh.Checked;
+                        nv.QuyenDoiTra = chkQuyenDoiTra.Checked;
+                        nv.QuyenKho = chkQuyenKho.Checked;
+
+                        if (!string.IsNullOrEmpty(tenFileAnh))
+                        {
+                            nv.HinhAnh = tenFileAnh;
+                        }
+
+                        if (!string.IsNullOrWhiteSpace(matKhau))
+                        {
+                            nv.MatKhau = BCrypt.Net.BCrypt.HashPassword(matKhau);
+                        }
+
+                        context.NhanVien.Update(nv);
+                    }
+                }
+
+                context.SaveChanges();
+                LoadDuLieu();
+                MessageBox.Show("Đã lưu dữ liệu nhân viên thành công!", "Thành công", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Lỗi khi lưu vào CSDL: " + ex.Message, "Lỗi Hệ Thống", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
         }
 
         private void btnHuyBo_Click(object sender, EventArgs e)
@@ -225,8 +384,6 @@ namespace QuanLyCuaHangTivi.Forms
         {
             if (e.RowIndex >= 0)
             {
-                // Vì ta dùng Select new {} ở hàm Load, nên không dùng e.RowIndex lấy trực tiếp được
-                // Ta phải lấy ID từ lưới, sau đó query lại DB để lấy thông tin đầy đủ
                 int id = Convert.ToInt32(dataGridView.Rows[e.RowIndex].Cells["ID"].Value);
                 idHienTai = id;
 
@@ -234,15 +391,24 @@ namespace QuanLyCuaHangTivi.Forms
                 if (nv != null)
                 {
                     txtHoVaTen.Text = nv.HoVaTen;
+                    dtpNgaySinh.Value = nv.NgaySinh;
+                    dtpNgayVaoLam.Value = nv.NgayVaoLam;
                     txtDienThoai.Text = nv.DienThoai;
                     txtDiaChi.Text = nv.DiaChi;
                     txtTenDangNhap.Text = nv.TenDangNhap;
 
-                    // Set ComboBox: True -> Chọn index 0 (Quản lý), False -> Chọn index 1
                     cboQuyenHan.SelectedIndex = (nv.QuyenHan == true) ? 0 : 1;
-
-                    // KHÔNG hiển thị mật khẩu đã mã hóa lên textbox
                     txtMatKhau.Clear();
+
+                    tenFileAnh = nv.HinhAnh ?? "";
+                    picHinhAnh.Image = LayHinhAnh(tenFileAnh);
+
+                    // --- LOAD 5 CHECKBOX TỪ DATABASE LÊN FORM ---
+                    chkQuyenHoaDon.Checked = nv.QuyenHoaDon;
+                    chkQuyenTraGop.Checked = nv.QuyenTraGop;
+                    chkQuyenBaoHanh.Checked = nv.QuyenBaoHanh;
+                    chkQuyenDoiTra.Checked = nv.QuyenDoiTra;
+                    chkQuyenKho.Checked = nv.QuyenKho;
                 }
             }
         }
@@ -258,36 +424,37 @@ namespace QuanLyCuaHangTivi.Forms
             {
                 try
                 {
-                    // ========================================================
-                    // 1. CHUẨN BỊ BẢNG DỮ LIỆU (DATATABLE)
-                    // ========================================================
                     DataTable dtNhanVien = new DataTable();
                     dtNhanVien.Columns.AddRange(new DataColumn[] {
                         new DataColumn("ID", typeof(int)),
                         new DataColumn("Họ và Tên", typeof(string)),
+                        new DataColumn("Ngày Sinh", typeof(string)),
+                        new DataColumn("Ngày Vào Làm", typeof(string)),
                         new DataColumn("Điện Thoại", typeof(string)),
                         new DataColumn("Địa Chỉ", typeof(string)),
                         new DataColumn("Tên Đăng Nhập", typeof(string)),
                         new DataColumn("Quyền Hạn", typeof(string))
                     });
 
-                    // Lấy dữ liệu từ CSDL
                     var dsNhanVien = context.NhanVien.Select(x => new
                     {
                         ID = x.ID,
                         HoVaTen = x.HoVaTen,
+                        NgaySinh = x.NgaySinh,
+                        NgayVaoLam = x.NgayVaoLam,
                         DienThoai = x.DienThoai,
                         DiaChi = x.DiaChi,
                         TenDangNhap = x.TenDangNhap,
                         QuyenHanHienThi = x.QuyenHan == true ? "Quản lý" : "Nhân viên"
                     }).ToList();
 
-                    // Đổ dữ liệu vào DataTable
                     foreach (var nv in dsNhanVien)
                     {
                         dtNhanVien.Rows.Add(
                             nv.ID,
                             nv.HoVaTen ?? "",
+                            nv.NgaySinh.ToString("dd/MM/yyyy"),
+                            nv.NgayVaoLam.ToString("dd/MM/yyyy"),
                             nv.DienThoai ?? "",
                             nv.DiaChi ?? "",
                             nv.TenDangNhap ?? "",
@@ -295,23 +462,16 @@ namespace QuanLyCuaHangTivi.Forms
                         );
                     }
 
-                    // ========================================================
-                    // 2. XUẤT RA EXCEL BẰNG CLOSEDXML
-                    // ========================================================
                     using (XLWorkbook wb = new XLWorkbook())
                     {
                         var sheet = wb.Worksheets.Add(dtNhanVien, "DanhSachNhanVien");
-
-                        // Tự động điều chỉnh độ rộng các cột
                         sheet.Columns().AdjustToContents();
 
-                        // Trang trí dòng tiêu đề (Row 1)
                         var headerRow = sheet.Row(1);
                         headerRow.Style.Font.Bold = true;
-                        headerRow.Style.Fill.BackgroundColor = XLColor.Teal; // Chọn màu Teal đồng điệu với lưới
+                        headerRow.Style.Fill.BackgroundColor = XLColor.Teal;
                         headerRow.Style.Font.FontColor = XLColor.White;
 
-                        // Lưu file
                         wb.SaveAs(saveFileDialog.FileName);
                         MessageBox.Show("Đã xuất danh sách nhân viên ra Excel thành công!", "Thành công", MessageBoxButtons.OK, MessageBoxIcon.Information);
                     }
@@ -320,6 +480,14 @@ namespace QuanLyCuaHangTivi.Forms
                 {
                     MessageBox.Show("Lỗi khi xuất Excel: " + ex.Message, "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 }
+            }
+        }
+
+        private void txtDienThoai_KeyPress(object sender, KeyPressEventArgs e)
+        {
+            if (!char.IsDigit(e.KeyChar) && !char.IsControl(e.KeyChar))
+            {
+                e.Handled = true;
             }
         }
     }

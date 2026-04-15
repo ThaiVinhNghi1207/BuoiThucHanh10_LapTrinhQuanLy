@@ -49,6 +49,7 @@ namespace QuanLyCuaHangTivi.Forms
         private void frmDanhSachPhieuNhap_Load(object sender, EventArgs e)
         {
             LoadDuLieu();
+            btnXoa.Visible = Session.IsAdmin();
         }
 
         // 3. SỰ KIỆN KHI BẤM NÚT "THÊM PHIẾU MỚI"
@@ -85,6 +86,21 @@ namespace QuanLyCuaHangTivi.Forms
 
             if (xacNhan == DialogResult.Yes)
             {
+                // =========================================================
+                // THÊM BƯỚC NÀY: XÁC NHẬN MẬT KHẨU ADMIN TRƯỚC KHI XÓA
+                // =========================================================
+                frmXacNhanMatKhau frmXacNhan = new frmXacNhanMatKhau();
+                frmXacNhan.ShowDialog();
+
+                // Nếu nhập sai mật khẩu hoặc bấm nút Hủy thì dừng lại
+                if (frmXacNhan.IsThanhCong == false)
+                {
+                    return;
+                }
+
+                // =========================================================
+                // NẾU ADMIN NHẬP ĐÚNG PASS -> CHẠY TIẾP CODE CỦA BẠN
+                // =========================================================
                 try
                 {
                     // Tìm phiếu nhập trong Database
@@ -95,9 +111,7 @@ namespace QuanLyCuaHangTivi.Forms
                         // Lấy danh sách chi tiết của phiếu nhập này lên bộ nhớ bằng .ToList()
                         var danhSachChiTiet = context.PhieuNhap_ChiTiet.Where(ct => ct.PhieuNhapID == maPhieuNhap).ToList();
 
-                        // =========================================================
                         // 3. LOGIC TRỪ TRẢ LẠI KHO 
-                        // =========================================================
                         foreach (var item in danhSachChiTiet)
                         {
                             var sp = context.SanPham.Find(item.SanPhamID);

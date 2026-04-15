@@ -47,6 +47,7 @@ namespace QuanLyCuaHangTivi.Forms
             {
                 MessageBox.Show("Lỗi kết nối CSDL: " + ex.Message);
             }
+            btnXoa.Visible = Session.IsAdmin();
         }
 
         private void LoadData()
@@ -305,23 +306,49 @@ namespace QuanLyCuaHangTivi.Forms
 
         private void btnXoa_Click(object sender, EventArgs e)
         {
-            if (string.IsNullOrEmpty(txtID.Text)) return;
-            if (MessageBox.Show("Bạn có chắc muốn xóa sản phẩm này?", "Xác nhận", MessageBoxButtons.YesNo) == DialogResult.Yes)
+            // 1. Kiểm tra xem đã chọn sản phẩm chưa
+            if (string.IsNullOrEmpty(txtID.Text))
             {
+                MessageBox.Show("Vui lòng chọn sản phẩm cần xóa!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return;
+            }
+
+            // 2. Hỏi xác nhận lần đầu
+            if (MessageBox.Show("Bạn có chắc chắn muốn xóa sản phẩm này?\nThao tác này không thể hoàn tác!", "Xác nhận xóa", MessageBoxButtons.YesNo, MessageBoxIcon.Warning) == DialogResult.Yes)
+            {
+                // =========================================================
+                // 3. GỌI FORM XÁC NHẬN MẬT KHẨU ADMIN
+                // =========================================================
+                frmXacNhanMatKhau frmXacNhan = new frmXacNhanMatKhau();
+                frmXacNhan.ShowDialog();
+
+                // Nếu nhập sai mật khẩu hoặc bấm nút Hủy thì dừng lại ngay
+                if (frmXacNhan.IsThanhCong == false)
+                {
+                    return;
+                }
+
+                // =========================================================
+                // 4. NẾU ĐÚNG MẬT KHẨU -> TIẾN HÀNH XÓA
+                // =========================================================
                 try
                 {
                     int id = int.Parse(txtID.Text);
                     var sp = context.SanPham.Find(id);
+
                     if (sp != null)
                     {
                         context.SanPham.Remove(sp);
                         context.SaveChanges();
-                        LoadData();
+
+                        MessageBox.Show("Đã xóa sản phẩm thành công!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                        LoadData(); // Tải lại danh sách sau khi xóa
                     }
                 }
                 catch (Exception)
                 {
-                    MessageBox.Show("Không thể xóa sản phẩm đã phát sinh hóa đơn!");
+                    // Lỗi này xảy ra khi sản phẩm đã có trong HoaDon_ChiTiet hoặc PhieuNhap_ChiTiet
+                    MessageBox.Show("Không thể xóa sản phẩm này vì đã có dữ liệu phát sinh (Hóa đơn hoặc Phiếu nhập) liên quan!", "Lỗi ràng buộc dữ liệu", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 }
             }
         }

@@ -59,6 +59,8 @@
             btnSua = new Button();
             btnThem = new Button();
             btnXuatExcel = new Button();
+            lblTieuDe = new Label();
+            btnInPhieu = new Button();
             groupBox1.SuspendLayout();
             groupBox2.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dgvBaoHanh).BeginInit();
@@ -80,7 +82,7 @@
             groupBox1.Controls.Add(label3);
             groupBox1.Controls.Add(label2);
             groupBox1.Controls.Add(label1);
-            groupBox1.Location = new Point(28, 12);
+            groupBox1.Location = new Point(22, 55);
             groupBox1.Name = "groupBox1";
             groupBox1.Size = new Size(1099, 230);
             groupBox1.TabIndex = 0;
@@ -123,14 +125,14 @@
             cmbTrangThai.FormattingEnabled = true;
             cmbTrangThai.Location = new Point(540, 156);
             cmbTrangThai.Name = "cmbTrangThai";
-            cmbTrangThai.Size = new Size(151, 28);
+            cmbTrangThai.Size = new Size(250, 28);
             cmbTrangThai.TabIndex = 9;
             // 
             // txtSoSerial
             // 
-            txtSoSerial.Location = new Point(182, 159);
+            txtSoSerial.Location = new Point(165, 159);
             txtSoSerial.Name = "txtSoSerial";
-            txtSoSerial.Size = new Size(125, 27);
+            txtSoSerial.Size = new Size(178, 27);
             txtSoSerial.TabIndex = 8;
             // 
             // cmbSanPham
@@ -138,7 +140,7 @@
             cmbSanPham.FormattingEnabled = true;
             cmbSanPham.Location = new Point(165, 93);
             cmbSanPham.Name = "cmbSanPham";
-            cmbSanPham.Size = new Size(151, 28);
+            cmbSanPham.Size = new Size(178, 28);
             cmbSanPham.TabIndex = 7;
             // 
             // cmbHoaDon
@@ -146,8 +148,9 @@
             cmbHoaDon.FormattingEnabled = true;
             cmbHoaDon.Location = new Point(165, 41);
             cmbHoaDon.Name = "cmbHoaDon";
-            cmbHoaDon.Size = new Size(151, 28);
+            cmbHoaDon.Size = new Size(178, 28);
             cmbHoaDon.TabIndex = 6;
+            cmbHoaDon.SelectedIndexChanged += cmbHoaDon_SelectedIndexChanged;
             // 
             // label6
             // 
@@ -207,9 +210,9 @@
             // 
             groupBox2.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             groupBox2.Controls.Add(dgvBaoHanh);
-            groupBox2.Location = new Point(28, 273);
+            groupBox2.Location = new Point(22, 316);
             groupBox2.Name = "groupBox2";
-            groupBox2.Size = new Size(1331, 230);
+            groupBox2.Size = new Size(1331, 292);
             groupBox2.TabIndex = 1;
             groupBox2.TabStop = false;
             groupBox2.Text = "Danh sách hoá đơn";
@@ -222,7 +225,7 @@
             dgvBaoHanh.Location = new Point(6, 36);
             dgvBaoHanh.Name = "dgvBaoHanh";
             dgvBaoHanh.RowHeadersWidth = 51;
-            dgvBaoHanh.Size = new Size(1319, 188);
+            dgvBaoHanh.Size = new Size(1319, 250);
             dgvBaoHanh.TabIndex = 0;
             // 
             // MaHoaDon
@@ -281,7 +284,7 @@
             btnThoat.FlatStyle = FlatStyle.Flat;
             btnThoat.Font = new Font("Segoe UI", 10.2F);
             btnThoat.ForeColor = SystemColors.Desktop;
-            btnThoat.Location = new Point(1259, 175);
+            btnThoat.Location = new Point(1253, 218);
             btnThoat.Name = "btnThoat";
             btnThoat.Size = new Size(106, 33);
             btnThoat.TabIndex = 38;
@@ -297,7 +300,7 @@
             btnHuy.FlatStyle = FlatStyle.Flat;
             btnHuy.Font = new Font("Segoe UI", 10.2F);
             btnHuy.ForeColor = SystemColors.Desktop;
-            btnHuy.Location = new Point(1259, 115);
+            btnHuy.Location = new Point(1253, 158);
             btnHuy.Name = "btnHuy";
             btnHuy.Size = new Size(106, 33);
             btnHuy.TabIndex = 37;
@@ -313,7 +316,7 @@
             btnLuu.FlatStyle = FlatStyle.Flat;
             btnLuu.Font = new Font("Segoe UI", 10.2F);
             btnLuu.ForeColor = SystemColors.Desktop;
-            btnLuu.Location = new Point(1259, 56);
+            btnLuu.Location = new Point(1253, 99);
             btnLuu.Name = "btnLuu";
             btnLuu.Size = new Size(106, 33);
             btnLuu.TabIndex = 36;
@@ -329,7 +332,7 @@
             btnXoa.FlatStyle = FlatStyle.Flat;
             btnXoa.Font = new Font("Segoe UI", 10.2F);
             btnXoa.ForeColor = SystemColors.Desktop;
-            btnXoa.Location = new Point(1146, 175);
+            btnXoa.Location = new Point(1140, 218);
             btnXoa.Name = "btnXoa";
             btnXoa.Size = new Size(106, 33);
             btnXoa.TabIndex = 35;
@@ -345,7 +348,7 @@
             btnSua.FlatStyle = FlatStyle.Flat;
             btnSua.Font = new Font("Segoe UI", 10.2F);
             btnSua.ForeColor = SystemColors.Desktop;
-            btnSua.Location = new Point(1146, 115);
+            btnSua.Location = new Point(1140, 158);
             btnSua.Name = "btnSua";
             btnSua.Size = new Size(106, 33);
             btnSua.TabIndex = 34;
@@ -361,7 +364,7 @@
             btnThem.FlatStyle = FlatStyle.Flat;
             btnThem.Font = new Font("Segoe UI", 10.2F);
             btnThem.ForeColor = SystemColors.Desktop;
-            btnThem.Location = new Point(1146, 56);
+            btnThem.Location = new Point(1140, 99);
             btnThem.Name = "btnThem";
             btnThem.Size = new Size(106, 33);
             btnThem.TabIndex = 33;
@@ -372,19 +375,43 @@
             // btnXuatExcel
             // 
             btnXuatExcel.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-            btnXuatExcel.Location = new Point(1210, 229);
+            btnXuatExcel.Location = new Point(1140, 271);
             btnXuatExcel.Name = "btnXuatExcel";
-            btnXuatExcel.Size = new Size(94, 29);
+            btnXuatExcel.Size = new Size(106, 29);
             btnXuatExcel.TabIndex = 39;
             btnXuatExcel.Text = "Xuất Excel";
             btnXuatExcel.UseVisualStyleBackColor = true;
             btnXuatExcel.Click += btnXuatExcel_Click;
             // 
+            // lblTieuDe
+            // 
+            lblTieuDe.AutoSize = true;
+            lblTieuDe.Font = new Font("Segoe UI", 19.8000011F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblTieuDe.ForeColor = Color.FromArgb(52, 73, 94);
+            lblTieuDe.Location = new Point(645, 9);
+            lblTieuDe.Name = "lblTieuDe";
+            lblTieuDe.Size = new Size(470, 46);
+            lblTieuDe.TabIndex = 40;
+            lblTieuDe.Text = "QUẢN LÝ PHIẾU BẢO HÀNH";
+            // 
+            // btnInPhieu
+            // 
+            btnInPhieu.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            btnInPhieu.Location = new Point(1253, 271);
+            btnInPhieu.Name = "btnInPhieu";
+            btnInPhieu.Size = new Size(106, 29);
+            btnInPhieu.TabIndex = 41;
+            btnInPhieu.Text = "In phiếu";
+            btnInPhieu.UseVisualStyleBackColor = true;
+            btnInPhieu.Click += btnInPhieu_Click;
+            // 
             // frmBaoHanh
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(1398, 556);
+            ClientSize = new Size(1398, 618);
+            Controls.Add(btnInPhieu);
+            Controls.Add(lblTieuDe);
             Controls.Add(btnXuatExcel);
             Controls.Add(btnThoat);
             Controls.Add(btnHuy);
@@ -403,6 +430,7 @@
             groupBox2.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)dgvBaoHanh).EndInit();
             ResumeLayout(false);
+            PerformLayout();
         }
 
         #endregion
@@ -437,5 +465,7 @@
         private DataGridViewTextBoxColumn NgayHetHan;
         private DataGridViewTextBoxColumn TrangThai;
         private Button btnXuatExcel;
+        private Label lblTieuDe;
+        private Button btnInPhieu;
     }
 }

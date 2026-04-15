@@ -30,7 +30,7 @@ namespace QuanLyCuaHangTivi.Forms
         private void InitializeComponent()
         {
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(frmHangSanXuat));
-            label1 = new Label();
+            lblTieuDe = new Label();
             label2 = new Label();
             groupBox1 = new GroupBox();
             txtTenHangSanXuat = new TextBox();
@@ -50,15 +50,15 @@ namespace QuanLyCuaHangTivi.Forms
             groupBox2.SuspendLayout();
             SuspendLayout();
             // 
-            // label1
+            // lblTieuDe
             // 
-            label1.AutoSize = true;
-            label1.Font = new Font("Times New Roman", 19.8000011F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label1.Location = new Point(592, 9);
-            label1.Name = "label1";
-            label1.Size = new Size(468, 38);
-            label1.TabIndex = 0;
-            label1.Text = "QUẢN LÝ HÃNG SẢN XUẤT";
+            lblTieuDe.AutoSize = true;
+            lblTieuDe.Font = new Font("Segoe UI", 19.8000011F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblTieuDe.Location = new Point(592, 9);
+            lblTieuDe.Name = "lblTieuDe";
+            lblTieuDe.Size = new Size(456, 46);
+            lblTieuDe.TabIndex = 0;
+            lblTieuDe.Text = "QUẢN LÝ HÃNG SẢN XUẤT";
             // 
             // label2
             // 
@@ -220,7 +220,8 @@ namespace QuanLyCuaHangTivi.Forms
             Controls.Add(btnSua);
             Controls.Add(btnThem);
             Controls.Add(groupBox1);
-            Controls.Add(label1);
+            Controls.Add(lblTieuDe);
+            ForeColor = Color.FromArgb(52, 73, 94);
             Icon = (Icon)resources.GetObject("$this.Icon");
             Name = "frmHangSanXuat";
             Text = "Hãng sản xuất";
@@ -253,7 +254,7 @@ namespace QuanLyCuaHangTivi.Forms
 
         #endregion
 
-        private Label label1;
+        private Label lblTieuDe;
         private Label label2;
         private GroupBox groupBox1;
         private TextBox txtTenHangSanXuat;

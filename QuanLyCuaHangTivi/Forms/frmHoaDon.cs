@@ -9,7 +9,6 @@ using System.IO;
 using System.Linq;
 using System.Windows.Forms;
 
-
 namespace QuanLyCuaHangTivi.Forms
 {
     public partial class frmHoaDon : Form
@@ -19,14 +18,14 @@ namespace QuanLyCuaHangTivi.Forms
 
         public frmHoaDon()
         {
-            
             InitializeComponent();
-           ThietKeUI.ApDungGiaoDien(this);
+            ThietKeUI.ApDungGiaoDien(this);
         }
 
         private void frmHoaDon_Load(object sender, EventArgs e)
         {
             LoadData();
+            btnXoa.Visible = Session.IsAdmin();
         }
 
         public void LoadData()
@@ -43,7 +42,6 @@ namespace QuanLyCuaHangTivi.Forms
                 HoVaTenKhachHang = r.KhachHang.HoVaTen,
                 NgayLap = r.NgayLap,
                 GhiChuHoaDon = r.GhiChuHoaDon,
-
                 // Ép kiểu double để tránh lỗi System.Int16
                 TongTienHoaDon = r.HoaDon_ChiTiet.Sum(ct => (double)ct.SoLuongBan * ct.DonGiaBan)
             }).ToList();
@@ -64,7 +62,6 @@ namespace QuanLyCuaHangTivi.Forms
             {
                 f.ShowDialog();
             }
-                
             LoadData(); // Cập nhật lại lưới sau khi đóng form chi tiết
         }
 
@@ -90,33 +87,79 @@ namespace QuanLyCuaHangTivi.Forms
         {
             if (dataGridView.CurrentRow != null)
             {
-                if (MessageBox.Show("Bạn có chắc muốn xóa hóa đơn này cùng toàn bộ chi tiết? (Số lượng sản phẩm sẽ được cộng lại vào kho)", "Xác nhận", MessageBoxButtons.YesNo, MessageBoxIcon.Warning) == DialogResult.Yes)
+                if (MessageBox.Show("Bạn có chắc muốn xóa hóa đơn này cùng toàn bộ chi tiết, bảo hành, trả góp liên quan?\n\n(Số lượng sản phẩm sẽ được cộng lại vào kho)", "Cảnh báo nghiêm trọng", MessageBoxButtons.YesNo, MessageBoxIcon.Warning) == DialogResult.Yes)
                 {
-                    int id = Convert.ToInt32(dataGridView.CurrentRow.Cells["ID"].Value);
+                    // =========================================================
+                    // GỌI FORM XÁC NHẬN MẬT KHẨU ADMIN TRƯỚC KHI XÓA
+                    // =========================================================
+                    frmXacNhanMatKhau frmXacNhan = new frmXacNhanMatKhau();
+                    frmXacNhan.ShowDialog();
 
-                    // Dùng Include để lấy Hóa Đơn kèm theo toàn bộ Chi Tiết Hóa Đơn của nó
-                    var hd = context.HoaDon.Include(h => h.HoaDon_ChiTiet).FirstOrDefault(h => h.ID == id);
-
-                    if (hd != null)
+                    // Nếu nhập sai mật khẩu hoặc bấm Hủy thì dừng lại
+                    if (frmXacNhan.IsThanhCong == false)
                     {
-                        // 1. LOGIC CỘNG LẠI KHO: Lặp qua các chi tiết của hóa đơn bị xóa
-                        foreach (var chiTiet in hd.HoaDon_ChiTiet)
+                        return;
+                    }
+
+                    // =========================================================
+                    // NẾU ADMIN NHẬP ĐÚNG PASS -> TIẾN HÀNH DỌN DẸP VÀ XÓA
+                    // =========================================================
+                    try
+                    {
+                        int id = Convert.ToInt32(dataGridView.CurrentRow.Cells["ID"].Value);
+
+                        // Dùng Include để lấy Hóa Đơn kèm theo toàn bộ Chi Tiết Hóa Đơn của nó
+                        var hd = context.HoaDon.Include(h => h.HoaDon_ChiTiet).FirstOrDefault(h => h.ID == id);
+
+                        if (hd != null)
                         {
-                            var sanPham = context.SanPham.Find(chiTiet.SanPhamID);
-                            if (sanPham != null)
+                            // 1. TRẢ LẠI KHO VÀ XÓA CHI TIẾT HÓA ĐƠN
+                            var chiTietList = hd.HoaDon_ChiTiet.ToList();
+                            foreach (var chiTiet in chiTietList)
                             {
-                                // Trả lại số lượng đã bán vào kho
-                                sanPham.SoLuong += chiTiet.SoLuongBan;
+                                var sanPham = context.SanPham.Find(chiTiet.SanPhamID);
+                                if (sanPham != null)
+                                {
+                                    sanPham.SoLuong += chiTiet.SoLuongBan; // Trả lại kho
+                                }
+                                context.HoaDon_ChiTiet.Remove(chiTiet);
                             }
+
+                            // 2. CÀN QUÉT DỮ LIỆU LIÊN QUAN (BẢO HÀNH, ĐỔI TRẢ, TRẢ GÓP)
+
+                            // A. Xóa Bảo hành
+                            var dsBaoHanh = context.BaoHanh.Where(b => b.HoaDonID == id).ToList();
+                            if (dsBaoHanh.Any()) context.BaoHanh.RemoveRange(dsBaoHanh);
+
+                            // B. Xóa Phiếu đổi trả cũ
+                            var dsPhieuDoiTra = context.PhieuDoiTra.Where(p => p.HoaDonID == id).ToList();
+                            if (dsPhieuDoiTra.Any()) context.PhieuDoiTra.RemoveRange(dsPhieuDoiTra);
+
+                            // C. Xóa Trả Góp & Lịch sử đóng tiền
+                            var dsTraGop = context.TraGop.Include(t => t.ChiTietDongTiens).Where(t => t.HoaDonID == id).ToList();
+                            foreach (var tg in dsTraGop)
+                            {
+                                if (tg.ChiTietDongTiens != null && tg.ChiTietDongTiens.Any())
+                                {
+                                    context.RemoveRange(tg.ChiTietDongTiens); // Xóa lịch sử đóng tiền
+                                }
+                            }
+                            if (dsTraGop.Any()) context.TraGop.RemoveRange(dsTraGop); // Xóa phiếu trả góp
+
+                            // 3. XÓA CHÍNH HÓA ĐƠN ĐÓ
+                            context.HoaDon.Remove(hd);
+
+                            // 4. LƯU THAY ĐỔI
+                            context.SaveChanges();
+
+                            MessageBox.Show("Xóa hóa đơn, dọn dẹp dữ liệu liên quan và cập nhật lại kho thành công!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                            LoadData(); // Cập nhật lại lưới
                         }
-
-                        // 2. Xóa hóa đơn (EF sẽ tự động xóa các chi tiết nếu bạn cấu hình Cascade Delete)
-                        context.HoaDon.Remove(hd);
-
-                        // 3. Lưu thay đổi
-                        context.SaveChanges();
-                        LoadData();
-                        MessageBox.Show("Đã xóa hóa đơn và hoàn lại số lượng sản phẩm vào kho thành công!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    }
+                    catch (Exception ex)
+                    {
+                        // Bắt lỗi hệ thống chung
+                        MessageBox.Show("Có lỗi xảy ra khi xóa hóa đơn: " + ex.Message, "Lỗi hệ thống", MessageBoxButtons.OK, MessageBoxIcon.Error);
                     }
                 }
             }
@@ -163,6 +206,7 @@ namespace QuanLyCuaHangTivi.Forms
         {
             this.Close();
         }
+
         private void btnInHoaDon_Click(object sender, EventArgs e)
         {
             // Thêm chữ 'int' vào để khai báo biến
@@ -187,6 +231,7 @@ namespace QuanLyCuaHangTivi.Forms
                 LoadData();
             }
         }
+
         private void btnXuatExcel_Click(object sender, EventArgs e)
         {
             SaveFileDialog saveFileDialog = new SaveFileDialog();

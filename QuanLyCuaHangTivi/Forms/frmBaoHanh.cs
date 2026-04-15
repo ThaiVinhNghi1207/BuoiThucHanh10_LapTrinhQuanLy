@@ -1,10 +1,11 @@
-﻿using Microsoft.EntityFrameworkCore;
+﻿using ClosedXML.Excel;
+using Microsoft.EntityFrameworkCore;
 using QuanLyCuaHangTivi.Data;
+using QuanLyCuaHangTivi.Reports;
 using System;
 using System.Data;
 using System.Linq;
 using System.Windows.Forms;
-using ClosedXML.Excel;
 namespace QuanLyCuaHangTivi.Forms
 {
     public partial class frmBaoHanh : Form
@@ -35,9 +36,9 @@ namespace QuanLyCuaHangTivi.Forms
                 cmbHoaDon.DisplayMember = "TenHienThi";
                 cmbHoaDon.ValueMember = "ID";
 
-                cmbSanPham.DataSource = context.SanPham.ToList();
-                cmbSanPham.DisplayMember = "TenSanPham";
-                cmbSanPham.ValueMember = "ID";
+                //cmbSanPham.DataSource = context.SanPham.ToList();
+                //cmbSanPham.DisplayMember = "TenHienThiCbo";
+                //cmbSanPham.ValueMember = "ID";
 
                 cmbTrangThai.Items.Clear();
                 cmbTrangThai.Items.AddRange(new string[] { "Đang bảo hành", "Đã hết hạn", "Đang sửa chữa" });
@@ -50,10 +51,12 @@ namespace QuanLyCuaHangTivi.Forms
             {
                 MessageBox.Show("Lỗi kết nối CSDL: " + ex.Message);
             }
+            btnXoa.Visible = Session.IsAdmin();
         }
 
         private void LoadData()
         {
+                
             // Kỹ thuật Select giống form Sản Phẩm
             var listBH = context.BaoHanh
                 .OrderByDescending(bh => bh.ID)
@@ -164,6 +167,19 @@ namespace QuanLyCuaHangTivi.Forms
 
             if (MessageBox.Show("Bạn có chắc chắn muốn xóa phiếu bảo hành này?", "Xác nhận", MessageBoxButtons.YesNo, MessageBoxIcon.Warning) == DialogResult.Yes)
             {
+                // 1. Gọi form xác nhận mật khẩu lên
+                // Lưu ý: Nếu frmXacNhanMatKhau nằm khác thư mục, nhớ dùng using hoặc ghi rõ namespace
+                frmXacNhanMatKhau frmXacNhan = new frmXacNhanMatKhau();
+                frmXacNhan.ShowDialog();
+
+                // 2. Kiểm tra kết quả trả về từ form xác nhận
+                if (frmXacNhan.IsThanhCong == false)
+                {
+                    // Nhập sai mật khẩu hoặc bấm nút Hủy trên form xác nhận -> Dừng lại, không xóa
+                    return;
+                }
+
+                // 3. Nếu nhập đúng mật khẩu -> Tiến hành chạy code xóa CSDL
                 try
                 {
                     // Lấy ID trực tiếp từ dòng đang chọn trên lưới
@@ -174,13 +190,13 @@ namespace QuanLyCuaHangTivi.Forms
                     {
                         context.BaoHanh.Remove(bh);
                         context.SaveChanges();
-                        MessageBox.Show("Đã xóa thành công!");
+                        MessageBox.Show("Đã xóa thành công!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
                         LoadData();
                     }
                 }
                 catch (Exception ex)
                 {
-                    MessageBox.Show("Lỗi khi xóa: " + ex.Message);
+                    MessageBox.Show("Lỗi khi xóa: " + ex.Message, "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 }
             }
         }
@@ -339,6 +355,53 @@ namespace QuanLyCuaHangTivi.Forms
                 {
                     MessageBox.Show("Lỗi khi xuất Excel: " + ex.Message, "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 }
+            }
+        }
+
+        private void btnInPhieu_Click(object sender, EventArgs e)
+        {
+            if (dgvBaoHanh.CurrentRow == null)
+            {
+                MessageBox.Show("Vui lòng chọn một phiếu bảo hành trên lưới để in!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return;
+            }
+
+            // Lấy ID trực tiếp từ lưới
+            int id = Convert.ToInt32(dgvBaoHanh.CurrentRow.Cells["ID"].Value);
+
+            // Gọi form In và truyền ID sang
+            // (Lưu ý: Nếu frmInBaoHanh nằm ở thư mục Reports, bạn nhớ thêm using QuanLyCuaHangTivi.Reports; ở đầu file nhé)
+            frmInBaoHanh frm = new frmInBaoHanh(id);
+            frm.ShowDialog();
+        }
+
+        private void cmbHoaDon_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            try
+            {
+                // 1. Tránh lỗi khi form mới chạy, ComboBox chưa có Value (chỉ đang có Text)
+                if (cmbHoaDon.SelectedValue == null || !(cmbHoaDon.SelectedValue is int))
+                    return;
+
+                // 2. Lấy ID của Hóa đơn đang được chọn
+                int hoaDonID = (int)cmbHoaDon.SelectedValue;
+
+                // 3. Truy vấn tìm CÁC SẢN PHẨM nằm trong CHI TIẾT HÓA ĐƠN của Hóa đơn này
+                // Lưu ý: Tên bảng 'ChiTietHoaDon' có thể khác tùy vào cách bạn đặt tên trong DB Context
+                var dsSanPhamCuaKhach = context.HoaDon_ChiTiet
+                    .Where(ct => ct.HoaDonID == hoaDonID)
+                    .Select(ct => ct.SanPham) // Chỉ lấy thông tin Sản Phẩm
+                    .Distinct()               // Loại bỏ trùng lặp (nếu khách mua 2 cái giống nhau)
+                    .ToList();
+
+                // 4. Đổ dữ liệu mới vào ComboBox Sản Phẩm
+                cmbSanPham.DataSource = dsSanPhamCuaKhach;
+                cmbSanPham.DisplayMember = "TenHienThiCbo";
+                cmbSanPham.ValueMember = "ID";
+            }
+            catch (Exception ex)
+            {
+                // Bỏ qua lỗi vặt lúc DataBinding đang load
             }
         }
     }

@@ -1,6 +1,7 @@
 ﻿using QuanLyCuaHangTivi.Data;
 using System;
 using System.Data;
+using System.Drawing;
 using System.Linq;
 using System.Windows.Forms;
 
@@ -13,54 +14,68 @@ namespace QuanLyCuaHangTivi.Forms
         public frmTrangChu()
         {
             InitializeComponent();
-            ThietKeUI.ApDungGiaoDien(this);
+            ThietKeUI.ApDungGiaoDien(this); // Tạm ẩn hoặc giữ lại tùy hàm dùng chung của bạn
         }
 
         private void frmTrangChu_Load(object sender, EventArgs e)
         {
+            TuyChinhGiaoDienLuoi(); // Gọi hàm làm đẹp Grid
             LoadTinNhanh();
             CapNhatDoanhThuHomNay();
             CapNhatTongSanPham();
             CapNhatTongKhachHang();
+            CapNhatSanPhamSapHetHang(); // Hàm mới: Quét hàng sắp hết
         }
+
         private void frmTrangChu_Activated(object sender, EventArgs e)
         {
             CapNhatTongSanPham();
             CapNhatTongKhachHang();
+            CapNhatSanPhamSapHetHang();
+            LoadTinNhanh();
+            CapNhatDoanhThuHomNay();
         }
 
-        // Hàm lấy 5 hóa đơn mới nhất đổ lên DataGridView
+        // --- LÀM ĐẸP BẢNG DỮ LIỆU ---
+        private void TuyChinhGiaoDienLuoi()
+        {
+            dgvTinNhanh.BackgroundColor = Color.White;
+            dgvTinNhanh.BorderStyle = BorderStyle.None;
+            dgvTinNhanh.CellBorderStyle = DataGridViewCellBorderStyle.SingleHorizontal;
+            dgvTinNhanh.DefaultCellStyle.SelectionBackColor = Color.FromArgb(231, 229, 255);
+            dgvTinNhanh.DefaultCellStyle.SelectionForeColor = Color.Black;
+            dgvTinNhanh.DefaultCellStyle.BackColor = Color.White;
+            dgvTinNhanh.DefaultCellStyle.Font = new Font("Segoe UI", 10.5F);
+            dgvTinNhanh.DefaultCellStyle.Padding = new Padding(5);
+            dgvTinNhanh.RowTemplate.Height = 40; // Tăng chiều cao dòng cho thoáng
+
+            dgvTinNhanh.AlternatingRowsDefaultCellStyle.BackColor = Color.FromArgb(245, 245, 245); // Màu xám nhạt dòng chẵn lẻ
+
+            dgvTinNhanh.EnableHeadersVisualStyles = false;
+            dgvTinNhanh.ColumnHeadersBorderStyle = DataGridViewHeaderBorderStyle.None;
+            dgvTinNhanh.ColumnHeadersDefaultCellStyle.BackColor = Color.FromArgb(52, 73, 94); // Xanh đen
+            dgvTinNhanh.ColumnHeadersDefaultCellStyle.ForeColor = Color.White;
+            dgvTinNhanh.ColumnHeadersDefaultCellStyle.Font = new Font("Segoe UI", 11F, FontStyle.Bold);
+            dgvTinNhanh.ColumnHeadersHeight = 45;
+        }
+
         private void LoadTinNhanh()
         {
             try
             {
-                // Truy vấn dựa chính xác vào cấu trúc bảng HoaDon của bạn
                 var dsHoaDonMoi = context.HoaDon
-                    .OrderByDescending(hd => hd.NgayLap) // Sắp xếp ngày lập mới nhất lên đầu
-                    .Take(5) // Chỉ lấy 5 dòng
+                    .OrderByDescending(hd => hd.NgayLap)
+                    .Take(5)
                     .Select(hd => new
                     {
                         MaHD = "HĐ" + hd.ID,
-
-                        // Lấy tên khách hàng từ bảng KhachHang (liên kết khóa ngoại)
-                        // Giả định bảng KhachHang của bạn có cột HoVaTen
                         KhachHang = hd.KhachHang.HoVaTen,
-
-                        // Lấy tên nhân viên lập hóa đơn
                         NhanVien = hd.NhanVien.HoVaTen,
+                        NgayBan = hd.NgayLap.ToString("dd/MM/yyyy HH:mm")
+                    }).ToList();
 
-                        NgayBan = hd.NgayLap.ToString("dd/MM/yyyy HH:mm") // Format ngày giờ cho đẹp
-
-                        // LƯU Ý: Nếu bảng HoaDon_ChiTiet của bạn có cột ThanhTien hoặc (SoLuong * DonGia), 
-                        // bạn có thể mở comment dòng dưới đây để tính Tổng tiền luôn:
-                        // TongTien = hd.HoaDon_ChiTiet.Sum(ct => ct.SoLuong * ct.DonGiaBan) 
-                    })
-                    .ToList();
-
-                // Đổ dữ liệu vào DataGridView
                 dgvTinNhanh.DataSource = dsHoaDonMoi;
 
-                // Tùy chỉnh tên cột hiển thị tiếng Việt
                 if (dgvTinNhanh.Columns.Count > 0)
                 {
                     dgvTinNhanh.Columns["MaHD"].HeaderText = "Mã HĐ";
@@ -68,7 +83,6 @@ namespace QuanLyCuaHangTivi.Forms
                     dgvTinNhanh.Columns["NhanVien"].HeaderText = "Người Bán";
                     dgvTinNhanh.Columns["NgayBan"].HeaderText = "Thời Gian";
 
-                    // Căn giữa cho cột Mã HĐ và Ngày Bán
                     dgvTinNhanh.Columns["MaHD"].DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleCenter;
                     dgvTinNhanh.Columns["NgayBan"].DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleCenter;
                 }
@@ -78,73 +92,73 @@ namespace QuanLyCuaHangTivi.Forms
                 MessageBox.Show("Lỗi tải tin nhanh: " + ex.Message, "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
+
         private void CapNhatDoanhThuHomNay()
         {
-            // Giả sử bạn đã khai báo QLBHDbContext ở đầu class giống các form khác
-            // QLBHDbContext context = new QLBHDbContext();
-
             try
             {
-                // 1. Lấy ngày hôm nay (chỉ lấy phần ngày, bỏ qua giờ phút giây)
                 DateTime homNay = DateTime.Today;
-
-                // 2. Tính tổng tiền các hóa đơn lập trong hôm nay
-                // Truy cập vào bảng HoaDon_ChiTiet, lọc các hóa đơn có NgayLap là hôm nay
-                // Sau đó tính tổng (Số lượng bán * Đơn giá bán)
                 var doanhThu = context.HoaDon_ChiTiet
                     .Where(ct => ct.HoaDon.NgayLap.Date == homNay)
-                    .Sum(ct => (long)(ct.SoLuongBan * ct.DonGiaBan)); // Ép kiểu (long) để phòng trường hợp số tiền quá lớn bị lỗi
+                    .Sum(ct => (long?)(ct.SoLuongBan * ct.DonGiaBan)) ?? 0;
 
-                // 3. Hiển thị lên Label
-                // Thay "lblDoanhThuHomNay" bằng tên Control Label thực tế của bạn trên Form
-                // ToString("N0") giúp tạo dấu chấm phân cách hàng nghìn (VD: 25.000.000)
-                lblDoanhThuHomNay.Text = doanhThu.ToString("N0") + "đ";
+                lblDoanhThuHomNay.Text = doanhThu.ToString("N0") + " đ";
             }
-            catch (Exception ex)
+            catch (Exception)
             {
-                // Nếu hôm nay chưa có hóa đơn nào, hoặc có lỗi thì gán bằng 0đ
-                lblDoanhThuHomNay.Text = "0đ";
+                lblDoanhThuHomNay.Text = "0 đ";
             }
         }
+
         private void CapNhatTongSanPham()
         {
             try
             {
-                // Khởi tạo Context để giao tiếp với CSDL (giống như bên frmSanPham)
-                // Dùng từ khóa 'using' để tự động giải phóng kết nối sau khi truy vấn xong
-                using (QLBHDbContext context = new QLBHDbContext())
-                {
-                    // Tính tổng cột SoLuong. 
-                    // Ép kiểu (int?) để phòng trường hợp bảng rỗng (không có sản phẩm nào) thì nó trả về 0 chứ không bị lỗi văng app.
-                    int tongSoLuong = context.SanPham.Sum(sp => (int?)sp.SoLuong) ?? 0;
-
-                    // Gán kết quả lên Label (thay 'lblTongSanPham' bằng tên Label 150 TV của bạn)
-                    lblTongSanPham.Text = tongSoLuong.ToString() + " TV";
-                }
+                int tongSoLuong = context.SanPham.Sum(sp => (int?)sp.SoLuong) ?? 0;
+                lblTongSanPham.Text = tongSoLuong.ToString("N0") + " TV";
             }
-            catch (Exception ex)
-            {
-                MessageBox.Show("Lỗi cập nhật tổng sản phẩm: " + ex.Message, "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
-            }
+            catch { lblTongSanPham.Text = "0 TV"; }
         }
+
         private void CapNhatTongKhachHang()
         {
             try
             {
-                using (QLBHDbContext context = new QLBHDbContext())
-                {
-                    // Đếm tổng số lượng khách hàng đang có trong bảng KhachHang
-                    int tongKhachHang = context.KhachHang.Count();
-
-                    // Gán lên Label tổng khách hàng (bạn nhớ đổi 'lblTongKhachHang' thành tên Label thực tế của bạn nhé)
-                    lblTongKhachHang.Text = tongKhachHang.ToString() + " NGƯỜI";
-                }
+                int tongKhachHang = context.KhachHang.Count();
+                lblTongKhachHang.Text = tongKhachHang.ToString("N0") + " KHÁCH";
             }
-            catch (Exception ex)
-            {
-                MessageBox.Show("Lỗi cập nhật tổng khách hàng: " + ex.Message, "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
-            }
+            catch { lblTongKhachHang.Text = "0 KHÁCH"; }
         }
 
+        // --- HÀM MỚI: TỰ ĐỘNG TÌM HÀNG SẮP HẾT ---
+        private void CapNhatSanPhamSapHetHang()
+        {
+            try
+            {
+                // Lấy 3 sản phẩm có số lượng ít nhất (và > 0 để phân biệt với đã hết hẳn)
+                var dsSapHet = context.SanPham
+                                      .Where(sp => sp.SoLuong > 0 && sp.SoLuong <= 5) // Tồn kho <= 5
+                                      .OrderBy(sp => sp.SoLuong)
+                                      .Take(3)
+                                      .ToList();
+
+                // Đặt mặc định là trống
+                label8.Text = "Đang kiểm tra...";
+                label9.Text = "";
+                label10.Text = "";
+
+                if (dsSapHet.Count == 0)
+                {
+                    label8.Text = "✅ Kho hàng đang đầy đủ!";
+                }
+                else
+                {
+                    if (dsSapHet.Count >= 1) label8.Text = $"• {dsSapHet[0].TenSanPham} (Còn {dsSapHet[0].SoLuong})";
+                    if (dsSapHet.Count >= 2) label9.Text = $"• {dsSapHet[1].TenSanPham} (Còn {dsSapHet[1].SoLuong})";
+                    if (dsSapHet.Count >= 3) label10.Text = $"• {dsSapHet[2].TenSanPham} (Còn {dsSapHet[2].SoLuong})";
+                }
+            }
+            catch { }
+        }
     }
 }
