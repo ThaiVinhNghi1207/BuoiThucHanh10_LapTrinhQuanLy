@@ -12,7 +12,7 @@ namespace QuanLyCuaHangTivi.Data
         public int ID { get; set; }
         public int NhanVienID { get; set; } 
         public int KhachHangID { get; set; }
-        public DateTime NgayLap { get; set; }
+        public DateTime NgayLap { get; set; } 
         public string? GhiChuHoaDon { get; set; }
         public virtual ObservableCollectionListSource<HoaDon_ChiTiet> HoaDon_ChiTiet { get; } = new();
         public virtual KhachHang KhachHang { get; set; } = null!;
