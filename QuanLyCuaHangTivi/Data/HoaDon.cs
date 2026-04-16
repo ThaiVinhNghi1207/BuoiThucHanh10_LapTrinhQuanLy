@@ -10,7 +10,7 @@ namespace QuanLyCuaHangTivi.Data
     public class HoaDon
     {
         public int ID { get; set; }
-        public int NhanVienID { get; set; }
+        public int NhanVienID { get; set; } 
         public int KhachHangID { get; set; }
         public DateTime NgayLap { get; set; }
         public string? GhiChuHoaDon { get; set; }
