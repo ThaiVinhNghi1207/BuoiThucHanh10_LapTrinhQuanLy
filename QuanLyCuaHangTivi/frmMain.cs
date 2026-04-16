@@ -106,7 +106,7 @@ namespace QuanLyCuaHangTivi
             danhSachNutMenu = pnlMenuTrai.Controls.OfType<Button>()
      .Where(b => b.Visible && b.Name != "btnThoat" && b.Name != "btnDangXuat" && b.Name != "btnDoiMatKhau") // <--- Thêm cái tên nút Đổi pass vào đây để né nó ra
      .OrderBy(b => b.Top).ToList();
-
+             
             // ==========================================================
             // 3. THUẬT TOÁN TỰ ĐỘNG DỒN NÚT
             // ==========================================================
